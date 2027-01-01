@@ -83,6 +83,8 @@ import { getSwedishHolidaysForYear } from './se/holidays.js';
 import { chConfig } from './ch/config.js';
 import { getSwissHolidaysForYear, getSwissRegionalHolidays } from './ch/holidays.js';
 import { chRegions } from './ch/regions.js';
+import { liConfig } from './li/config.js';
+import { getLiechtensteinHolidaysForYear } from './li/holidays.js';
 
 const registry = {
   NL: {
@@ -460,6 +462,17 @@ const registry = {
     getRegionHolidays: (year, regionCode) => getSwissRegionalHolidays(year).filter((holiday) => holiday.regions.includes(regionCode)),
     getRegionalHolidays: (year) => getSwissRegionalHolidays(year),
   },
+  LI: {
+    config: liConfig,
+    getHolidays: (year) => {
+      const holidays = getLiechtensteinHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'LI');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -493,6 +506,7 @@ validateCountryConfig(skConfig);
 validateCountryConfig(siConfig);
 validateCountryConfig(seConfig);
 validateCountryConfig(chConfig);
+validateCountryConfig(liConfig);
 
 /**
  * @param {string} countryCode

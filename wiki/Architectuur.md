@@ -18,7 +18,7 @@ i18n           src/i18n/*         Translator met fallback, Intl locale-config, n
 - **Precedentiemodel**: `BOOKED_LEAVE > RECOMMENDED_LEAVE > CUSTOM_NON_WORKING_DAY > NON_WORKING_HOLIDAY > PUBLIC_HOLIDAY > WEEKEND > WORKING_DAY`. Verlof wordt alleen verbruikt op geplande werkdagen; een feestdag in het weekend telt nooit dubbel.
 - **Taal ≠ land**: de Intl-locale volgt de interfacetaal; feestregels volgen het land.
 - **Versioned storage** met migraties en raw-back-up bij beschadigde data (niets wordt stilletjes verwijderd).
-- **Country registry**: alleen geïmplementeerde landen (NL, BE) zijn beschikbaar; andere landen gooien een error in plaats van verzonnen data.
+- **Country registry**: alleen geïmplementeerde landen zijn beschikbaar; andere landen gooien een error in plaats van verzonnen data.
 
 ## Frontend
 

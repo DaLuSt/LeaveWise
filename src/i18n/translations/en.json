@@ -827,7 +827,13 @@
     "ch-plebiscite": "Jura plebiscite commemoration (23 June)",
     "ch-sint-pieter-paul": "Saints Peter and Paul (29 June)",
     "ch-mauritius": "Saint Maurice's Day (22 September; Inner Appenzell only)",
-    "ch-2-augustus": "2 August (Geneva substitute day when 1 August falls on Sunday)"
+    "ch-2-augustus": "2 August (Geneva substitute day when 1 August falls on Sunday)",
+    "li-berchtoldstag": "Berchtold's Day (2 January; bank holiday)",
+    "li-lichtmess": "Candlemas (2 February; collective-agreement dependent)",
+    "li-fasnachtsdienstag": "Shrove Tuesday (47 days before Easter; bank holiday)",
+    "li-maria-geburt": "Nativity of Our Lady (8 September)",
+    "li-kerstavond": "Christmas Eve (24 December; bank holiday)",
+    "li-silvester": "New Year’s Eve (31 December; bank holiday)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -860,7 +866,8 @@
     "SK": "Slovakia",
     "SI": "Slovenia",
     "SE": "Sweden",
-    "CH": "Switzerland"
+    "CH": "Switzerland",
+    "LI": "Liechtenstein"
   },
   "regions": {
     "DR": "Drenthe",

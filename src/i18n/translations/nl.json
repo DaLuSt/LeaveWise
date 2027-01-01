@@ -827,7 +827,13 @@
     "ch-plebiscite": "Herdenking van het Juraanse plebisciet (23 juni)",
     "ch-sint-pieter-paul": "Sint-Pieter en Paulus (29 juni)",
     "ch-mauritius": "Sint-Mauritiusdag (22 september; alleen Binnen-Appenzell)",
-    "ch-2-augustus": "Tweede augustus (vervangdag in Genève bij 1 augustus op zondag)"
+    "ch-2-augustus": "Tweede augustus (vervangdag in Genève bij 1 augustus op zondag)",
+    "li-berchtoldstag": "Berchtoldstag (2 januari; bankfeiertag)",
+    "li-lichtmess": "Maria Lichtmess (2 februari; cao-afhankelijk)",
+    "li-fasnachtsdienstag": "Fasnachtsdienstag (47 dagen voor Pasen; bankfeiertag)",
+    "li-maria-geburt": "Maria Geboorte (8 september)",
+    "li-kerstavond": "Kerstavond (24 december; bankfeiertag)",
+    "li-silvester": "Oudjaarsdag (31 december; bankfeiertag)"
   },
   "countries": {
     "NL": "Nederland",
@@ -860,7 +866,8 @@
     "SK": "Slowakije",
     "SI": "Slovenië",
     "SE": "Zweden",
-    "CH": "Zwitserland"
+    "CH": "Zwitserland",
+    "LI": "Liechtenstein"
   },
   "regions": {
     "DR": "Drenthe",

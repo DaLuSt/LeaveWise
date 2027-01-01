@@ -51,6 +51,12 @@ Bank holidays worden per natie geregeld, niet voor het VK als geheel. Zes dagen 
 
 Eenmalige bank holidays (jubilea, rouwdagen) worden niet automatisch opgenomen; voeg die toe als custom feestdag. Bron: [GOV.UK bank holidays](https://www.gov.uk/bank-holidays).
 
+## Spanje (ES)
+
+10 landelijke feestdagen (bron: [BOE – calendario laboral](https://www.boe.es/)): 1 jan, 6 jan (Driekoningen), Goede Vrijdag (mobiel via het paasalgoritme), 1 mei, 15 aug, 12 okt (Fiesta Nacional), 1 nov, 6 dec (Grondwettendag), 8 dec (Onbevlekte Ontvangenis) en 25 dec. Selecteer een autonome gemeenschap in de instellingen voor de wettelijke **dag van die gemeenschap** (o.a. Andalusië 28 feb, Catalonië 11 sep + Sint-Stefanus 26 dec, Madrid 2 mei, Galicia 25 jul, Navarra 3 dec, Ceuta 2 sep, Melilla 17 sep). Castilla-La Mancha en Baskenland kennen geen vaste gemeenschapdag.
+
+**Niet hardcoded** omdat deze per jaar via de BOE verschillen: substitutedagen bij een nationale feestdag op een zondag, Witte Donderdag, Corpus Christi, de keuze San José/Santiago, Paasmaandag in enkele regio's, gemeente- en eilandfeesten (o.a. Canarias) en de islamitische feesten van Ceuta en Melilla. Voeg die toe als custom feestdag voor je eigen regio.
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#11 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#11 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

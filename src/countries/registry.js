@@ -22,6 +22,9 @@ import { getFrenchHolidays } from './fr/holidays.js';
 import { gbConfig } from './gb/config.js';
 import { gbRegions } from './gb/regions.js';
 import { getBritishHolidaysForYear } from './gb/holidays.js';
+import { esConfig } from './es/config.js';
+import { esRegions } from './es/regions.js';
+import { getSpanishHolidaysForYear } from './es/holidays.js';
 
 const registry = {
   NL: {
@@ -81,6 +84,18 @@ const registry = {
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
   },
+  ES: {
+    config: esConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getSpanishHolidaysForYear(year, settings);
+      validateCountryHolidays(holidays, 'ES');
+      return holidays;
+    },
+    getRegions: () => esRegions,
+    // Spain resolves community-specific holidays in getHolidays based on
+    // settings.region, so getRegionHolidays stays empty to avoid duplicates.
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -88,6 +103,7 @@ validateCountryConfig(beConfig);
 validateCountryConfig(deConfig);
 validateCountryConfig(frConfig);
 validateCountryConfig(gbConfig);
+validateCountryConfig(esConfig);
 
 /**
  * @param {string} countryCode

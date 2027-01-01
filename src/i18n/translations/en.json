@@ -451,7 +451,9 @@
     "mt-overwinning": "Our Lady of Victories (8 September)",
     "mt-onafhankelijkheid": "Independence Day (21 September)",
     "mt-onbevlekte-ontvangenis": "Immaculate Conception (8 December)",
-    "mt-republiekdag": "Republic Day (13 December)"
+    "mt-republiekdag": "Republic Day (13 December)",
+    "no-skjaertorsdag": "Maundy Thursday",
+    "no-grondwet": "Constitution Day (17 May)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -476,7 +478,8 @@
     "LV": "Latvia",
     "LT": "Lithuania",
     "LU": "Luxembourg",
-    "MT": "Malta"
+    "MT": "Malta",
+    "NO": "Norway"
   },
   "regions": {
     "DR": "Drenthe",

@@ -139,6 +139,10 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 14 officiële dagen volgens de Maltese overheid: 1 jan, 10 feb, 19 mrt, 31 mrt (Vrijheidsdag), Goede Vrijdag, 1 mei, 7 jun (Sette Giugno), 29 jun, 15 aug, 8 sep (Our Lady of Victories), 21 sep (Onafhankelijkheid), 8 dec, 13 dec (Republiekdag) en 25 dec. **Christ the King is een traditionele viering, geen publieke feestdag; 26 dec staat niet op de officiële lijst.** Weekendcompensatie voor verlof wordt niet gemodelleerd. Valuta: euro. Bron: [gov.mt – Public Holidays](https://www.gov.mt/en/About%20Malta/Pages/Public%20Holidays.aspx).
 
+## Noorwegen (NO)
+
+12 officiële feestdagen: 1 jan, Witte Donderdag, Goede Vrijdag, Paaszondag en -maandag, 1 mei, 17 mei (Grondwetdag), Hemelvaart, Pinksteren en Pinkstermaandag, 25 en 26 dec. **Kerstavond en Oudjaarsdag zijn geen officiële feestdagen**; ze zijn vaak een halve vrije dag, maar dat wordt niet automatisch gemodelleerd. Geen automatische weekendvervanging of regionale feestdagen. Valuta: Noorse kroon (NOK). Bron: [Lovdata – helligdagsloven](https://lovdata.no/dokument/NL/lov/1995-02-24-12).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#28 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#29 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

@@ -451,7 +451,9 @@
     "mt-overwinning": "Unser Lieben Frau vom Siege (8. September)",
     "mt-onafhankelijkheid": "Unabhängigkeitstag (21. September)",
     "mt-onbevlekte-ontvangenis": "Unbefleckte Empfängnis (8. Dezember)",
-    "mt-republiekdag": "Republiktag (13. Dezember)"
+    "mt-republiekdag": "Republiktag (13. Dezember)",
+    "no-skjaertorsdag": "Gründonnerstag",
+    "no-grondwet": "Verfassungstag (17. Mai)"
   },
   "countries": {
     "NL": "Niederlande",
@@ -476,7 +478,8 @@
     "LV": "Lettland",
     "LT": "Litauen",
     "LU": "Luxemburg",
-    "MT": "Malta"
+    "MT": "Malta",
+    "NO": "Norwegen"
   },
   "regions": {
     "DR": "Drenthe",

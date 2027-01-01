@@ -61,6 +61,8 @@ import { luConfig } from './lu/config.js';
 import { getLuxembourgishHolidaysForYear } from './lu/holidays.js';
 import { mtConfig } from './mt/config.js';
 import { getMalteseHolidaysForYear } from './mt/holidays.js';
+import { noConfig } from './no/config.js';
+import { getNorwegianHolidaysForYear } from './no/holidays.js';
 
 const registry = {
   NL: {
@@ -350,6 +352,17 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  NO: {
+    config: noConfig,
+    getHolidays: (year) => {
+      const holidays = getNorwegianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'NO');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -375,6 +388,7 @@ validateCountryConfig(lvConfig);
 validateCountryConfig(ltConfig);
 validateCountryConfig(luConfig);
 validateCountryConfig(mtConfig);
+validateCountryConfig(noConfig);
 
 /**
  * @param {string} countryCode

@@ -25,6 +25,7 @@ const APP_SHELL_PATHS = [
   "public/manifest.json",
   "src/app/application-config.js",
   "src/app/initialization.js",
+  "src/app/link-preferences.js",
   "src/app/router.js",
   "src/app/state.js",
   "src/components/calendar.js",

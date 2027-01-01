@@ -21,6 +21,10 @@ De suite dekt datum-utilities (schrikkeljaren, DST), paasberekening, NL/BE-feest
 
 Data wordt versie 1 opgeslagen in LocalStorage onder `holiday-optimizer:data`. Bij beschadigde of ongeldige data wordt een raw-back-up bewaard onder `holiday-optimizer:corrupted-backup` en start de app met defaults. Gebruik **Instellingen → Gegevensbeheer** voor JSON-back-up, gevalideerde import, CSV- of iCalendar-export, het exporteren/importeren van een **deelplan**, of een bevestigde reset.
 
+## Deelbare links
+
+De interface-taal en het land kunnen met de site-link mee (`?lang=…&country=…`). Bij het openen worden ondersteunde waarden eenmalig toegepast en opgeslagen zoals andere instellingen; taal en land blijven onafhankelijk. Bij het wijzigen in de instellingen synchroniseert de adresbalk mee (`src/app/link-preferences.js`), en de **Deel deze site**-knop in de footer kopieert een link mét deze parameters naar het klembord.
+
 ## Export
 
 - **JSON**: volledige back-up met validatie en migraties bij import.

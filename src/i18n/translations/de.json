@@ -4,7 +4,10 @@
     "tagline": "Klug planen. Mehr Zeit frei machen.",
     "skipToContent": "Zum Inhalt springen",
     "sponsor": "Sponsern",
-    "buyMeACoffee": "Kaffee spendieren"
+    "buyMeACoffee": "Kaffee spendieren",
+    "shareSite": "Diese Seite teilen",
+    "shareCopied": "Link kopiert, inklusive Sprache und Land.",
+    "shareError": "Kopieren fehlgeschlagen. Link: {url}"
   },
   "navigation": {
     "dashboard": "Dashboard",

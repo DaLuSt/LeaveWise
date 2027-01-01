@@ -8,6 +8,7 @@ import { saveState } from './services/storage-service.js';
 import { ROUTES, getRouteFromHash, onRouteChange, navigate } from './app/router.js';
 import { APPLICATION_CONFIG } from './app/application-config.js';
 import { toISODate } from './engine/date-utils.js';
+import { readLinkPreferences, buildShareUrl, syncUrlWithState } from './app/link-preferences.js';
 import { createFormatters, renderMessage, esc } from './components/dom.js';
 import { renderNavigation } from './components/navigation.js';
 import * as dashboard from './components/dashboard.js';
@@ -39,6 +40,23 @@ async function main() {
     onChange: (state) => saveState(state),
   });
 
+  // Shareable links can carry the interface language and country
+  // (?lang=…&country=…); supported values override the stored settings once
+  // and are persisted like any other setting. Language and country stay
+  // independent.
+  const linkPrefs = readLinkPreferences(window.location.search);
+  if (linkPrefs.language || linkPrefs.country) {
+    store.setState((state) => ({
+      ...state,
+      settings: {
+        ...state.settings,
+        ...(linkPrefs.language ? { language: linkPrefs.language } : {}),
+        ...(linkPrefs.country ? { country: linkPrefs.country, region: '' } : {}),
+      },
+    }));
+    if (linkPrefs.language) translator.setLanguage(linkPrefs.language);
+  }
+
   const ctx = {
     store,
     ui: {},
@@ -62,6 +80,7 @@ async function main() {
         ...state,
         settings: { ...state.settings, language },
       }));
+      syncUrlWithState(store.getState());
       renderRoute();
     },
     rerender() {
@@ -90,8 +109,20 @@ async function main() {
         <small><a href="${ROUTES.privacy}">${esc(ctx.t('privacy.link'))}</a></small>
         <small><a class="sponsor-link" href="${APPLICATION_CONFIG.sponsorUrl}"><span aria-hidden="true">♥</span> ${esc(ctx.t('app.sponsor'))}</a></small>
         <small><a class="coffee-link" href="${APPLICATION_CONFIG.coffeeUrl}"><span aria-hidden="true">☕</span> ${esc(ctx.t('app.buyMeACoffee'))}</a></small>
+        <small><button type="button" class="button button-small" data-action="share-site">${esc(ctx.t('app.shareSite'))}</button></small>
       </footer>`;
     if (page.mount) page.mount(ctx);
+  }
+
+  async function shareSite() {
+    const url = buildShareUrl(window.location.href, ctx.state.settings.language, ctx.state.settings.country);
+    try {
+      await navigator.clipboard.writeText(url);
+      ctx.ui.globalMessage = { textKey: 'app.shareCopied', type: 'info' };
+    } catch {
+      ctx.ui.globalMessage = { textKey: 'app.shareError', params: { url }, type: 'error' };
+    }
+    renderRoute();
   }
 
   app.addEventListener('click', (event) => {
@@ -101,6 +132,9 @@ async function main() {
     if (handler) {
       event.preventDefault();
       handler(ctx, element.dataset, event, element);
+    } else if (element.dataset.action === 'share-site') {
+      event.preventDefault();
+      shareSite();
     }
   });
 

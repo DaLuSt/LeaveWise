@@ -284,7 +284,12 @@
     "sharePlanExport": "Exportar plan para compartir (JSON)",
     "sharePlanImport": "Importar plan para compartir (JSON)",
     "sharePlanConfirm": "¿Importar {count} reservas de este plan compartido? Las reservas existentes no se sobrescriben.",
-    "sharePlanSuccess": "{added} reservas importadas, {skipped} omitidas por superposicion."
+    "sharePlanSuccess": "{added} reservas importadas, {skipped} omitidas por superposicion.",
+    "regionalBadge": "Regional",
+    "extraHolidays": "Días festivos adicionales (región o provincia)",
+    "extraHolidaysHelp": "Selecciona aquí días festivos regionales individuales, como días de provincia o comunidad. No necesitas elegir una región.",
+    "searchHolidays": "Buscar día festivo o región",
+    "noSearchResults": "No se encontraron días festivos."
   },
   "holidays": {
     "nieuwjaarsdag": "Año Nuevo",

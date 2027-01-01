@@ -12,6 +12,7 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 
 - Dashboard met saldi, beste periodes en jaaroverzicht
 - Interactieve jaarkalender met boekingen en filters
+- Regionale feestdagen (provincie, Bundesland, gemeenschap) selecteer je individueel via een zoekveld in de instellingen — geen regio-keuze nodig
 - Vakantiecalculator (gewenste dagen of beschikbaar tegoed)
 - Aanbevelingen: langste periodes, efficiëntie en jaarplanning (ook over meerdere kalenderjaren) — altijd met uitleg
 - Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, employer-vrije dagen en databeheer (JSON-back-up, CSV/iCalendar en deelbare JSON-plannen)

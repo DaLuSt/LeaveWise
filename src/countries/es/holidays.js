@@ -104,12 +104,21 @@ export function getSpanishHolidaysForYear(year, settings = {}) {
   const region = settings.region;
   const isValidRegion = esRegions.some((entry) => entry.code === region);
   const regional = isValidRegion
-    ? REGIONAL_DAYS
-        .filter((entry) => entry.regions.includes(region))
-        .map((entry) =>
-          holiday(entry.id, entry.nameKey, `${year}-${pad(entry.month)}-${pad(entry.day)}`, entry.regions),
-        )
+    ? getSpanishRegionalHolidaysForYear(year).filter((entry) => entry.regions.includes(region))
     : [];
 
   return [...nationwide, ...regional];
+}
+
+/**
+ * All statutory autonomous-community days for a year, across all regions.
+ * The settings UI uses this list to let users enable individual regional
+ * days without selecting a region first.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getSpanishRegionalHolidaysForYear(year) {
+  return REGIONAL_DAYS.map((entry) =>
+    holiday(entry.id, entry.nameKey, `${year}-${pad(entry.month)}-${pad(entry.day)}`, entry.regions),
+  );
 }

@@ -15,16 +15,16 @@ import { beConfig } from './be/config.js';
 import { getBelgianHolidays } from './be/holidays.js';
 import { deConfig } from './de/config.js';
 import { deRegions } from './de/regions.js';
-import { getGermanHolidays } from './de/holidays.js';
+import { getGermanHolidays, getGermanRegionalHolidays } from './de/holidays.js';
 import { frConfig } from './fr/config.js';
 import { frRegions } from './fr/regions.js';
-import { getFrenchHolidays } from './fr/holidays.js';
+import { getFrenchHolidays, getFrenchRegionalHolidays } from './fr/holidays.js';
 import { gbConfig } from './gb/config.js';
 import { gbRegions } from './gb/regions.js';
-import { getBritishHolidaysForYear } from './gb/holidays.js';
+import { getBritishHolidaysForYear, getBritishRegionalHolidays } from './gb/holidays.js';
 import { esConfig } from './es/config.js';
 import { esRegions } from './es/regions.js';
-import { getSpanishHolidaysForYear } from './es/holidays.js';
+import { getSpanishHolidaysForYear, getSpanishRegionalHolidaysForYear } from './es/holidays.js';
 import { atConfig } from './at/config.js';
 import { getAustrianHolidaysForYear } from './at/holidays.js';
 import { bgConfig } from './bg/config.js';
@@ -40,6 +40,19 @@ const registry = {
     },
     getRegions: () => nlRegions,
     getRegionHolidays: (year, regionCode) => getDutchRegionHolidays(year, regionCode),
+    getRegionalHolidays: (year) => {
+      const seen = new Set();
+      const holidays = [];
+      for (const region of nlRegions) {
+        for (const holiday of getDutchRegionHolidays(year, region.code)) {
+          if (!seen.has(holiday.id)) {
+            seen.add(holiday.id);
+            holidays.push(holiday);
+          }
+        }
+      }
+      return holidays;
+    },
   },
   BE: {
     config: beConfig,
@@ -51,6 +64,7 @@ const registry = {
     // Belgium has no regional holidays in this module.
     getRegions: () => [],
     getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
   },
   DE: {
     config: deConfig,
@@ -63,6 +77,7 @@ const registry = {
     // Germany resolves state-specific holidays in getHolidays based on
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
+    getRegionalHolidays: (year) => getGermanRegionalHolidays(year),
   },
   FR: {
     config: frConfig,
@@ -75,6 +90,7 @@ const registry = {
     // France resolves the Alsace-Moselle holidays in getHolidays based on
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
+    getRegionalHolidays: (year) => getFrenchRegionalHolidays(year),
   },
   GB: {
     config: gbConfig,
@@ -87,6 +103,7 @@ const registry = {
     // The UK resolves nation-specific holidays in getHolidays based on
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
+    getRegionalHolidays: (year) => getBritishRegionalHolidays(year),
   },
   ES: {
     config: esConfig,
@@ -99,6 +116,7 @@ const registry = {
     // Spain resolves community-specific holidays in getHolidays based on
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
+    getRegionalHolidays: (year) => getSpanishRegionalHolidaysForYear(year),
   },
   AT: {
     config: atConfig,
@@ -110,6 +128,7 @@ const registry = {
     // Austria has no regional public holidays in this module.
     getRegions: () => [],
     getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
   },
   BG: {
     config: bgConfig,
@@ -121,6 +140,7 @@ const registry = {
     // Bulgaria has no regional public holidays in this module.
     getRegions: () => [],
     getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
   },
 };
 
@@ -207,4 +227,24 @@ export function getRegionHolidaysForYear(countryCode, regionCode, year) {
     return [];
   }
   return entry.getRegionHolidays(year, regionCode);
+}
+
+/**
+ * All regional holidays for a country and year, across every region. The
+ * settings UI uses this list to let users enable individual regional days
+ * (for example a province or autonomous-community day) without selecting a
+ * region first.
+ * @param {string} countryCode
+ * @param {number} year
+ * @returns {import('./shared/holiday-schema.js').Holiday[]}
+ * @throws {Error} when the country is not supported
+ */
+export function getRegionalHolidaysForYear(countryCode, year) {
+  const entry = registry[countryCode];
+  if (!entry) {
+    throw new Error(`Unsupported country: ${countryCode}`);
+  }
+  const holidays = entry.getRegionalHolidays(year);
+  validateCountryHolidays(holidays, countryCode);
+  return holidays;
 }

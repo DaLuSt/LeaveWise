@@ -284,7 +284,12 @@
     "sharePlanExport": "Export share plan (JSON)",
     "sharePlanImport": "Import share plan (JSON)",
     "sharePlanConfirm": "Import {count} bookings from this shared plan? Existing bookings are not overwritten.",
-    "sharePlanSuccess": "{added} bookings imported, {skipped} skipped due to overlap."
+    "sharePlanSuccess": "{added} bookings imported, {skipped} skipped due to overlap.",
+    "regionalBadge": "Regional",
+    "extraHolidays": "Extra holidays (region or province)",
+    "extraHolidaysHelp": "Select individual regional holidays here, such as province or community days. You do not need to pick a region.",
+    "searchHolidays": "Search for a holiday or region",
+    "noSearchResults": "No holidays found."
   },
   "holidays": {
     "nieuwjaarsdag": "New Year's Day",

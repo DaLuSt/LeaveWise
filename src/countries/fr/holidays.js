@@ -60,12 +60,21 @@ export function getFrenchHolidays(year, settings = {}) {
     holiday('fr-kerstmis', 'holidays.be-kerstmis', `${year}-12-25`, year),
   ];
 
-  const alsaceMoselle = settings.region === 'ALS'
-    ? [
-        holiday('fr-goede-vrijdag', 'holidays.goede-vrijdag', getGoodFriday(year), year, ['ALS']),
-        holiday('fr-saint-etienne', 'holidays.fr-saint-etienne', `${year}-12-26`, year, ['ALS']),
-      ]
-    : [];
+  const alsaceMoselle = settings.region === 'ALS' ? getFrenchRegionalHolidays(year) : [];
 
   return [...national, ...alsaceMoselle];
+}
+
+/**
+ * All regional holidays for a year (Alsace-Moselle). The settings UI uses
+ * this list to let users enable the individual days without selecting the
+ * region first.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getFrenchRegionalHolidays(year) {
+  return [
+    holiday('fr-goede-vrijdag', 'holidays.goede-vrijdag', getGoodFriday(year), year, ['ALS']),
+    holiday('fr-saint-etienne', 'holidays.fr-saint-etienne', `${year}-12-26`, year, ['ALS']),
+  ];
 }

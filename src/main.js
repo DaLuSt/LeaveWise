@@ -22,10 +22,12 @@ const PAGES = { dashboard, calendar, calculator, recommendations, settings, priv
 const actionHandlers = {};
 const formHandlers = {};
 const changeHandlers = {};
+const inputHandlers = {};
 for (const component of Object.values(PAGES)) {
   Object.assign(actionHandlers, component.actions || {});
   Object.assign(formHandlers, component.forms || {});
   Object.assign(changeHandlers, component.changes || {});
+  Object.assign(inputHandlers, component.inputs || {});
 }
 
 async function main() {
@@ -108,6 +110,13 @@ async function main() {
     event.preventDefault();
     const handler = formHandlers[form.dataset.form];
     if (handler) handler(ctx, form, event);
+  });
+
+  app.addEventListener('input', (event) => {
+    const element = event.target.closest('[data-input]');
+    if (!element) return;
+    const handler = inputHandlers[element.dataset.input];
+    if (handler) handler(ctx, element.dataset, event, element);
   });
 
   app.addEventListener('change', (event) => {

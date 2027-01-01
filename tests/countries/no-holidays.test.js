@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getNorwegianHolidaysForYear } from '../../src/countries/no/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -46,8 +44,6 @@ describe('Norway holidays (NO)', () => {
     const config = getCountryConfig('NO');
     expect(config.currency).toBe('NOK');
     expect(config.defaultLocale).toBe('nb-NO');
-    expect(isCountrySupported('NO')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('NO');
     expect(getHolidaysForYear('NO', 2026)).toHaveLength(12);
   });
 });

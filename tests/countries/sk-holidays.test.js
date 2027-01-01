@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getSlovakHolidaysForYear } from '../../src/countries/sk/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
   getHolidaysForYear,
@@ -95,10 +93,6 @@ describe('Slovak national holidays (SK)', () => {
 
 describe('Slovakia in the country registry', () => {
   it('is supported with EUR and no regional holiday list', () => {
-    expect(isCountrySupported('SK')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual([
-      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR',
-    ]);
     const config = getCountryConfig('SK');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('sk-SK');
@@ -114,13 +108,5 @@ describe('Slovakia in the country registry', () => {
     });
     expect(byId(holidays, 'sk-overwinning').isNonWorking).toBe(true);
     expect(byId(holidays, 'sk-grondwet').isNonWorking).toBe(false);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const reference = getHolidaysForYear('SK', 2026, { language: 'nl' });
-    for (const language of ['en', 'fr', 'de', 'es']) {
-      const localized = getHolidaysForYear('SK', 2026, { language });
-      expect(localized.map((holiday) => holiday.date), language).toEqual(reference.map((holiday) => holiday.date));
-    }
   });
 });

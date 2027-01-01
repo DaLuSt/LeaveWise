@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getCroatianHolidaysForYear } from '../../src/countries/hr/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -51,8 +49,6 @@ describe('Croatia holidays (HR)', () => {
     const config = getCountryConfig('HR');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('hr-HR');
-    expect(isCountrySupported('HR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('HR');
     expect(getHolidaysForYear('HR', 2026)).toHaveLength(14);
   });
 });

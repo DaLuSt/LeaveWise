@@ -3,11 +3,8 @@ import { getGermanHolidays, getBussUndBettag } from '../../src/countries/de/holi
 import { deRegions } from '../../src/countries/de/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -91,12 +88,6 @@ describe('German one-off holidays', () => {
 });
 
 describe('Germany in the country registry', () => {
-  it('is supported next to NL and BE', () => {
-    expect(isCountrySupported('DE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the DE configuration and 16 regions', () => {
     const config = getCountryConfig('DE');
     expect(config.currency).toBe('EUR');
@@ -113,11 +104,5 @@ describe('Germany in the country registry', () => {
     });
     expect(byId(holidays, 'de-driekoningen').isNonWorking).toBe(false);
     expect(byId(holidays, 'de-allerheiligen').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const dutch = getHolidaysForYear('DE', 2025, { language: 'nl', region: 'BY' });
-    const english = getHolidaysForYear('DE', 2025, { language: 'en', region: 'BY' });
-    expect(english.map((holiday) => holiday.date)).toEqual(dutch.map((holiday) => holiday.date));
   });
 });

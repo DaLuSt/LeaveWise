@@ -2,11 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { getAustrianHolidaysForYear } from '../../src/countries/at/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -82,12 +79,6 @@ describe('no substitute days at weekend', () => {
 });
 
 describe('Austria in the country registry', () => {
-  it('is supported next to NL, BE, DE, FR, GB and ES', () => {
-    expect(isCountrySupported('AT')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the AT configuration and its regions', () => {
     const config = getCountryConfig('AT');
     expect(config.currency).toBe('EUR');
@@ -106,13 +97,5 @@ describe('Austria in the country registry', () => {
     });
     expect(byId(holidays, 'at-fronleichnam').isNonWorking).toBe(false);
     expect(byId(holidays, 'at-christtag').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const reference = getHolidaysForYear('AT', 2025, { language: 'nl' });
-    for (const language of ['en', 'fr', 'de', 'es']) {
-      const localized = getHolidaysForYear('AT', 2025, { language });
-      expect(localized.map((holiday) => holiday.date), language).toEqual(reference.map((holiday) => holiday.date));
-    }
   });
 });

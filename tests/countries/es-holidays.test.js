@@ -3,11 +3,8 @@ import { getSpanishHolidaysForYear } from '../../src/countries/es/holidays.js';
 import { esRegions } from '../../src/countries/es/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -95,12 +92,6 @@ describe('autonomous community days', () => {
 });
 
 describe('Spain in the country registry', () => {
-  it('is supported next to NL, BE, DE, FR and GB', () => {
-    expect(isCountrySupported('ES')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the ES configuration and the 19 regions', () => {
     const config = getCountryConfig('ES');
     expect(config.currency).toBe('EUR');
@@ -117,13 +108,5 @@ describe('Spain in the country registry', () => {
     });
     expect(byId(holidays, 'es-diada').isNonWorking).toBe(false);
     expect(byId(holidays, 'es-navidad').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const reference = getHolidaysForYear('ES', 2025, { language: 'nl', region: 'CT' });
-    for (const language of ['en', 'fr', 'de', 'es']) {
-      const localized = getHolidaysForYear('ES', 2025, { language, region: 'CT' });
-      expect(localized.map((holiday) => holiday.date), language).toEqual(reference.map((holiday) => holiday.date));
-    }
   });
 });

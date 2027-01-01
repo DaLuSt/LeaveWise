@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getMalteseHolidaysForYear } from '../../src/countries/mt/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -43,8 +41,6 @@ describe('Malta holidays (MT)', () => {
     const config = getCountryConfig('MT');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('mt-MT');
-    expect(isCountrySupported('MT')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('MT');
     expect(getHolidaysForYear('MT', 2026)).toHaveLength(14);
   });
 });

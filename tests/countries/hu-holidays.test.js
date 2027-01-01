@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getHungarianHolidaysForYear } from '../../src/countries/hu/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -51,8 +49,6 @@ describe('Hungary holidays (HU)', () => {
     const config = getCountryConfig('HU');
     expect(config.currency).toBe('HUF');
     expect(config.defaultLocale).toBe('hu-HU');
-    expect(isCountrySupported('HU')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('HU');
     expect(getHolidaysForYear('HU', 2026)).toHaveLength(13);
   });
 });

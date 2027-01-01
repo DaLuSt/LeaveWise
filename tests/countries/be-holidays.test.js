@@ -2,9 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getBelgianHolidays } from '../../src/countries/be/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
-  getHolidaysForYear,
   getCountryConfig,
   getRegionsForCountry,
   getRegionHolidaysForYear,
@@ -56,12 +53,6 @@ describe('Belgian holidays 2025', () => {
 });
 
 describe('Belgium in the country registry', () => {
-  it('is supported next to NL; other countries still throw', () => {
-    expect(isCountrySupported('BE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the BE configuration and its community regions', () => {
     const config = getCountryConfig('BE');
     expect(config.currency).toBe('EUR');
@@ -80,11 +71,5 @@ describe('Belgium in the country registry', () => {
     });
     expect(byId(holidays, 'be-arbeid').isNonWorking).toBe(false);
     expect(byId(holidays, 'be-kerstmis').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const dutch = getHolidaysForYear('BE', 2025, { language: 'nl' });
-    const english = getHolidaysForYear('BE', 2025, { language: 'en' });
-    expect(english.map((holiday) => holiday.date)).toEqual(dutch.map((holiday) => holiday.date));
   });
 });

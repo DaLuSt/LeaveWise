@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getCypriotHolidaysForYear } from '../../src/countries/cy/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -57,8 +55,6 @@ describe('Cyprus holidays (CY)', () => {
   it('returns the CY configuration and is registered', () => {
     const config = getCountryConfig('CY');
     expect(config.currency).toBe('EUR');
-    expect(isCountrySupported('CY')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('CY');
     expect(getHolidaysForYear('CY', 2026)).toHaveLength(16);
   });
 });

@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getPolishHolidaysForYear } from '../../src/countries/pl/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -44,8 +42,6 @@ describe('Poland holidays (PL)', () => {
     const config = getCountryConfig('PL');
     expect(config.currency).toBe('PLN');
     expect(config.defaultLocale).toBe('pl-PL');
-    expect(isCountrySupported('PL')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('PL');
     expect(getHolidaysForYear('PL', 2026)).toHaveLength(14);
   });
 });

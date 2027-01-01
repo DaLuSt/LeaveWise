@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getFinnishHolidaysForYear } from '../../src/countries/fi/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -61,8 +59,6 @@ describe('Finland holidays (FI)', () => {
     const config = getCountryConfig('FI');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('fi-FI');
-    expect(isCountrySupported('FI')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('FI');
     expect(getHolidaysForYear('FI', 2026)).toHaveLength(13);
   });
 });

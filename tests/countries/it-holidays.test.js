@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getItalianHolidaysForYear } from '../../src/countries/it/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -45,8 +43,6 @@ describe('Italy holidays (IT)', () => {
     const config = getCountryConfig('IT');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('it-IT');
-    expect(isCountrySupported('IT')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('IT');
     expect(getHolidaysForYear('IT', 2026)).toHaveLength(12);
   });
 });

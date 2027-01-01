@@ -790,7 +790,14 @@
     "ro-unie": "Tag der Vereinigung der rumänischen Fürstentümer (24. Januar)",
     "ro-kinderdag": "Tag des Kindes (1. Juni)",
     "ro-sint-andreas": "AndreasTag (30. November)",
-    "ro-nationale-dag": "Nationalfeiertag Rumäniens (1. Dezember)"
+    "ro-nationale-dag": "Nationalfeiertag Rumäniens (1. Dezember)",
+    "sk-overwinning": "Tag des Sieges über den Faschismus (8. Mai)",
+    "sk-snp": "Jahrestag des Slowakischen Nationalaufstands (29. August)",
+    "sk-grondwet": "Tag der Verfassung der Slowakischen Republik (1. September)",
+    "sk-olv-zeven-smarten": "Unser Lieben Frau von den Sieben Schmerzen (15. September)",
+    "sk-tsjecho-slowakije": "Tag des unabhängigen Tschechoslowakischen Staates (28. Oktober)",
+    "sk-vrijheid-democratie": "Tag des Kampfes für Freiheit und Demokratie (17. November)",
+    "sk-kerstavond": "Heiligabend (24. Dezember)"
   },
   "countries": {
     "NL": "Niederlande",
@@ -819,7 +826,8 @@
     "NO": "Norwegen",
     "PL": "Polen",
     "PT": "Portugal",
-    "RO": "Rumänien"
+    "RO": "Rumänien",
+    "SK": "Slowakei"
   },
   "regions": {
     "DR": "Drenthe",

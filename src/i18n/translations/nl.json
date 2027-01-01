@@ -790,7 +790,14 @@
     "ro-unie": "Dag van de Unie der Prinsipalen (24 januari)",
     "ro-kinderdag": "Kinderdag (1 juni)",
     "ro-sint-andreas": "Sint-Andreasdag (30 november)",
-    "ro-nationale-dag": "Nationale Dag van Roemenië (1 december)"
+    "ro-nationale-dag": "Nationale Dag van Roemenië (1 december)",
+    "sk-overwinning": "Overwinningsdag over het fascisme (8 mei)",
+    "sk-snp": "Herdenking van de Slowaakse Nationale Opstand (29 augustus)",
+    "sk-grondwet": "Grondwettendag van Slowakije (1 september)",
+    "sk-olv-zeven-smarten": "O.L.V. van de Zeven Smarten (15 september)",
+    "sk-tsjecho-slowakije": "Dag van de Onafhankelijke Tsjecho-Slowaakse Staat (28 oktober)",
+    "sk-vrijheid-democratie": "Dag van de Strijd voor Vrijheid en Democratie (17 november)",
+    "sk-kerstavond": "Kerstavond (24 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -819,7 +826,8 @@
     "NO": "Noorwegen",
     "PL": "Polen",
     "PT": "Portugal",
-    "RO": "Roemenië"
+    "RO": "Roemenië",
+    "SK": "Slowakije"
   },
   "regions": {
     "DR": "Drenthe",

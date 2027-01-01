@@ -74,6 +74,8 @@ import {
 import { ptRegions } from './pt/regions.js';
 import { roConfig } from './ro/config.js';
 import { getRomanianHolidaysForYear } from './ro/holidays.js';
+import { skConfig } from './sk/config.js';
+import { getSlovakHolidaysForYear } from './sk/holidays.js';
 
 const registry = {
   NL: {
@@ -407,6 +409,17 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  SK: {
+    config: skConfig,
+    getHolidays: (year) => {
+      const holidays = getSlovakHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'SK');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -436,6 +449,7 @@ validateCountryConfig(noConfig);
 validateCountryConfig(plConfig);
 validateCountryConfig(ptConfig);
 validateCountryConfig(roConfig);
+validateCountryConfig(skConfig);
 
 /**
  * @param {string} countryCode

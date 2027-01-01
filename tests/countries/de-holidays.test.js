@@ -93,8 +93,8 @@ describe('German one-off holidays', () => {
 describe('Germany in the country registry', () => {
   it('is supported next to NL and BE', () => {
     expect(isCountrySupported('DE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL']);
-    expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT']);
+    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
   });
 
   it('returns the DE configuration and 16 regions', () => {

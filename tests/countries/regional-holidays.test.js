@@ -95,6 +95,6 @@ describe('regional holiday listings', () => {
   });
 
   it('throws for unsupported countries', () => {
-    expect(() => getRegionalHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
+    expect(() => getRegionalHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
   });
 });

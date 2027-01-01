@@ -4,7 +4,7 @@
 
 ## Regionale feestdagen selecteren
 
-In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, BE, DE, FR, GB, ES, AT) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio of provincie. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
+In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, BE, DE, FR, GB, ES, AT, PT) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio, provincie of Portugese gemeente. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
 
 ## Nederland (NL)
 
@@ -147,6 +147,15 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 14 officiële vrije dagen vanaf 2025: 1 jan, 6 jan, Paaszondag en -maandag (westers Pasen), 1 mei, 3 mei (Constitutiedag), Pinksteren, Frontleichnam (Paaszondag + 60), 15 aug, 1 nov, 11 nov (Onafhankelijkheid), **24 dec (Kerstavond, sinds 2025)**, 25 en 26 dec. Vóór 2025 zijn het er 13 zonder Kerstavond. **Goede Vrijdag is geen feestdag.** Weekendcompensatie wordt niet automatisch als substitutedag berekend. Valuta: Poolse zloty (PLN). Bron: [Zielona Linia – święta wolne od pracy](https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/).
 
+## Portugal (PT)
+
+13 verplichte nationale feestdagen volgens artikel 234 van de Portugese arbeidswet: 1 jan, Goede Vrijdag, Paaszondag, 25 apr, 1 mei, Corpus Christi (Paaszondag + 60), 10 jun, 15 aug, 5 okt, 1 nov, 1 dec, 8 dec en 25 dec. Er is **geen nationale Paasmaandag** en er worden geen automatische substitutedagen bij weekendval toegevoegd. Bron: [DGAEP – Feriados](https://www.dgaep.gov.pt/stap/infoPage.cfm?objid=9a36961c-71bc-40de-8ee0-5cdeb2dea832&KeepThis=true) en [Código do Trabalho, art. 234](https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-73982045).
+
+- **Carnavalsdinsdag** is facultatief en staat niet in de nationale lijst; je kunt hem apart aanvinken.
+- **Azoren**: de Tweede Pinksterdag is de Dag van de Autonome Regio ([Decreto Regional 13/80/A](https://diariodarepublica.pt/dr/detalhe/decreto-regional/13-1980-470865)).
+- **Madeira**: 1 jul (Dag van de Regio), 26 dec (Primeira Oitava) en sinds 2025 ook 2 apr (Dag van de Autonomie, [Decreto Legislativo Regional 17/2024/M](https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/17-2024-900164436)).
+- **308 gemeentefeesten**: deze zijn volgens artikel 235 facultatief voor private werkgevers en hangen af van de cao of arbeidsovereenkomst. Ze staan daarom standaard op “werkdag” en kun je individueel via het zoekveld aanvinken. De regels en Portugese feestdagenamen zijn afgeleid van [edubar22/feriados-pt](https://github.com/edubar22/feriados-pt), `data/municipios.json`; niet elke gemeente is individueel aan een officiële bron geverifieerd. Controleer bij twijfel de gemeente en je cao. De dataset is CC BY-SA 4.0 gelicenseerd en is afgeleid van de Portugstalige Wikipedia en gemeentesbronnen; de afgeleide gegevens in `src/countries/pt/municipalities.js` blijven onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) beschikbaar. Voor Povoação is in de bron een verificatievoorbehoud opgenomen. Zie ook de [derde-partijenmelding](https://github.com/DaLuSt/LeaveWise/blob/main/THIRD_PARTY_NOTICES.md).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#30 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#31 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

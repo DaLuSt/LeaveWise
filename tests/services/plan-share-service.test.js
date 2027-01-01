@@ -41,7 +41,7 @@ describe('plan share service', () => {
       parseSharePlan(JSON.stringify({ type: PLAN_SHARE_TYPE, version: 99, country: 'NL', bookings: [] })),
     ).toThrow(/importInvalid/);
     expect(() =>
-      parseSharePlan(JSON.stringify({ type: PLAN_SHARE_TYPE, version: 1, country: 'PT', bookings: [] })),
+      parseSharePlan(JSON.stringify({ type: PLAN_SHARE_TYPE, version: 1, country: 'XX', bookings: [] })),
     ).toThrow(/importInvalid/);
     expect(() =>
       parseSharePlan(

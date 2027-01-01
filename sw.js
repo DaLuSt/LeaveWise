@@ -11,7 +11,7 @@
  * This file is served from the repository root (also on GitHub Pages) so the
  * worker scope covers the whole app, including repository subpaths.
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE_NAME = 'vakantieplanner-' + VERSION;
 const SCOPE = self.registration.scope;
 
@@ -98,6 +98,10 @@ const APP_SHELL_PATHS = [
   "src/countries/no/holidays.js",
   "src/countries/pl/config.js",
   "src/countries/pl/holidays.js",
+  "src/countries/pt/config.js",
+  "src/countries/pt/holidays.js",
+  "src/countries/pt/municipalities.js",
+  "src/countries/pt/regions.js",
   "src/countries/registry.js",
   "src/countries/shared/holiday-schema.js",
   "src/engine/date-utils.js",

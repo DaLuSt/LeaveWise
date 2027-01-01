@@ -1,5 +1,7 @@
 # Vakantieplanner · Holiday Optimizer
 
+**[Website (GitHub Pages)](https://DaLuSt.github.io/LeaveWise/)** — de site wordt automatisch gegenereerd door de GitHub Actions-workflow bij elke push naar `main` en is online zodra GitHub Pages is geactiveerd (Settings → Pages → Source: GitHub Actions).
+
 **Haal meer uit je vakantiedagen. Plan smarter. Take more time off.**
 
 Vakantieplanner (Holiday Optimizer) is een statische webapplicatie die je helpt je jaarlijkse vakantiedagen optimaal in te plannen. De app combineert officiële feestdagen, weekenden, je werkweek, je vakantietegoed en al geboekte vakanties om de beste vrije periodes te berekenen en rangschikken.

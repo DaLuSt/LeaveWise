@@ -72,6 +72,8 @@ async function main() {
     const page = PAGES[route] || PAGES.dashboard;
     document.documentElement.lang = ctx.lang;
     document.title = `${ctx.t('app.name')} · ${ctx.t(`navigation.${route}`)}`;
+    const skipLink = document.querySelector('.skip-link');
+    if (skipLink) skipLink.textContent = ctx.t('app.skipToContent');
     applyTheme(ctx.state.settings.theme);
     app.innerHTML = `
       ${renderNavigation(ctx, route)}

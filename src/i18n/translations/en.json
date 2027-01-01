@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Holiday Optimizer",
-    "tagline": "Plan smarter. Take more time off."
+    "tagline": "Plan smarter. Take more time off.",
+    "skipToContent": "Skip to content"
   },
   "navigation": {
     "dashboard": "Dashboard",

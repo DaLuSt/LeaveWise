@@ -74,7 +74,8 @@ export function renderMessage(ctx, key = 'message') {
   delete ctx.ui[key];
   const text = message.textKey ? ctx.t(message.textKey, message.params) : message.text;
   const type = message.type || 'success';
-  return `<div class="alert alert-${type}" role="status">${esc(text)}</div>`;
+  const role = type === 'error' ? 'alert' : 'status';
+  return `<div class="alert alert-${type}" role="${role}">${esc(text)}</div>`;
 }
 
 /** Queue a notification message for the next render. */

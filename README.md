@@ -16,6 +16,10 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 - Aanbevelingen: langste periodes, efficiëntier en jaarplanning — altijd met uitleg
 - Instellingen voor werkweek, feestdagbeleid en databeheer (JSON/CSV/iCalendar)
 
+## Toegankelijkheid
+
+Conformance target: **WCAG 2.2 level AA** (benchmark **EN 301 549 V3.2.1**, kader European Accessibility Act). Details en auditstatus staan in de [wiki – Toegankelijkheid](https://github.com/DaLuSt/LeaveWise/wiki/Toegankelijkheid).
+
 ## Snel starten
 
 ```bash

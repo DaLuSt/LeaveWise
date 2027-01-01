@@ -71,8 +71,8 @@ describe('movable dates in another year', () => {
 describe('France in the country registry', () => {
   it('is supported next to NL, BE and DE', () => {
     expect(isCountrySupported('FR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL']);
-    expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT']);
+    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
   });
 
   it('returns the FR configuration and the ALS region', () => {

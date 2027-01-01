@@ -65,6 +65,13 @@ import { noConfig } from './no/config.js';
 import { getNorwegianHolidaysForYear } from './no/holidays.js';
 import { plConfig } from './pl/config.js';
 import { getPolishHolidaysForYear } from './pl/holidays.js';
+import { ptConfig } from './pt/config.js';
+import {
+  getPortugueseHolidaysForYear,
+  getPortugueseRegionalHolidaysForYear,
+  getPortugueseRegionHolidays,
+} from './pt/holidays.js';
+import { ptRegions } from './pt/regions.js';
 
 const registry = {
   NL: {
@@ -376,6 +383,17 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  PT: {
+    config: ptConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getPortugueseHolidaysForYear(year, settings);
+      validateCountryHolidays(holidays, 'PT');
+      return holidays;
+    },
+    getRegions: () => ptRegions,
+    getRegionHolidays: (year, regionCode) => getPortugueseRegionHolidays(year, regionCode),
+    getRegionalHolidays: (year) => getPortugueseRegionalHolidaysForYear(year),
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -403,6 +421,7 @@ validateCountryConfig(luConfig);
 validateCountryConfig(mtConfig);
 validateCountryConfig(noConfig);
 validateCountryConfig(plConfig);
+validateCountryConfig(ptConfig);
 
 /**
  * @param {string} countryCode

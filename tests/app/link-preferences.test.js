@@ -18,8 +18,9 @@ describe('shareable link preferences', () => {
   });
 
   it('ignores unsupported or unknown values', () => {
-    expect(readLinkPreferences('?lang=xx&country=PT')).toEqual({});
-    expect(readLinkPreferences('?lang=fr&country=PT')).toEqual({ language: 'fr' });
+    expect(readLinkPreferences('?lang=xx&country=XX')).toEqual({});
+    expect(readLinkPreferences('?lang=fr&country=XX')).toEqual({ language: 'fr' });
+    expect(readLinkPreferences('?lang=fr&country=PT')).toEqual({ language: 'fr', country: 'PT' });
   });
 
   it('builds a shareable URL with language and country', () => {

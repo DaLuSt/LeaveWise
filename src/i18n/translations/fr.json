@@ -432,7 +432,26 @@
     "lv-jani": "Jour de Jāņi (24 juin)",
     "lv-proclamatie": "Proclamation de la république de Lettonie (18 novembre)",
     "lv-kerstavond": "Veille de Noël (24 décembre)",
-    "lv-oudjaarsdag": "Saint-Sylvestre (31 décembre)"
+    "lv-oudjaarsdag": "Saint-Sylvestre (31 décembre)",
+    "lt-staatelijkheid": "Restauration de l’État (16 février)",
+    "lt-onafhankelijkheid": "Restauration de l’indépendance (11 mars)",
+    "lt-moedersdag": "Fête des mères (premier dimanche de mai)",
+    "lt-vadersdag": "Fête des pères (premier dimanche de juin)",
+    "lt-jonines": "Rasos et Joninės (24 juin)",
+    "lt-mindaugas": "Fête de l’État et de Mindaugas (6 juillet)",
+    "lt-allerzielen": "Commémoration des fidèles défunts (2 novembre)",
+    "lt-kerstavond": "Veille de Noël (24 décembre)",
+    "lu-europadag": "Journée de l’Europe (9 mai)",
+    "lu-nationale-dag": "Fête nationale (23 juin)",
+    "mt-sint-paulus": "Naufrage de saint Paul (10 février)",
+    "mt-sint-jozef": "Fête de saint Joseph (19 mars)",
+    "mt-vrijheidsdag": "Jour de la Liberté (31 mars)",
+    "mt-sette-giugno": "Sette Giugno (7 juin)",
+    "mt-sint-petrus-paulus": "Fête de saint Pierre et saint Paul (29 juin)",
+    "mt-overwinning": "Notre-Dame de la Victoire (8 septembre)",
+    "mt-onafhankelijkheid": "Jour de l’indépendance (21 septembre)",
+    "mt-onbevlekte-ontvangenis": "Immaculée Conception (8 décembre)",
+    "mt-republiekdag": "Jour de la République (13 décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -454,7 +473,10 @@
     "IE": "Irlande",
     "IS": "Islande",
     "IT": "Italie",
-    "LV": "Lettonie"
+    "LV": "Lettonie",
+    "LT": "Lituanie",
+    "LU": "Luxembourg",
+    "MT": "Malte"
   },
   "regions": {
     "DR": "Drinthe",

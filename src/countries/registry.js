@@ -55,6 +55,12 @@ import { itConfig } from './it/config.js';
 import { getItalianHolidaysForYear } from './it/holidays.js';
 import { lvConfig } from './lv/config.js';
 import { getLatvianHolidaysForYear } from './lv/holidays.js';
+import { ltConfig } from './lt/config.js';
+import { getLithuanianHolidaysForYear } from './lt/holidays.js';
+import { luConfig } from './lu/config.js';
+import { getLuxembourgishHolidaysForYear } from './lu/holidays.js';
+import { mtConfig } from './mt/config.js';
+import { getMalteseHolidaysForYear } from './mt/holidays.js';
 
 const registry = {
   NL: {
@@ -311,6 +317,39 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  LT: {
+    config: ltConfig,
+    getHolidays: (year) => {
+      const holidays = getLithuanianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'LT');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  LU: {
+    config: luConfig,
+    getHolidays: (year) => {
+      const holidays = getLuxembourgishHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'LU');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  MT: {
+    config: mtConfig,
+    getHolidays: (year) => {
+      const holidays = getMalteseHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'MT');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -333,6 +372,9 @@ validateCountryConfig(ieConfig);
 validateCountryConfig(isConfig);
 validateCountryConfig(itConfig);
 validateCountryConfig(lvConfig);
+validateCountryConfig(ltConfig);
+validateCountryConfig(luConfig);
+validateCountryConfig(mtConfig);
 
 /**
  * @param {string} countryCode

@@ -432,7 +432,26 @@
     "lv-jani": "Jāņi Day (24 June)",
     "lv-proclamatie": "Proclamation of the Republic of Latvia (18 November)",
     "lv-kerstavond": "Christmas Eve (24 December)",
-    "lv-oudjaarsdag": "New Year's Eve (31 December)"
+    "lv-oudjaarsdag": "New Year's Eve (31 December)",
+    "lt-staatelijkheid": "Restoration of the State Day (16 February)",
+    "lt-onafhankelijkheid": "Restoration of Independence Day (11 March)",
+    "lt-moedersdag": "Mother's Day (first Sunday in May)",
+    "lt-vadersdag": "Father's Day (first Sunday in June)",
+    "lt-jonines": "Rasos and Joninės (24 June)",
+    "lt-mindaugas": "Statehood and Mindaugas Day (6 July)",
+    "lt-allerzielen": "All Souls' Day (2 November)",
+    "lt-kerstavond": "Christmas Eve (24 December)",
+    "lu-europadag": "Europe Day (9 May)",
+    "lu-nationale-dag": "National Day (23 June)",
+    "mt-sint-paulus": "Feast of St Paul's Shipwreck (10 February)",
+    "mt-sint-jozef": "Feast of St Joseph (19 March)",
+    "mt-vrijheidsdag": "Freedom Day (31 March)",
+    "mt-sette-giugno": "Sette Giugno (7 June)",
+    "mt-sint-petrus-paulus": "Feast of St Peter and St Paul (29 June)",
+    "mt-overwinning": "Our Lady of Victories (8 September)",
+    "mt-onafhankelijkheid": "Independence Day (21 September)",
+    "mt-onbevlekte-ontvangenis": "Immaculate Conception (8 December)",
+    "mt-republiekdag": "Republic Day (13 December)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -454,7 +473,10 @@
     "IE": "Ireland",
     "IS": "Iceland",
     "IT": "Italy",
-    "LV": "Latvia"
+    "LV": "Latvia",
+    "LT": "Lithuania",
+    "LU": "Luxembourg",
+    "MT": "Malta"
   },
   "regions": {
     "DR": "Drenthe",

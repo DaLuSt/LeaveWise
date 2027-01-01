@@ -783,7 +783,14 @@
     "pt-municipal-agueda": "Férié municipal : Pentecostes (Festa de São Geraldo)",
     "pt-municipal-evora": "Férié municipal : São Pedro",
     "pt-municipal-ilhavo": "Férié municipal : Segunda-feira de Páscoa",
-    "pt-municipal-obidos": "Férié municipal : Tomada de Óbidos aos mouros"
+    "pt-municipal-obidos": "Férié municipal : Tomada de Óbidos aos mouros",
+    "ro-tweede-januari": "2 janvier",
+    "ro-boboteaza": "Épiphanie (Boboteaza)",
+    "ro-sint-johannes-de-doper": "Saint Jean Baptiste",
+    "ro-unie": "Jour de l’Union des Principautés roumaines (24 janvier)",
+    "ro-kinderdag": "Fête de l’enfance (1er juin)",
+    "ro-sint-andreas": "Saint André (30 novembre)",
+    "ro-nationale-dag": "Fête nationale de la Roumanie (1er décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -811,7 +818,8 @@
     "MT": "Malte",
     "NO": "Norvège",
     "PL": "Pologne",
-    "PT": "Portugal"
+    "PT": "Portugal",
+    "RO": "Roumanie"
   },
   "regions": {
     "DR": "Drinthe",

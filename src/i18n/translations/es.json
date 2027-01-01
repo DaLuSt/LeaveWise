@@ -783,7 +783,14 @@
     "pt-municipal-agueda": "Festivo municipal: Pentecostes (Festa de São Geraldo)",
     "pt-municipal-evora": "Festivo municipal: São Pedro",
     "pt-municipal-ilhavo": "Festivo municipal: Segunda-feira de Páscoa",
-    "pt-municipal-obidos": "Festivo municipal: Tomada de Óbidos aos mouros"
+    "pt-municipal-obidos": "Festivo municipal: Tomada de Óbidos aos mouros",
+    "ro-tweede-januari": "2 de enero",
+    "ro-boboteaza": "Epifanía (Boboteaza)",
+    "ro-sint-johannes-de-doper": "San Juan Bautista",
+    "ro-unie": "Día de la Unión de los Principados Rumanos (24 de enero)",
+    "ro-kinderdag": "Día del Niño (1 de junio)",
+    "ro-sint-andreas": "San Andrés (30 de noviembre)",
+    "ro-nationale-dag": "Día Nacional de Rumanía (1 de diciembre)"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -811,7 +818,8 @@
     "MT": "Malta",
     "NO": "Noruega",
     "PL": "Polonia",
-    "PT": "Portugal"
+    "PT": "Portugal",
+    "RO": "Rumanía"
   },
   "regions": {
     "DR": "Drente",

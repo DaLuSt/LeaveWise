@@ -25,6 +25,10 @@ Data wordt versie 1 opgeslagen in LocalStorage onder `holiday-optimizer:data`. B
 
 De interface-taal en het land kunnen met de site-link mee (`?lang=…&country=…`). Bij het openen worden ondersteunde waarden eenmalig toegepast en opgeslagen zoals andere instellingen; taal en land blijven onafhankelijk. Bij het wijzigen in de instellingen synchroniseert de adresbalk mee (`src/app/link-preferences.js`), en de **Deel deze site**-knop in de footer kopieert een link mét deze parameters naar het klembord.
 
+## Thema's
+
+Naast Licht, Donker en Systeem zijn er vier vakantie-thema's (`src/app/theme-palettes.js`): **Sneeuw**, **Strand**, **Berg** en **Verrassing** (willekeurig gekozen uit drie handgekozen palettes: zonsondergang, tropen en lavendel-dusk). Een palette overschrijft een subset van de design tokens; het overige erft het lichte thema. Alle palettes worden op WCAG 2.2 AA contrast getest (`tests/app/contrast.test.js`), en de willekeurige palette wordt gememoïseerd zodat re-renders niet flikkeren.
+
 ## Export
 
 - **JSON**: volledige back-up met validatie en migraties bij import.

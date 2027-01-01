@@ -4,7 +4,7 @@
 
 ## Regionale feestdagen selecteren
 
-In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, BE, DE, FR, GB, ES, AT, PT) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio, provincie of Portugese gemeente. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
+In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, BE, DE, FR, GB, ES, AT, PT, CH) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio, provincie of Portugese gemeente. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
 
 ## Nederland (NL)
 
@@ -172,6 +172,17 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 13 officiële feestdagen volgens [Lag (1989:253) om allmänna helgdagar](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/): 1 jan, 6 jan (Driekoningen), Goede Vrijdag, Pasen en Paasmaandag (westers Pasen), 1 mei, Hemelvaart, 6 juni (Nationale Dag), Pinksteren, **Midzomerdag (zaterdag tussen 20 en 26 juni)** en **Allerheiligen (zaterdag tussen 31 okt en 6 nov)**, 25 en 26 dec. Zondagen, inclusief Pasen en Pinksteren, tellen volgens de wet mee als algemene feestdagen. **Midsommaraand, kerstavond en oudjaarsdag zijn de facto vrije dagen, geen officiële feestdagen.** Er zijn geen automatische weekend-substitutiedagen of regionale feestdagen; cao- en bedrijfsspecifieke dagen kun je zelf configureren. Valuta: Zweedse kroon (SEK).
 
+## Zwitserland (CH)
+
+**1 augustus is de enige federale feestdag.** De module neemt vier dagen op die in alle kantons als basis gelden (1 jan, Hemelvaart, 1 aug en 25 dec) en kantonsbrede feestdagen voor alle 26 kantons. De module gebruikt namespaced codes (`CH-ZH`, `CH-BE`, …) om botsingen met andere landregio’s te voorkomen. Valuta: Zwitserse frank (CHF).
+
+- Kantonsbrede dagen zoals 2 jan, 6 jan, 19 mrt, Goede Vrijdag, Paasmaandag, 1 mei, Pinkstermaandag, Fronleichnam, 15 aug, 1 nov, 8 dec en 26 dec, plus kantonspecifieke dagen zoals 23 jun (Jura), 29 jun (Ticino), 25 sep (Obwalden), 31 dec (Genève), 1 mrt (Neuchâtel), Näfelser Fahrt (Glarus), Jeûne genevois (Genève) en Bettagsmontag (Vaud).
+- **Lokale uitzonderingen** in Aargau, Freiburg, Neuchâtel en Solothurn staan apart in het zoekveld en worden niet automatisch bij een gekozen kanton toegevoegd. Selecteer alleen de dagen die voor jouw district of gemeente gelden. Gemeentelijke patroonsfeesten en halvedagen (zoals 1 mei namiddags in Solothurn) worden niet als volle vrije dag gemodelleerd; voeg die toe als custom dag.
+- Voorwaarde voor 26 dec in Uri, Appenzell Ausserrhoden en Appenzell Innerrhoden is geïmplementeerd volgens de federale bronlijst. De expliciete zondag-regels voor 2 jan/26 dec in Neuchâtel en Genève en 2 aug in Genève zijn ook meegenomen; andere substitutedagen worden niet automatisch geraden.
+- Een officiële feestdag is niet automatisch een betaalde vrije dag. Kantons mogen volgens art. 20a ArG maximaal acht extra dagen aan zondagen gelijkstellen; cao en arbeidsovereenkomst bepalen de rest.
+
+Bronnen: [BJ – gesetzliche Feiertage](https://www.bj.admin.ch/dam/de/sd-web/MW4dthCLc4Nv/kant-feiertage.pdf), [SECO – Feiertage Schweiz (12.12.2024)](https://www.seco.admin.ch/dam/de/sd-web/x5LtHPJdNis5/Anhang-Feiertage-Schweiz-Auszug-ArG-ArGV2-p0-db-2-2000), [ch.ch – Feiertage](https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/) en de kantonale pagina’s van [Genève](https://www.ge.ch/vacances-scolaires-jours-feries/jours-feries-officiels), [Vaud](https://www.vd.ch/formation/jours-feries-et-vacances-scolaires/jours-feries-et-vacances-scolaires-2026), [Glarus](https://www.gl.ch/portrait/naefelser-fahrt.html/207) en [Neuchâtel](https://www.ne.ch/themes/economie-et-emploi/jours-feries-officiels).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#36 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Het resterende land-issue met een onderzocht startpunt is [Liechtenstein (#37)](https://github.com/DaLuSt/LeaveWise/issues/37). Definitieve data verifiëren aan de officiële bron bij implementatie.

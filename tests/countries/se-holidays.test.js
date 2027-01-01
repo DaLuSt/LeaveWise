@@ -107,7 +107,7 @@ describe('Sweden in the country registry', () => {
   it('is supported with SEK and no regional holiday list', () => {
     expect(isCountrySupported('SE')).toBe(true);
     expect(listSupportedCountries().map((country) => country.countryCode)).toEqual([
-      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE',
+      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH',
     ]);
     const config = getCountryConfig('SE');
     expect(config.currency).toBe('SEK');

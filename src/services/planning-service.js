@@ -28,6 +28,12 @@ function round2(value) {
   return Math.round(value * 100) / 100;
 }
 
+// Leave balances keep four decimals so hour-based bookings (e.g. 3 of 8
+// hours = 0.375 days) are not rounded away.
+function round4(value) {
+  return Math.round(value * 10000) / 10000;
+}
+
 /**
  * Build a normalized day context for a date range from application state.
  * @param {Object} state
@@ -38,11 +44,13 @@ function round2(value) {
  */
 export function buildContext(state, startISO, endISO, { recommendedDays = [] } = {}) {
   const holidaysByDate = buildHolidaysByDate(state.settings.country, startISO, endISO, state);
+  const workHoursByWeekday = state.settings.workHours || {};
   return createDayContext({
     workingDays: state.settings.workingDays,
+    workHoursByWeekday,
     holidaysByDate,
     customNonWorkingDays: new Set(state.customNonWorkingDays),
-    bookingsByDate: expandBookings(state.bookings),
+    bookingsByDate: expandBookings(state.bookings, { workHoursByWeekday }),
     recommendedDays: new Set(recommendedDays),
   });
 }
@@ -51,7 +59,7 @@ export function buildContext(state, startISO, endISO, { recommendedDays = [] } =
 export function getPlannedLeaveDays(state) {
   if (state.bookings.length === 0) return 0;
   let total = 0;
-  const bookingsByDate = expandBookings(state.bookings);
+  const bookingsByDate = expandBookings(state.bookings, { workHoursByWeekday: state.settings.workHours || {} });
   const years = new Set(state.bookings.map((booking) => getYear(booking.startDate)));
   for (const year of years) {
     const { startDate, endDate } = getYearRange(year);
@@ -62,7 +70,7 @@ export function getPlannedLeaveDays(state) {
       }
     }
   }
-  return round2(total);
+  return round4(total);
 }
 
 /** @param {Object} state @returns {{allowance: number, used: number, planned: number, remaining: number}} */
@@ -74,7 +82,7 @@ export function getLeaveBalance(state) {
     allowance,
     used,
     planned,
-    remaining: round2(allowance - used - planned),
+    remaining: round4(allowance - used - planned),
   };
 }
 

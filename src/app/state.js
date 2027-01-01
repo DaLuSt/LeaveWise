@@ -78,6 +78,24 @@ export function removeCustomHoliday(state, id) {
   return { ...state, customHolidays: state.customHolidays.filter((holiday) => holiday.id !== id) };
 }
 
+/** @returns {Object} new state with an employer-specific day off added */
+export function addEmployerHoliday(state, holiday) {
+  const entry = {
+    id: holiday.id || `employer-${holiday.date}-${Math.random().toString(36).slice(2, 8)}`,
+    isNonWorking: true,
+    ...holiday,
+  };
+  return { ...state, employerHolidays: [...(state.employerHolidays || []), entry] };
+}
+
+/** @returns {Object} new state without an employer-specific day off */
+export function removeEmployerHoliday(state, id) {
+  return {
+    ...state,
+    employerHolidays: (state.employerHolidays || []).filter((holiday) => holiday.id !== id),
+  };
+}
+
 /** @returns {Object} new state with a custom non-working day added */
 export function addCustomNonWorkingDay(state, iso) {
   if (state.customNonWorkingDays.includes(iso)) return state;

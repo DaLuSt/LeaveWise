@@ -30,6 +30,9 @@ export function createDefaultState(now = new Date()) {
       annualLeaveAllowance: APPLICATION_CONFIG.defaultAnnualLeaveAllowance,
       alreadyUsedDays: 0,
       workingDays: [...APPLICATION_CONFIG.defaultWorkingDays],
+      // Contracted work hours per ISO weekday; missing weekdays default to 8
+      // hours on scheduled working days.
+      workHours: {},
       holidayOverrides: {},
       liberationDayPolicy: { ...DEFAULT_LIBERATION_POLICY, years: [] },
       regionalHolidays: {},
@@ -37,6 +40,7 @@ export function createDefaultState(now = new Date()) {
     },
     bookings: [],
     customHolidays: [],
+    employerHolidays: [],
     customNonWorkingDays: [],
     rejectedRecommendations: [],
   };
@@ -109,6 +113,19 @@ export function validateState(state) {
   if (policy && !Object.values(LiberationPolicyType).includes(policy.type)) {
     errors.push(`invalid liberationDayPolicy type: ${policy && policy.type}`);
   }
+  if (settings.workHours !== undefined) {
+    if (!settings.workHours || typeof settings.workHours !== 'object' || Array.isArray(settings.workHours)) {
+      errors.push('invalid workHours');
+    } else {
+      for (const [day, hours] of Object.entries(settings.workHours)) {
+        const weekday = Number(day);
+        if (!Number.isInteger(weekday) || weekday < 1 || weekday > 7) errors.push(`invalid workHours weekday: ${day}`);
+        if (typeof hours !== 'number' || !Number.isFinite(hours) || hours < 0) {
+          errors.push(`invalid workHours for weekday ${day}`);
+        }
+      }
+    }
+  }
   if (!Array.isArray(state.bookings)) {
     errors.push('bookings must be an array');
   } else {
@@ -122,6 +139,17 @@ export function validateState(state) {
     for (const holiday of state.customHolidays) {
       if (!holiday || !isValidISODate(holiday.date) || typeof holiday.name !== 'string' || !holiday.name) {
         errors.push('customHolidays: invalid entry');
+      }
+    }
+  }
+  if (state.employerHolidays !== undefined) {
+    if (!Array.isArray(state.employerHolidays)) {
+      errors.push('employerHolidays must be an array');
+    } else {
+      for (const holiday of state.employerHolidays) {
+        if (!holiday || typeof holiday !== 'object' || !isValidISODate(holiday.date) || typeof holiday.name !== 'string' || !holiday.name) {
+          errors.push('employerHolidays: invalid entry');
+        }
       }
     }
   }
@@ -154,6 +182,13 @@ export function validateBooking(booking) {
   const type = booking.type || BookingType.FULL;
   if (!Object.values(BookingType).includes(type)) errors.push(`invalid type: ${type}`);
   if (booking.note !== undefined && typeof booking.note !== 'string') errors.push('invalid note');
+  if (booking.hours !== undefined && booking.hours !== null) {
+    if (typeof booking.hours !== 'number' || !Number.isFinite(booking.hours) || booking.hours <= 0) {
+      errors.push(`invalid hours: ${booking.hours}`);
+    } else if (isValidISODate(booking.startDate) && isValidISODate(booking.endDate) && booking.startDate !== booking.endDate) {
+      errors.push('hours booking must be a single day');
+    }
+  }
   return errors;
 }
 
@@ -247,8 +282,20 @@ export function parseImport(text) {
   return state;
 }
 
-/** Number of leave days consumed by a booking (full = 1, half = 0.5 per day). */
-export function bookingLeaveValue(booking) {
-  const portion = booking.type === BookingType.FULL ? 1 : 0.5;
+/**
+ * Number of leave days consumed by a booking (full = 1, half = 0.5 per day).
+ * Hour-based bookings are converted with the weekday's work hours (default 8).
+ * @param {Object} booking
+ * @param {number} [workHours] contracted hours for a full day
+ */
+export function bookingLeaveValue(booking, workHours = 8) {
+  const portion =
+    booking.hours !== undefined && booking.hours !== null
+      ? workHours > 0
+        ? Math.min(1, booking.hours / workHours)
+        : 0
+      : booking.type === BookingType.FULL
+        ? 1
+        : 0.5;
   return eachDayInRange(booking.startDate, booking.endDate).length * portion;
 }

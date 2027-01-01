@@ -64,7 +64,8 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "yes": "Sí",
-    "no": "No"
+    "no": "No",
+    "hours": "Horas"
   },
   "weekdays": {
     "monday": "lunes",
@@ -139,7 +140,9 @@
     "daysOff": "Días libres",
     "requiredLeave": "Días de vacaciones necesarios",
     "existingBooking": "Reserva existente",
-    "rangePreview": "Vista previa del periodo"
+    "rangePreview": "Vista previa del periodo",
+    "bookMorning": "Reservar por la mañana",
+    "bookAfternoon": "Reservar por la tarde"
   },
   "calculator": {
     "title": "Calculadora de vacaciones",
@@ -269,7 +272,11 @@
     "resetDone": "Todos los datos se han restablecido.",
     "settingsSaved": "Ajustes guardados.",
     "disclaimer": "Un festivo oficial no es automáticamente un día libre. El convenio colectivo, el contrato de trabajo o la política del empleador determinan si estás libre. Este planificador no ofrece asesoramiento legal.",
-    "holidayOverrideHelp": "Elige para cada festivo si es un día libre en tu situación."
+    "holidayOverrideHelp": "Elige para cada festivo si es un día libre en tu situación.",
+    "workHours": "Horas de trabajo",
+    "employerDays": "Días del empleador",
+    "addEmployerDay": "Añadir día del empleador",
+    "employerDayHelp": "Días libres establecidos por tu empleador (categoría EMPLOYER)."
   },
   "holidays": {
     "nieuwjaarsdag": "Año Nuevo",
@@ -424,7 +431,9 @@
     "desiredDaysPositive": "El número de días deseado debe ser al menos 1.",
     "budgetNegative": "El presupuesto no puede ser negativo.",
     "yearInvalid": "Introduce un año válido.",
-    "holidayNameRequired": "Introduce un nombre."
+    "holidayNameRequired": "Introduce un nombre.",
+    "hoursPositive": "Introduce un número positivo de horas.",
+    "hoursSingleDay": "Las vacaciones por horas son por día: elige una sola fecha."
   },
   "privacy": {
     "link": "Privacidad y seguridad",

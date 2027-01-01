@@ -64,7 +64,8 @@
     "previous": "Zurück",
     "next": "Weiter",
     "yes": "Ja",
-    "no": "Nein"
+    "no": "Nein",
+    "hours": "Stunden"
   },
   "weekdays": {
     "monday": "Montag",
@@ -139,7 +140,9 @@
     "daysOff": "Freie Tage",
     "requiredLeave": "Benötigte Urlaubstage",
     "existingBooking": "Vorhandene Buchung",
-    "rangePreview": "Vorschau des Zeitraums"
+    "rangePreview": "Vorschau des Zeitraums",
+    "bookMorning": "Vormittag buchen",
+    "bookAfternoon": "Nachmittag buchen"
   },
   "calculator": {
     "title": "Urlaubsrechner",
@@ -269,7 +272,11 @@
     "resetDone": "Alle Daten wurden zurückgesetzt.",
     "settingsSaved": "Einstellungen gespeichert.",
     "disclaimer": "Ein offizieller Feiertag ist nicht automatisch ein freier Tag. Der Tarifvertrag, der Arbeitsvertrag oder die Regelung des Arbeitgebers entscheidet, ob Sie frei haben. Diese Planung gibt keine Rechtsberatung.",
-    "holidayOverrideHelp": "Wählen Sie pro Feiertag, ob er in Ihrer Situation ein freier Tag ist."
+    "holidayOverrideHelp": "Wählen Sie pro Feiertag, ob er in Ihrer Situation ein freier Tag ist.",
+    "workHours": "Arbeitsstunden",
+    "employerDays": "Arbeitgeberfreie Tage",
+    "addEmployerDay": "Arbeitgeberfreien Tag hinzufügen",
+    "employerDayHelp": "Vom Arbeitgeber festgelegte freie Tage (Kategorie EMPLOYER)."
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",
@@ -424,7 +431,9 @@
     "desiredDaysPositive": "Die gewünschte Anzahl von Tagen muss mindestens 1 sein.",
     "budgetNegative": "Das Budget darf nicht negativ sein.",
     "yearInvalid": "Geben Sie ein gültiges Jahr ein.",
-    "holidayNameRequired": "Geben Sie einen Namen ein."
+    "holidayNameRequired": "Geben Sie einen Namen ein.",
+    "hoursPositive": "Geben Sie eine positive Stundenzahl ein.",
+    "hoursSingleDay": "Stundenbasierter Urlaub gilt pro Tag: wählen Sie ein einzelnes Datum."
   },
   "privacy": {
     "link": "Datenschutz und Sicherheit",

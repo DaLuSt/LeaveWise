@@ -64,7 +64,8 @@
     "previous": "Previous",
     "next": "Next",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "hours": "Hours"
   },
   "weekdays": {
     "monday": "Monday",
@@ -139,7 +140,9 @@
     "daysOff": "Days off",
     "requiredLeave": "Leave days required",
     "existingBooking": "Existing booking",
-    "rangePreview": "Period preview"
+    "rangePreview": "Period preview",
+    "bookMorning": "Book morning off",
+    "bookAfternoon": "Book afternoon off"
   },
   "calculator": {
     "title": "Vacation calculator",
@@ -269,7 +272,11 @@
     "resetDone": "All data has been reset.",
     "settingsSaved": "Settings saved.",
     "disclaimer": "An official public holiday is not automatically a day off. The collective labour agreement (CAO), employment contract or employer policy determines whether you are off. This planner does not provide legal advice.",
-    "holidayOverrideHelp": "Choose per holiday whether it is a day off in your situation."
+    "holidayOverrideHelp": "Choose per holiday whether it is a day off in your situation.",
+    "workHours": "Work hours",
+    "employerDays": "Employer days",
+    "addEmployerDay": "Add employer day",
+    "employerDayHelp": "Days off set by your employer (EMPLOYER category)."
   },
   "holidays": {
     "nieuwjaarsdag": "New Year's Day",
@@ -424,7 +431,9 @@
     "desiredDaysPositive": "The desired number of days must be at least 1.",
     "budgetNegative": "The budget cannot be negative.",
     "yearInvalid": "Enter a valid year.",
-    "holidayNameRequired": "Enter a name."
+    "holidayNameRequired": "Enter a name.",
+    "hoursPositive": "Enter a positive number of hours.",
+    "hoursSingleDay": "Hour-based leave is per day: choose a single date."
   },
   "privacy": {
     "link": "Privacy & security",

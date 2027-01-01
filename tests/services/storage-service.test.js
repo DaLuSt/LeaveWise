@@ -10,6 +10,7 @@ import {
   migrateState,
   validateState,
   validateBooking,
+  bookingLeaveValue,
 } from '../../src/services/storage-service.js';
 import { importJSON, validateBookingInput } from '../../src/services/import-service.js';
 import { APPLICATION_CONFIG } from '../../src/app/application-config.js';
@@ -126,5 +127,60 @@ describe('storage service', () => {
     ]);
     expect(validateBookingInput({ startDate: 'foo', endDate: '2025-01-01' })).toEqual(['errors.invalidDate']);
     expect(validateState(createDefaultState())).toEqual([]);
+  });
+});
+
+describe('hour-based leave and employer days (issue #4)', () => {
+  it('includes workHours and employerHolidays in the default state', () => {
+    const state = createDefaultState(new Date('2025-06-15T12:00:00Z'));
+    expect(state.settings.workHours).toEqual({});
+    expect(state.employerHolidays).toEqual([]);
+  });
+
+  it('migrates older states with the new defaults', () => {
+    const migrated = migrateState({ version: 0, settings: {}, bookings: [] });
+    expect(migrated.settings.workHours).toEqual({});
+    expect(migrated.employerHolidays).toEqual([]);
+  });
+
+  it('validates hour-based bookings', () => {
+    expect(validateBooking({ startDate: '2025-01-06', endDate: '2025-01-06', hours: 3 })).toEqual([]);
+    expect(validateBooking({ startDate: '2025-01-06', endDate: '2025-01-06', hours: -1 })).toContain('invalid hours: -1');
+    expect(validateBooking({ startDate: '2025-01-06', endDate: '2025-01-07', hours: 3 })).toContain(
+      'hours booking must be a single day',
+    );
+  });
+
+  it('validates booking form hour input', () => {
+    expect(validateBookingInput({ startDate: '2025-01-06', endDate: '2025-01-06', hours: 3 })).toEqual([]);
+    expect(validateBookingInput({ startDate: '2025-01-06', endDate: '2025-01-06', hours: 0 })).toEqual([
+      'validation.hoursPositive',
+    ]);
+    expect(validateBookingInput({ startDate: '2025-01-06', endDate: '2025-01-07', hours: 3 })).toEqual([
+      'validation.hoursSingleDay',
+    ]);
+    expect(validateBookingInput({ startDate: '2025-01-06', endDate: '2025-01-06' })).toEqual([]);
+  });
+
+  it('validates employer holiday entries', () => {
+    const state = createDefaultState(new Date('2025-06-15T12:00:00Z'));
+    state.employerHolidays = [{ date: '2025-03-14', name: 'Bedags' }];
+    expect(validateState(state)).toEqual([]);
+    state.employerHolidays = [{ date: 'foo', name: '' }];
+    expect(validateState(state).some((error) => error.startsWith('employerHolidays'))).toBe(true);
+  });
+
+  it('validates work hours settings', () => {
+    const state = createDefaultState(new Date('2025-06-15T12:00:00Z'));
+    state.settings.workHours = { 5: 4 };
+    expect(validateState(state)).toEqual([]);
+    state.settings.workHours = { 5: -2 };
+    expect(validateState(state).some((error) => error.includes('workHours'))).toBe(true);
+  });
+
+  it('computes leave value for hour-based bookings', () => {
+    expect(bookingLeaveValue({ startDate: '2025-01-06', endDate: '2025-01-06', hours: 3 })).toBe(0.375);
+    expect(bookingLeaveValue({ startDate: '2025-01-10', endDate: '2025-01-10', hours: 2 }, 4)).toBe(0.5);
+    expect(bookingLeaveValue({ startDate: '2025-01-06', endDate: '2025-01-06', type: 'FULL' })).toBe(1);
   });
 });

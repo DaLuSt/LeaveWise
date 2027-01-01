@@ -190,13 +190,20 @@ function renderDayDetails(ctx, ui, context) {
   const booking = info.booking
     ? ctx.state.bookings.find((entry) => entry.id === info.booking.bookingId)
     : null;
+  const bookingLabel = booking
+    ? booking.hours !== undefined && booking.hours !== null
+      ? `${booking.hours} ${ctx.t('common.hours')}`
+      : ctx.t(`common.${booking.type === BookingType.FULL ? 'fullDay' : 'halfDay'}`)
+    : null;
   return `<div class="day-details">
     <h3>${esc(ctx.fmtDate(ui.selectedDate))}</h3>
     <p><span class="badge badge-${STATUS_CLASS[info.status]}">${esc(ctx.t(statusLabelKey(info.status)))}</span></p>
     ${holidayNames.length > 0 ? `<p>${holidayNames.join(', ')}</p>` : ''}
-    ${booking ? `<p>${esc(ctx.t('calendar.existingBooking'))}: ${esc(booking.note || ctx.t(`common.${booking.type === BookingType.FULL ? 'fullDay' : 'halfDay'}`))}</p>` : ''}
+    ${booking ? `<p>${esc(ctx.t('calendar.existingBooking'))}: ${esc(booking.note || bookingLabel)}</p>` : ''}
     <div class="button-row">
       <button type="button" class="button" data-action="calendar-add-booking">${esc(ctx.t('calendar.addBooking'))}</button>
+      ${!booking ? `<button type="button" class="button" data-action="calendar-book-half" data-type="${BookingType.HALF_AM}">${esc(ctx.t('calendar.bookMorning'))}</button>
+      <button type="button" class="button" data-action="calendar-book-half" data-type="${BookingType.HALF_PM}">${esc(ctx.t('calendar.bookAfternoon'))}</button>` : ''}
       ${booking ? `<button type="button" class="button" data-action="calendar-edit-booking" data-id="${esc(booking.id)}">${esc(ctx.t('calendar.editBooking'))}</button>
       <button type="button" class="button button-danger" data-action="calendar-remove-booking" data-id="${esc(booking.id)}">${esc(ctx.t('calendar.removeBooking'))}</button>` : ''}
       <button type="button" class="button" data-action="calendar-add-custom-day">${esc(ctx.t('settings.addCustomNonWorkingDay'))}</button>
@@ -249,6 +256,9 @@ function renderBookingForm(ctx, ui) {
       </label>
       <label>${esc(ctx.t('calendar.bookingNote'))} (${esc(ctx.t('common.optional'))})
         <input type="text" name="note" value="${esc(draft.note || '')}" />
+      </label>
+      <label>${esc(ctx.t('common.hours'))} (${esc(ctx.t('common.optional'))})
+        <input type="number" name="hours" min="0" step="0.5" value="${draft.hours !== undefined && draft.hours !== null ? esc(draft.hours) : ''}" />
       </label>
     </div>
     <div class="button-row">
@@ -361,6 +371,13 @@ export const actions = {
     setMessage(ctx, 'message', 'calendar.bookingRemoved');
     ctx.updateState((state) => removeBooking(state, dataset.id));
   },
+  'calendar-book-half'(ctx, dataset) {
+    const ui = ensureUi(ctx);
+    if (!ui.selectedDate) return;
+    const date = ui.selectedDate;
+    setMessage(ctx, 'message', 'calendar.bookingSaved');
+    ctx.updateState((state) => addBooking(state, { startDate: date, endDate: date, type: dataset.type }));
+  },
   'calendar-book-selection'(ctx) {
     const ui = ensureUi(ctx);
     if (!ui.rangeStart || !ui.rangeEnd) return;
@@ -389,11 +406,14 @@ export const forms = {
   booking(ctx, form) {
     const ui = ensureUi(ctx);
     const data = new FormData(form);
+    const rawHours = data.get('hours');
     const input = {
       startDate: data.get('startDate'),
       endDate: data.get('endDate'),
       type: data.get('type'),
       note: data.get('note') || '',
+      // Empty hours clear hour-based leave; a filled value books hours.
+      hours: rawHours === '' || rawHours === null ? null : Number(rawHours),
     };
     const errors = validateBookingInput(input);
     if (errors.length > 0) {

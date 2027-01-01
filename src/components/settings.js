@@ -22,6 +22,8 @@ import {
   updateSettings,
   addCustomHoliday,
   removeCustomHoliday,
+  addEmployerHoliday,
+  removeEmployerHoliday,
   addCustomNonWorkingDay,
   removeCustomNonWorkingDay,
   resetAllState,
@@ -137,12 +139,16 @@ export function render(ctx) {
     <legend>${esc(ctx.t('settings.workingDays'))}</legend>
     <div class="checkbox-grid">
       ${weekdayNames
-        .map(
-          (name, index) => `<label class="checkbox-label">
-            <input type="checkbox" data-change="settings-working-day" data-day="${index + 1}" ${settings.workingDays.includes(index + 1) ? 'checked' : ''}${errorAttrs(ui, 'settings-working-day')} />
+        .map((name, index) => {
+          const day = index + 1;
+          const checked = settings.workingDays.includes(day);
+          const hours = settings.workHours && settings.workHours[day] !== undefined ? settings.workHours[day] : 8;
+          return `<label class="checkbox-label">
+            <input type="checkbox" data-change="settings-working-day" data-day="${day}" ${checked ? 'checked' : ''}${errorAttrs(ui, 'settings-working-day')} />
             ${esc(name)}
-          </label>`,
-        )
+            ${checked ? `<input type="number" class="hours-input" min="0" step="0.5" value="${hours}" data-change="settings-work-hours" data-day="${day}" aria-label="${esc(ctx.t('settings.workHours'))} ${esc(name)}"${errorAttrs(ui, 'settings-work-hours')} />` : ''}
+          </label>`;
+        })
         .join('')}
     </div>
   </fieldset>`;
@@ -216,6 +222,32 @@ export function render(ctx) {
         ${esc(ctx.t('settings.nonWorking'))}
       </label>
       <button type="submit" class="button button-primary">${esc(ctx.t('settings.addCustomHoliday'))}</button>
+    </form>`;
+
+  const employerDays = `
+    <p class="muted small">${esc(ctx.t('settings.employerDayHelp'))}</p>
+    ${(state.employerHolidays || []).length > 0 ? `<ul class="holiday-list">
+      ${state.employerHolidays
+        .map(
+          (holiday) => `<li class="holiday-row">
+            <span>${esc(holiday.name)} — ${esc(ctx.fmtDate(holiday.date))} ${holiday.isNonWorking ? `· ${esc(ctx.t('settings.nonWorking'))}` : ''}</span>
+            <button type="button" class="button button-small button-danger" data-action="settings-remove-employer-day" data-id="${esc(holiday.id)}">${esc(ctx.t('common.delete'))}</button>
+          </li>`,
+        )
+        .join('')}
+    </ul>` : ''}
+    <form data-form="employer-holiday" class="form-grid">
+      <label>${esc(ctx.t('common.date'))}
+        <input type="date" name="date" required${errorAttrs(ui, 'employer-holiday-date')} />
+      </label>
+      <label>${esc(ctx.t('settings.holidayName'))}
+        <input type="text" name="name" required${errorAttrs(ui, 'employer-holiday-name')} />
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="isNonWorking" checked />
+        ${esc(ctx.t('settings.nonWorking'))}
+      </label>
+      <button type="submit" class="button button-primary">${esc(ctx.t('settings.addEmployerDay'))}</button>
     </form>`;
 
   const sortedCustomDays = [...state.customNonWorkingDays].sort();
@@ -297,6 +329,7 @@ export function render(ctx) {
       ${section(ctx.t('settings.workingSchedule'), workingSchedule)}
       ${section(ctx.t('settings.holidaysSettings'), holidaysSettings)}
       ${section(ctx.t('settings.customHolidays'), customHolidays)}
+      ${section(ctx.t('settings.employerDays'), employerDays)}
       ${section(ctx.t('settings.customNonWorkingDays'), customDays)}
       ${section(ctx.t('settings.optimization'), optimization)}
       ${section(ctx.t('settings.dataManagement'), dataManagement)}
@@ -311,6 +344,9 @@ function parseNonNegative(value) {
 export const actions = {
   'settings-remove-custom-holiday'(ctx, dataset) {
     ctx.updateState((state) => removeCustomHoliday(state, dataset.id));
+  },
+  'settings-remove-employer-day'(ctx, dataset) {
+    ctx.updateState((state) => removeEmployerHoliday(state, dataset.id));
   },
   'settings-remove-custom-day'(ctx, dataset) {
     ctx.updateState((state) => removeCustomNonWorkingDay(state, dataset.date));
@@ -383,6 +419,28 @@ export const forms = {
     ui.error = null;
     ctx.updateState((state) =>
       addCustomHoliday(state, { date, name, isNonWorking: data.get('isNonWorking') === 'on' }),
+    );
+  },
+  'employer-holiday'(ctx, form) {
+    const ui = ensureUi(ctx);
+    const data = new FormData(form);
+    const date = data.get('date');
+    const name = (data.get('name') || '').trim();
+    if (!isValidISODate(date)) {
+      ui.error = 'errors.invalidDate';
+      ui.errorField = 'employer-holiday-date';
+      ctx.rerender();
+      return;
+    }
+    if (!name) {
+      ui.error = 'validation.holidayNameRequired';
+      ui.errorField = 'employer-holiday-name';
+      ctx.rerender();
+      return;
+    }
+    ui.error = null;
+    ctx.updateState((state) =>
+      addEmployerHoliday(state, { date, name, isNonWorking: data.get('isNonWorking') === 'on' }),
     );
   },
   'custom-non-working-day'(ctx, form) {
@@ -462,6 +520,21 @@ export const changes = {
     }
     ui.error = null;
     ctx.updateState((state) => updateSettings(state, { workingDays: next }));
+  },
+  'settings-work-hours'(ctx, dataset, event, element) {
+    const ui = ensureUi(ctx);
+    const value = parseNonNegative(element.value);
+    if (value === null) {
+      ui.error = 'validation.negativeNumber';
+      ui.errorField = 'settings-work-hours';
+      ctx.rerender();
+      return;
+    }
+    ui.error = null;
+    const day = Number(dataset.day);
+    ctx.updateState((state) =>
+      updateSettings(state, { workHours: { ...(state.settings.workHours || {}), [day]: value } }),
+    );
   },
   'settings-holiday-override'(ctx, dataset, event, element) {
     const overrides = { ...ctx.state.settings.holidayOverrides, [dataset.id]: { nonWorking: element.checked } };

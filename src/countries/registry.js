@@ -11,6 +11,8 @@ import { validateCountryConfig, validateCountryHolidays } from './country-interf
 import { nlConfig } from './nl/config.js';
 import { getDutchHolidays } from './nl/holidays.js';
 import { nlRegions, getDutchRegionHolidays } from './nl/regions.js';
+import { beConfig } from './be/config.js';
+import { getBelgianHolidays } from './be/holidays.js';
 
 const registry = {
   NL: {
@@ -23,9 +25,21 @@ const registry = {
     getRegions: () => nlRegions,
     getRegionHolidays: (year, regionCode) => getDutchRegionHolidays(year, regionCode),
   },
+  BE: {
+    config: beConfig,
+    getHolidays: (year) => {
+      const holidays = getBelgianHolidays(year);
+      validateCountryHolidays(holidays, 'BE');
+      return holidays;
+    },
+    // Belgium has no regional holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
+validateCountryConfig(beConfig);
 
 /**
  * @param {string} countryCode

@@ -75,6 +75,10 @@ Geïmplementeerd: Nieuwjaarsdag, Goede Vrijdag, Eerste/Tweede Paasdag, Koningsda
 
 Bron: [Rijksoverheid – officiële feestdagen](https://www.rijksoverheid.nl/themas/werk/werkloos-worden/vraag-en-antwoord/arbeidsovereenkomst-en-cao/officiele-feestdagen)
 
+## België (BE)
+
+België heeft 10 wettelijke feestdagen (bron: [belgium.be](https://www.belgium.be/nl/over_belgie/land/belgie_in_een_notendop/feestdagen)), waaronder Paasmaandag, Hemelvaart, Pinkstermaandag, 21 juli, 15 augustus, Allerheiligen, Wapenstilstand en Kerstmis. Bijzonderheden: een vervangingsdag bij een weekendval is sector- of bedrijf-specifiek en wordt niet automatisch berekend; 15 november (Koningsfeest) geldt alleen voor federale overheidsdiensten; Goede Vrijdag is geen officiële feestdag in België.
+
 ## Optimalisatiemethode
 
 - **Strategie A — langste aaneengesloten periode**: voor elke startdatum wordt de periode zo ver mogelijk verlengd terwijl het benodigde verlof binnen het budget blijft. Een two-pointer scan over prefix-sommen doorzoekt het hele jaar in O(n).
@@ -122,7 +126,7 @@ Data wordt versie 1 opgeslagen in LocalStorage onder `holiday-optimizer:data`. B
 
 ## Bekende beperkingen
 
-- Alleen Nederland (NL) is geïmplementeerd; niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen te retourneren. Alleen de talen `nl` en `en` zijn beschikbaar.
+- Nederland (NL) en België (BE) zijn geïmplementeerd; niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen te retourneren. Alleen de talen `nl` en `en` zijn beschikbaar.
 - De jaarplannings-DP ondersteunt budgetten tot 50 verlofdagen en een begrensd aantal kandidaten per verlofkosten-niveau (bounded search).
 - Halve dagen worden ondersteund als data-type en in de calculatie (0,5 dag); de UI boekt vooral hele dagen, met complementaire aanvulling van halve dagen.
 - Er is geen service worker: "offline" geldt na de initiële load van de app zelf.

@@ -4,15 +4,14 @@
 
 - Geïmplementeerde landen: **NL, BE, DE, FR, GB, ES, AT en BG** (DE incl. Bundesländer, FR incl. Elzas-Lotharingen, GB per natie incl. substitute-dagen, ES met wettelijke gemeenschappen-dagen, AT met 13 landelijke feestdagen, BG met 12 feestdagen volgens het orthodoxe paasalgoritme; jaarafhankelijke ES-regio- en gemeentefeesten zijn custom). Niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen.
 - Beschikbare interfacetalen: **nl, en, fr, de en es** (volledig vertaald; key-completeness en placeholders worden voor alle vijf talen getest).
-- De jaarplannings-DP ondersteunt budgetten tot 50 verlofdagen en een begrensd aantal kandidaten per kosten-niveau (bounded search).
+- De jaarplannings-DP ondersteunt budgetten tot 100 verlofdagen met een begrensde kandidatenset (bounded search); de kwartierenbonus bij BALANCED geldt alleen voor planning binnen één kalenderjaar.
 - Halve-dag- en uurbasis-verlof zijn geïmplementeerd (#4): snelle ochtend/middag-knoppen in de kalender, optionele uren in het boekingsformulier en werkuren per werkdag in de instellingen (default 8). Uurbasis-verlof geldt per dag (één datum); multi-daagse ranges gebruiken het full/half-day model. Employer-vrije dagen zijn configureerbaar in de instellingen (categorie EMPLOYER).
 - Offline werkt na het eerste bezoek via de service worker (`sw.js`, network-first met cache-fallback); installeren als PWA vereist HTTPS (GitHub Pages levert dat).
-- De kalender toont één kalenderjaar tegelijk; jaaroverstijgende periodes worden in calculator en aanbevelingen wel correct berekend.
+- De kalender toont één kalenderjaar tegelijk; jaaroverstijgende periodes worden in calculator, aanbevelingen en jaarplanning wel correct berekend.
 
 ## Toekomstige mogelijkheden (issues)
 
 - **Landen**: BE (#7), DE (#8), FR (#10), GB (#9), ES (#34), AT (#11) en BG (#12) zijn geïmplementeerd. Resterende land-issues: #13 t/m #33 en #35 t/m #37 (overige EER-landen plus Zwitserland) met onderzocht startpunt.
-- **Meer-jaarkplanning en plannen delen** via export/import (#6).
 - **Europese accessibility-eisen** (EAA / EN 301 549 / WCAG 2.2 AA) (#39).
 
 Elke feature wordt via een eigen branch en PR opgepakt; PRs worden gemerged zodra de tests groen zijn.

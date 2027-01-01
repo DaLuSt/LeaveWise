@@ -5,7 +5,7 @@ Modulaire ES-modules met strikte scheiding van verantwoordelijkheden. De domein-
 ```text
 Presentation   src/components/*   Dashboard, kalender, calculator, aanbevelingen, instellingen
 Application    src/app/*, main.js Initialisatie, hash-router, observable store + actions
-Services       src/services/*     Planning-facade, versioned storage, export (CSV/ICS), import
+Services       src/services/*     Planning-facade, versioned storage, export (CSV/ICS), import, deelbare JSON-plannen
 Domain         src/engine/*       Datum, Pasen, feestdagen, werkdagen, calculator, optimalisatie
 Country        src/countries/*    Registry, country-interface, holiday-schema, NL- en BE-modules
 i18n           src/i18n/*         Translator met fallback, Intl locale-config, nl/en JSON

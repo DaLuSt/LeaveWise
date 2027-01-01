@@ -11,10 +11,10 @@ Voor elke startdatum wordt de periode zo ver mogelijk verlengd terwijl het benod
 ## Strategie C — beste jaarplanning
 
 Gewogen intervalplanning met dynamische programmering, uitgebreid met:
-- een **verlofbudget** in halve-dag-eenheden (max. 50 dagen in de DP-tabel);
-- een **kwartaal-bitmask** zodat de BALANCED-prioriteit een bonus geeft per nieuw gedekt kwartaal.
+- een **verlofbudget** in halve-dag-eenheden (max. 100 dagen in de DP-tabel; kandidaat-scan tot een budget van 100 dagen);
+- een **kwartaal-bitmask** zodat de BALANCED-prioriteit een bonus geeft per nieuw gedekt kwartaal. Dit mask geldt alleen voor jaardplanning binnen één kalenderjaar; bij meerjarige plannen wordt de DP zonder masker gedraaid en worden gedekte kwartalen uit de geselecteerde periodes geteld.
 
-Geselecteerde periodes zijn disjunct, zodat geen verlofdag dubbel wordt geteld. Prioriteiten: totaal vrije dagen, aantal periodes, efficiëntie of gebalanceerd. Begrensde zoekruimte: max. 30 kandidaten per verlofkosten-niveau.
+Geselecteerde periodes zijn disjunct, zodat geen verlofdag dubbel wordt geteld. Prioriteiten: totaal vrije dagen, aantal periodes, efficiëntie of gebalanceerd. Begrensde zoekruimte: de kandidatenset is begrensd op circa 1000 kandidaten (per verlofkosten-niveau wordt de cap automatisch verlaagd bij veel kosten-niveaus). De UI (Aanbevelingen → Beste jaarplanning) heeft start-/eindjaar-selectors voor plannen over meerdere kalenderjaren.
 
 ## Calculator modus 1 — gewenste vrije dagen
 

@@ -2,7 +2,8 @@
   "app": {
     "name": "Holiday Optimizer",
     "tagline": "Klug planen. Mehr Zeit frei machen.",
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "sponsor": "Sponsern"
   },
   "navigation": {
     "dashboard": "Dashboard",

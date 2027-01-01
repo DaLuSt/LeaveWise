@@ -30,6 +30,11 @@ describe('application modules', () => {
     expect(modules).toHaveLength(17);
   });
 
+  it('exposes the sponsor link configuration', async () => {
+    const { APPLICATION_CONFIG } = await import('../../src/app/application-config.js');
+    expect(APPLICATION_CONFIG.sponsorUrl).toBe('https://github.com/sponsors/DaLuSt');
+  });
+
   it('every page component exposes render plus action/form/change maps', async () => {
     const pages = [
       await import('../../src/components/dashboard.js'),

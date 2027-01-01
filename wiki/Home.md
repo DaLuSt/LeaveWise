@@ -2,7 +2,7 @@
 
 **Haal meer uit je vakantiedagen. Plan smarter. Take more time off.**
 
-Statische webapp om je vakantiedagen optimaal te plannen: feestdagen, weekenden, werkweek en tegoed worden gecombineerd tot de beste vrije periodes. Nederlands als standaard, internationale architectuur (taal en land zijn onafhankelijk).
+Statische webapp om je vakantiedagen optimaal te plannen: feestdagen, weekenden, werkweek en tegoed worden gecombineerd tot de beste vrije periodes. Nederlands als standaard, met Engels, Frans, Duits en Spaans als interfacetalen; internationale architectuur (taal en land zijn onafhankelijk).
 
 - **[Website (GitHub Pages)](https://DaLuSt.github.io/LeaveWise/)**
 - **[Repository](https://github.com/DaLuSt/LeaveWise)**

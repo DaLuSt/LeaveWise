@@ -4,8 +4,12 @@ import { formatDate, formatCurrency, getLocale, isLanguageSupported, SUPPORTED_L
 import { getHolidaysForYear } from '../../src/countries/registry.js';
 import nl from '../../src/i18n/translations/nl.json';
 import en from '../../src/i18n/translations/en.json';
+import fr from '../../src/i18n/translations/fr.json';
+import de from '../../src/i18n/translations/de.json';
+import es from '../../src/i18n/translations/es.json';
 
-const translations = { nl, en };
+const translations = { nl, en, fr, de, es };
+const languageCodes = Object.keys(translations);
 
 describe('translator', () => {
   it('defaults to Dutch', () => {
@@ -19,7 +23,23 @@ describe('translator', () => {
     const translator = new Translator(translations);
     translator.setLanguage('en');
     expect(translator.t('app.name')).toBe('Holiday Optimizer');
-    expect(() => translator.setLanguage('de')).toThrow(/Unsupported language/);
+    translator.setLanguage('fr');
+    expect(translator.t('navigation.settings')).toBe('Paramètres');
+    translator.setLanguage('de');
+    expect(translator.t('navigation.settings')).toBe('Einstellungen');
+    translator.setLanguage('es');
+    expect(translator.t('navigation.settings')).toBe('Ajustes');
+    expect(() => translator.setLanguage('xx')).toThrow(/Unsupported language/);
+  });
+
+  it('translates every key in every supported language', () => {
+    const translator = new Translator(translations);
+    for (const code of languageCodes) {
+      translator.setLanguage(code);
+      for (const key of flattenTranslationKeys(translations[code])) {
+        expect(translator.t(key), `${code}: ${key}`).not.toBe(key);
+      }
+    }
   });
 
   it('falls back to the fallback language for missing keys', () => {
@@ -50,8 +70,9 @@ describe('translator', () => {
     expect(lookup(nl, 'dashboard.title')).toBe('Dashboard');
     expect(lookup(nl, 'dashboard.missing')).toBeUndefined();
     const nlKeys = flattenTranslationKeys(nl).sort();
-    const enKeys = flattenTranslationKeys(en).sort();
-    expect(nlKeys).toEqual(enKeys);
+    for (const code of languageCodes) {
+      expect(flattenTranslationKeys(translations[code]).sort(), code).toEqual(nlKeys);
+    }
     expect(nlKeys.length).toBeGreaterThan(100);
   });
 });
@@ -59,22 +80,34 @@ describe('translator', () => {
 describe('language and country independence', () => {
   it('language switching never changes holiday calculations', () => {
     const dutch = getHolidaysForYear('NL', 2025, { language: 'nl' });
-    const english = getHolidaysForYear('NL', 2025, { language: 'en' });
-    expect(english.map((holiday) => holiday.date)).toEqual(dutch.map((holiday) => holiday.date));
+    for (const code of languageCodes) {
+      const localized = getHolidaysForYear('NL', 2025, { language: code });
+      expect(localized.map((holiday) => holiday.date), code).toEqual(dutch.map((holiday) => holiday.date));
+    }
+    const germanBase = getHolidaysForYear('DE', 2025, { language: 'de', region: 'BY' });
+    const frenchUi = getHolidaysForYear('DE', 2025, { language: 'fr', region: 'BY' });
+    expect(frenchUi.map((holiday) => holiday.date)).toEqual(germanBase.map((holiday) => holiday.date));
   });
 
-  it('supports only implemented languages', () => {
-    expect(isLanguageSupported('nl')).toBe(true);
-    expect(isLanguageSupported('en')).toBe(true);
-    expect(isLanguageSupported('de')).toBe(false);
-    expect(SUPPORTED_LANGUAGES.map((language) => language.code)).toEqual(['nl', 'en']);
+  it('supports exactly the implemented languages', () => {
+    for (const code of languageCodes) {
+      expect(isLanguageSupported(code), code).toBe(true);
+    }
+    expect(isLanguageSupported('xx')).toBe(false);
+    expect(SUPPORTED_LANGUAGES.map((language) => language.code)).toEqual(['nl', 'en', 'fr', 'de', 'es']);
   });
 
   it('formats dates and currency per locale', () => {
     expect(getLocale('nl')).toBe('nl-NL');
     expect(getLocale('en')).toBe('en-GB');
+    expect(getLocale('fr')).toBe('fr-FR');
+    expect(getLocale('de')).toBe('de-DE');
+    expect(getLocale('es')).toBe('es-ES');
     expect(formatDate('2025-04-27', 'nl')).toContain('april');
     expect(formatDate('2025-04-27', 'en')).toContain('April');
+    expect(formatDate('2025-04-27', 'fr')).toContain('avril');
+    expect(formatDate('2025-04-27', 'de')).toContain('April');
+    expect(formatDate('2025-04-27', 'es')).toContain('abril');
     expect(formatCurrency(25, 'nl', 'EUR')).toContain('€');
   });
 });

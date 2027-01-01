@@ -15,7 +15,7 @@ Alle calculations werken offline na de initiële load; er is geen backend, datab
 
 ## Tests
 
-De suite dekt datum-utilities (schrikkeljaren, DST), paasberekening, NL/BE-feestdagen en policies, working-day statussen en precedentie, vacation calculator (beide modi), alle drie optimalisatiestrategieën, portfolio-combinatie, storage (save/load/reset/migratie/corruptie/import), export (CSV/ICS), i18n (fallback, volledigheid, taal/land-onafhankelijkheid) en module-/render-/interactietests. Letterlijke vertaalsleutels in de bron worden statisch gecontroleerd op aanwezigheid in zowel `nl.json` als `en.json`.
+De suite dekt datum-utilities (schrikkeljaren, DST), paasberekening, NL/BE-feestdagen en policies, working-day statussen en precedentie, vacation calculator (beide modi), alle drie optimalisatiestrategieën, portfolio-combinatie, storage (save/load/reset/migratie/corruptie/import), export (CSV/ICS), i18n (fallback, volledigheid, taal/land-onafhankelijkheid) en module-/render-/interactietests. Letterlijke vertaalsleutels in de bron worden statisch gecontroleerd op aanwezigheid in álle vijf vertaalbestanden (`nl`, `en`, `fr`, `de`, `es`), inclusief identieke keysets en `{param}`-placeholders.
 
 ## Opslag en back-up
 

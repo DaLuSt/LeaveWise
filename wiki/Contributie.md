@@ -13,7 +13,7 @@
 
 - `npm test` moet slagen; de GitHub Actions-workflow draait dezelfde tests bij pushes naar `main`.
 - Nieuwe calculatie- of optimalisatielogica krijgt deterministische unit tests.
-- Nieuwe interface-tekst via vertaalsleutels in zowel `nl.json` als `en.json`.
+- Nieuwe interface-tekst via vertaalsleutels in álle vijf vertaalbestanden (`nl.json`, `en.json`, `fr.json`, `de.json`, `es.json`); de key-completeness- en placeholder-tests controleren dit automatisch.
 
 ## Pull request beschrijving
 

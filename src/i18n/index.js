@@ -7,7 +7,7 @@
  */
 
 import { Translator } from './translator.js';
-import { DEFAULT_LANGUAGE, FALLBACK_LANGUAGE } from './locale-config.js';
+import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, FALLBACK_LANGUAGE } from './locale-config.js';
 
 let translatorInstance = null;
 
@@ -24,8 +24,10 @@ export async function loadTranslations(baseUrl) {
     }
     return response.json();
   };
-  const [nl, en] = await Promise.all([load('nl'), load('en')]);
-  return { nl, en };
+  const entries = await Promise.all(
+    SUPPORTED_LANGUAGES.map(async (language) => [language.code, await load(language.code)]),
+  );
+  return Object.fromEntries(entries);
 }
 
 /**

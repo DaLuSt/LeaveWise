@@ -46,15 +46,17 @@ describe('application modules', () => {
     }
   });
 
-  it('renders every page to HTML with a Dutch default state', async () => {
+  it('renders every page to HTML in every supported language without undefined values', async () => {
     const { createDefaultState } = await import('../../src/services/storage-service.js');
     const { Translator } = await import('../../src/i18n/translator.js');
-    const nl = (await import('../../src/i18n/translations/nl.json')).default;
-    const en = (await import('../../src/i18n/translations/en.json')).default;
+    const translations = {};
+    for (const code of ['nl', 'en', 'fr', 'de', 'es']) {
+      translations[code] = (await import(`../../src/i18n/translations/${code}.json`)).default;
+    }
     const { createFormatters } = await import('../../src/components/dom.js');
 
     const state = createDefaultState(new Date('2025-06-15T12:00:00Z'));
-    const translator = new Translator({ nl, en });
+    const translator = new Translator(translations);
     const ctx = {
       state,
       ui: {},
@@ -74,12 +76,16 @@ describe('application modules', () => {
       await import('../../src/components/recommendations.js'),
       await import('../../src/components/settings.js'),
     ];
-    for (const page of pages) {
-      const html = page.render(ctx);
-      expect(typeof html).toBe('string');
-      expect(html.length).toBeGreaterThan(100);
-      expect(html).not.toContain('undefined');
-      expect(html).not.toContain('[object Object]');
+    for (const code of Object.keys(translations)) {
+      translator.setLanguage(code);
+      ctx.lang = code;
+      for (const page of pages) {
+        const html = page.render(ctx);
+        expect(typeof html).toBe('string');
+        expect(html.length).toBeGreaterThan(100);
+        expect(html, `${code}: ${page === pages[0] ? 'dashboard' : 'page'}`).not.toContain('undefined');
+        expect(html).not.toContain('[object Object]');
+      }
     }
   });
 });

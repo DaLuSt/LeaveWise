@@ -358,7 +358,17 @@
     "bg-cyrillus": "Cyrillus en Methodius (24 mei)",
     "bg-vereniging": "Vereniging (6 september)",
     "bg-onafhankelijkheid": "Onafhankelijkheidsdag (22 september)",
-    "bg-kerstavond": "Kerstavond (24 december)"
+    "bg-kerstavond": "Kerstavond (24 december)",
+    "at-josefitag": "Josefitag (Sint-Jozef)",
+    "at-florianitag": "Florianitag (Sint-Florianus)",
+    "at-rupertstag": "Rupertstag (Sint-Rupertus)",
+    "at-volksabstimmung": "Dag van de Volksstemming",
+    "at-martinstag": "Martinstag (Sint-Maarten)",
+    "at-leopoldstag": "Leopoldstag (Sint-Leopold)",
+    "be-irisfeest": "Irisfeest",
+    "be-vlaamse-gemeenschap": "Feest van de Vlaamse Gemeenschap",
+    "be-franse-gemeenschap": "Feest van de Franse Gemeenschap",
+    "be-duitstalige-gemeenschap": "Feest van de Duitstalige Gemeenschap"
   },
   "countries": {
     "NL": "Nederland",
@@ -422,7 +432,20 @@
     "RV": "La Rioja",
     "VC": "Valenciaanse Gemeenschap",
     "CE": "Ceuta",
-    "ML": "Melilla"
+    "ML": "Melilla",
+    "BG": "Burgenland",
+    "KA": "Karinthië",
+    "NO": "Neder-Oostenrijk",
+    "OO": "Opper-Oostenrijk",
+    "TI": "Tirol",
+    "VO": "Vorarlberg",
+    "WI": "Wenen",
+    "BRU": "Brussels Hoofdstedelijk Gewest",
+    "VLG": "Vlaamse Gemeenschap",
+    "FRG": "Franse Gemeenschap",
+    "DIG": "Duitstalige Gemeenschap",
+    "SB": "Salzburg",
+    "STY": "Stiermark"
   },
   "statistics": {
     "title": "Statistieken",

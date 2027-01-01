@@ -358,7 +358,17 @@
     "bg-cyrillus": "Saints Cyril and Methodius (24 May)",
     "bg-vereniging": "Unification Day (6 September)",
     "bg-onafhankelijkheid": "Independence Day (22 September)",
-    "bg-kerstavond": "Christmas Eve (24 December)"
+    "bg-kerstavond": "Christmas Eve (24 December)",
+    "at-josefitag": "St. Joseph's Day (Josefitag)",
+    "at-florianitag": "St. Florian's Day",
+    "at-rupertstag": "St. Rupert's Day",
+    "at-volksabstimmung": "Day of the Plebiscite",
+    "at-martinstag": "St. Martin's Day",
+    "at-leopoldstag": "St. Leopold's Day",
+    "be-irisfeest": "Iris Festival",
+    "be-vlaamse-gemeenschap": "Flemish Community Day",
+    "be-franse-gemeenschap": "French Community Day",
+    "be-duitstalige-gemeenschap": "German-speaking Community Day"
   },
   "countries": {
     "NL": "Netherlands",
@@ -422,7 +432,20 @@
     "RV": "La Rioja",
     "VC": "Valencian Community",
     "CE": "Ceuta",
-    "ML": "Melilla"
+    "ML": "Melilla",
+    "BG": "Burgenland",
+    "KA": "Carinthia",
+    "NO": "Lower Austria",
+    "OO": "Upper Austria",
+    "TI": "Tyrol",
+    "VO": "Vorarlberg",
+    "WI": "Vienna",
+    "BRU": "Brussels-Capital Region",
+    "VLG": "Flemish Community",
+    "FRG": "French Community",
+    "DIG": "German-speaking Community",
+    "SB": "Salzburg",
+    "STY": "Styria"
   },
   "statistics": {
     "title": "Statistics",

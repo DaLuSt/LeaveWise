@@ -12,7 +12,14 @@
  *   an automatic engine rule; it can be modelled through configurable
  *   policies/custom days.
  * - 15 November (Koningsfeest) only applies to federal government services and
- *   is therefore NOT included as a national holiday.
+ *   is therefore NOT included as a national holiday. The German-speaking
+ *   Community day also falls on 15 November and is listed separately as a
+ *   regional celebration (see getBelgianRegionalHolidaysForYear).
+ * - Community/region celebration days (Irisfeest, Flemish, French and
+ *   German-speaking Community days) are NOT statutory holidays for the
+ *   private sector; they apply to government services and schools of the
+ *   respective community. They are exposed separately via
+ *   getBelgianRegionalHolidaysForYear and default to working days.
  * - Good Friday is NOT an official public holiday in Belgium.
  *
  * As with every country module, an official holiday is not automatically a
@@ -110,4 +117,38 @@ export function getBelgianHolidays(year) {
     source: SOURCE,
     ...holiday,
   }));
+}
+
+const REGIONAL_SOURCE = 'https://www.digileaps.be/kalender/feestdagen-belgie/';
+
+/**
+ * Community and region celebration days for a year. These are NOT statutory
+ * public holidays for the private sector: they only apply to government
+ * services and schools of the respective community or region (Irisfeest in
+ * the Brussels-Capital Region, the Flemish, French and German-speaking
+ * Community days). They default to working days and can be enabled
+ * individually in the settings.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getBelgianRegionalHolidaysForYear(year) {
+  const regional = (id, nameKey, date, regions) => ({
+    id,
+    countryCode: 'BE',
+    nameKey,
+    date,
+    year,
+    category: HolidayCategory.REGIONAL,
+    official: false,
+    regions,
+    defaultNonWorking: false,
+    isNonWorking: false,
+    source: REGIONAL_SOURCE,
+  });
+  return [
+    regional('be-irisfeest', 'holidays.be-irisfeest', `${year}-05-08`, ['BRU']),
+    regional('be-vlaamse-gemeenschap', 'holidays.be-vlaamse-gemeenschap', `${year}-07-11`, ['VLG']),
+    regional('be-franse-gemeenschap', 'holidays.be-franse-gemeenschap', `${year}-09-27`, ['FRG']),
+    regional('be-duitstalige-gemeenschap', 'holidays.be-duitstalige-gemeenschap', `${year}-11-15`, ['DIG']),
+  ];
 }

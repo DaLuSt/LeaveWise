@@ -358,7 +358,17 @@
     "bg-cyrillus": "Saints Cyrille et Méthode (24 mai)",
     "bg-vereniging": "Jour de l'Unification (6 septembre)",
     "bg-onafhankelijkheid": "Jour de l'Indépendance (22 septembre)",
-    "bg-kerstavond": "Veille de Noël (24 décembre)"
+    "bg-kerstavond": "Veille de Noël (24 décembre)",
+    "at-josefitag": "Fête de saint Joseph (Josefitag)",
+    "at-florianitag": "Fête de saint Florian",
+    "at-rupertstag": "Fête de saint Rupert",
+    "at-volksabstimmung": "Jour du plébiscite",
+    "at-martinstag": "Fête de saint Martin",
+    "at-leopoldstag": "Fête de saint Léopold",
+    "be-irisfeest": "Fête de l'Iris",
+    "be-vlaamse-gemeenschap": "Fête de la Communauté flamande",
+    "be-franse-gemeenschap": "Fête de la Communauté française",
+    "be-duitstalige-gemeenschap": "Fête de la Communauté germanophone"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -422,7 +432,20 @@
     "RV": "La Rioja",
     "VC": "Communauté valencienne",
     "CE": "Céuta",
-    "ML": "Melilla"
+    "ML": "Melilla",
+    "BG": "Burgenland",
+    "KA": "Carinthie",
+    "NO": "Basse-Autriche",
+    "OO": "Haute-Autriche",
+    "TI": "Tyrol",
+    "VO": "Vorarlberg",
+    "WI": "Vienne",
+    "BRU": "Région de Bruxelles-Capitale",
+    "VLG": "Communauté flamande",
+    "FRG": "Communauté française",
+    "DIG": "Communauté germanophone",
+    "SB": "Salzburg",
+    "STY": "Styrie"
   },
   "statistics": {
     "title": "Statistiques",

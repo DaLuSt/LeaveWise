@@ -2,8 +2,12 @@
  * Austria public holidays (gesetzliche Feiertage).
  *
  * Austria has 13 nationwide public holidays according to the
- * Arbeitsruhegesetz (RIS). All of them apply in every Bundesland; the states
- * add no further general public holidays, so this module has no regions.
+ * Arbeitsruhegesetz (RIS). All of them apply in every Bundesland. The states
+ * additionally observe regional state holidays (Landesfeiertage / Feste der
+ * Landespatrone); these are NOT statutory public holidays for employees -
+ * they are school-free days and days off for public services. They are
+ * exposed separately via getAustrianRegionalHolidaysForYear and default to
+ * working days so users can enable them individually.
  *
  * Movable holidays are computed from the Western Easter:
  * - Easter Monday (+1 day)
@@ -75,4 +79,41 @@ export function getAustrianHolidaysForYear(year) {
   ];
 
   return holidays.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const REGIONAL_SOURCE = 'https://www.bmb.gv.at/Themen/schule/schulpraxis/termine/feiertage.html';
+
+/**
+ * Regional state holidays (Landesfeiertage / Feste der Landespatrone) for a
+ * year. These are NOT statutory public holidays under the Arbeitsruhegesetz:
+ * they are school-free days and days off for public services in the
+ * respective Bundesland. Employees normally work unless the CAO, employment
+ * contract or employer provides otherwise. They therefore default to working
+ * days and can be enabled individually in the settings.
+ * Source: Federal Ministry of Education (bmb.gv.at).
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getAustrianRegionalHolidaysForYear(year) {
+  const regional = (id, nameKey, date, regions) => ({
+    id,
+    countryCode: 'AT',
+    nameKey,
+    date,
+    year,
+    category: HolidayCategory.REGIONAL,
+    official: false,
+    regions,
+    defaultNonWorking: false,
+    isNonWorking: false,
+    source: REGIONAL_SOURCE,
+  });
+  return [
+    regional('at-josefitag', 'holidays.at-josefitag', `${year}-03-19`, ['KA', 'STY', 'TI', 'VO']),
+    regional('at-florianitag', 'holidays.at-florianitag', `${year}-05-04`, ['OO']),
+    regional('at-rupertstag', 'holidays.at-rupertstag', `${year}-09-24`, ['SB']),
+    regional('at-volksabstimmung', 'holidays.at-volksabstimmung', `${year}-10-10`, ['KA']),
+    regional('at-martinstag', 'holidays.at-martinstag', `${year}-11-11`, ['BG']),
+    regional('at-leopoldstag', 'holidays.at-leopoldstag', `${year}-11-15`, ['WI', 'NO']),
+  ];
 }

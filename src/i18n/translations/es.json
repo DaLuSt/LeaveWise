@@ -358,7 +358,17 @@
     "bg-cyrillus": "San Cirilo y Metodio (24 de mayo)",
     "bg-vereniging": "Día de la Unificación (6 de septiembre)",
     "bg-onafhankelijkheid": "Día de la Independencia (22 de septiembre)",
-    "bg-kerstavond": "Nochebuena (24 de diciembre)"
+    "bg-kerstavond": "Nochebuena (24 de diciembre)",
+    "at-josefitag": "Día de san José (Josefitag)",
+    "at-florianitag": "Día de san Florián",
+    "at-rupertstag": "Día de san Rupert",
+    "at-volksabstimmung": "Día del referéndum",
+    "at-martinstag": "Día de san Martín",
+    "at-leopoldstag": "Día de san Leopoldo",
+    "be-irisfeest": "Festival de la Iris",
+    "be-vlaamse-gemeenschap": "Día de la Comunidad Flamenca",
+    "be-franse-gemeenschap": "Día de la Comunidad Francesa",
+    "be-duitstalige-gemeenschap": "Día de la Comunidad Germanófona"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -422,7 +432,20 @@
     "RV": "La Rioja",
     "VC": "Comunidad Valenciana",
     "CE": "Ceuta",
-    "ML": "Melilla"
+    "ML": "Melilla",
+    "BG": "Burgenland",
+    "KA": "Carintia",
+    "NO": "Baja Austria",
+    "OO": "Alta Austria",
+    "TI": "Tirol",
+    "VO": "Vorarlberg",
+    "WI": "Viena",
+    "BRU": "Región de Bruselas-Capital",
+    "VLG": "Comunidad Flamenca",
+    "FRG": "Comunidad Francesa",
+    "DIG": "Comunidad Germanófona",
+    "SB": "Salzburgo",
+    "STY": "Estiria"
   },
   "statistics": {
     "title": "Estadísticas",

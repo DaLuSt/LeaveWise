@@ -11,15 +11,38 @@
  * applyTheme memoizes the choice so re-renders do not flicker.
  */
 
+import { isValidISODate } from '../engine/date-utils.js';
+
 export const THEME_OPTIONS = Object.freeze([
   'light',
   'dark',
   'system',
+  'seasonal',
   'snow',
   'beach',
   'mountain',
   'random',
 ]);
+
+export const SEASON_THEME_MAP = Object.freeze({
+  winter: 'snow',
+  spring: 'light',
+  summer: 'beach',
+  autumn: 'mountain',
+});
+
+export function getSeasonForDate(iso) {
+  if (!isValidISODate(iso)) throw new Error(`Invalid ISO date: ${iso}`);
+  const month = Number(iso.slice(5, 7));
+  if (month === 12 || month <= 2) return 'winter';
+  if (month <= 5) return 'spring';
+  if (month <= 8) return 'summer';
+  return 'autumn';
+}
+
+export function getSeasonalTheme(iso) {
+  return SEASON_THEME_MAP[getSeasonForDate(iso)];
+}
 
 /** @returns {Object<string,string>} token map (names without the -- prefix) */
 export const VACATION_THEMES = Object.freeze({

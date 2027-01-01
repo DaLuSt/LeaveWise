@@ -5,7 +5,14 @@
 
 import { loadState } from '../services/storage-service.js';
 import { initializeI18n } from '../i18n/index.js';
-import { VACATION_THEMES, RANDOM_PALETTES, clearThemeVariables, applyPalette } from './theme-palettes.js';
+import { toISODate } from '../engine/date-utils.js';
+import {
+  VACATION_THEMES,
+  RANDOM_PALETTES,
+  clearThemeVariables,
+  applyPalette,
+  getSeasonalTheme,
+} from './theme-palettes.js';
 
 let activeRandomPalette = null;
 let randomThemeActive = false;
@@ -13,18 +20,21 @@ let randomThemeActive = false;
 /**
  * Apply the theme setting to the document root. Light/dark/system are handled
  * by variables.css; snow/beach/mountain and random palettes are applied as
- * inline variables. The random palette is memoized so re-renders stay stable.
+ * inline variables. Seasonal resolves to a palette from the supplied ISO date.
+ * The random palette is memoized so re-renders stay stable.
  * @param {string} theme theme option from THEME_OPTIONS
+ * @param {string} todayISO ISO calendar date used for seasonal themes
  */
-export function applyTheme(theme) {
+export function applyTheme(theme, todayISO = toISODate(new Date())) {
   const root = document.documentElement;
+  const resolvedTheme = theme === 'seasonal' ? getSeasonalTheme(todayISO) : theme;
   clearThemeVariables(root);
-  if (theme === 'system') {
+  if (resolvedTheme === 'system') {
     root.removeAttribute('data-theme');
     randomThemeActive = false;
     return;
   }
-  if (theme === 'random') {
+  if (resolvedTheme === 'random') {
     if (!randomThemeActive || !activeRandomPalette) {
       activeRandomPalette = RANDOM_PALETTES[Math.floor(Math.random() * RANDOM_PALETTES.length)];
       randomThemeActive = true;
@@ -34,9 +44,9 @@ export function applyTheme(theme) {
     return;
   }
   randomThemeActive = false;
-  const palette = VACATION_THEMES[theme];
+  const palette = VACATION_THEMES[resolvedTheme];
   if (palette) applyPalette(root, palette);
-  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-theme', resolvedTheme);
 }
 
 /**

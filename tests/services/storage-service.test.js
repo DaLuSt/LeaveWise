@@ -37,6 +37,7 @@ describe('storage service', () => {
     expect(state.settings.language).toBe('nl');
     expect(state.settings.country).toBe('NL');
     expect(state.settings.year).toBe(2025);
+    expect(state.settings.theme).toBe('seasonal');
     expect(state.settings.workingDays).toEqual([1, 2, 3, 4, 5]);
     expect(state.bookings).toEqual([]);
   });

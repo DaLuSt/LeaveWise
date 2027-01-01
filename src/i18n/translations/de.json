@@ -299,7 +299,8 @@
     "themeMountain": "Berge",
     "themeRandom": "Überraschung (zufällig)",
     "searchCountries": "Land oder Landescode suchen",
-    "noCountryResults": "Keine Länder gefunden."
+    "noCountryResults": "Keine Länder gefunden.",
+    "themeSeasonal": "Jahreszeit (automatisch)"
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",

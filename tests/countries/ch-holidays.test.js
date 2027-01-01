@@ -168,7 +168,7 @@ describe('Switzerland in the country registry', () => {
   it('is supported with CHF and 26 namespaced cantons', () => {
     expect(isCountrySupported('CH')).toBe(true);
     expect(listSupportedCountries().map((country) => country.countryCode)).toEqual([
-      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI',
+      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR',
     ]);
     const config = getCountryConfig('CH');
     expect(config.currency).toBe('CHF');

@@ -191,6 +191,19 @@ Bronnen: [BJ – gesetzliche Feiertage](https://www.bj.admin.ch/dam/de/sd-web/MW
 - **Twee cao-afhankelijke dagen** zijn ook opgenomen als officiële maar niet-standaard vrije dagen: 2 feb (Maria Lichtmess) en 19 mrt (Josefstag). Ze worden alleen als vrije dag geteld nadat je ze in de instellingen hebt aangevinkt.
 - Geen regionale feestdagen of automatische substitutedagen. Valuta: Zwitserse frank (CHF). Bankdata: [LLB – Holidays and bank holidays](https://llb.li/en/contact/bank-holidays).
 
+## Turkije (TR)
+
+Volgens [wet 2429](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.htm) zijn er in een normaal kalenderjaar **14 volle feestdagen plus 3 halve dagen (15,5 dagen)**:
+
+- Vaste dagen: 1 jan, 23 apr (Nationale Soevereiniteit en Kinderfeest), 1 mei, 19 mei (Atatürk, Jeugd en Sport), 15 jul (Democratie en Nationale Eenheid), 30 aug (Overwinningsdag) en 29 okt (Republiekdag).
+- **Ramazan Bayramı**: Arefe als halve dag vanaf 13.00 plus 3 volle dagen (1–3 Shawwal).
+- **Kurban Bayramı**: Arefe als halve dag vanaf 13.00 plus 4 volle dagen (10–13 Dhu al-Hijjah).
+- **28 okt** is een halve dag vanaf 13.00; 29 okt is een volle feestdag.
+
+De islamitische datums worden in UTC berekend met de ingebouwde `islamic-umalqura`-kalender en getest tegen de officiële [Diyanet-lijsten voor 2024–2028](https://vakithesaplama.diyanet.gov.tr/dinigunler.php). Ook jaren met twee feesten in één kalenderjaar en jaarovergangen worden afgehandeld. Controleer bij andere jaren de actuele Diyanet-kalender; een browser zonder `islamic-umalqura`-ondersteuning kan geen islamitische datums berekenen.
+
+**Halve dagen zijn geen automatische 0,5 vrije dag in de engine.** Arefe en 28 okt staan daarom op “officiële feestdag, werkdag”: boek zelf een halve dag verlof als je alleen de namiddag vrij wilt. De speciale regel voor een volgende zaterdag bij een feest dat op vrijdagavond eindigt is niet apart gemodelleerd; zaterdag is standaard al weekend. Bij een aangepaste zaterdagwerkweek kun je zo’n dag als custom feestdag toevoegen. Valuta: Turkse lira (TRY). Geen regionale feestdagen.
+
 ## Andere landen
 
-Alle land-issues uit de roadmap zijn geïmplementeerd.
+Alle landen in de roadmap, inclusief Turkije (#81), zijn geïmplementeerd.

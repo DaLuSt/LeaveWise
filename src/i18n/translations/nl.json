@@ -833,7 +833,22 @@
     "li-fasnachtsdienstag": "Fasnachtsdienstag (47 dagen voor Pasen; bankfeiertag)",
     "li-maria-geburt": "Maria Geboorte (8 september)",
     "li-kerstavond": "Kerstavond (24 december; bankfeiertag)",
-    "li-silvester": "Oudjaarsdag (31 december; bankfeiertag)"
+    "li-silvester": "Oudjaarsdag (31 december; bankfeiertag)",
+    "tr-ulusal-egemenlik": "Nationale Soevereiniteit en Kinderfeest (23 april)",
+    "tr-ataturk": "Herdenking van Atatürk, Jeugd en Sport (19 mei)",
+    "tr-democratie": "Democratie en Nationale Eenheid (15 juli)",
+    "tr-zafer": "Overwinningsdag (30 augustus)",
+    "tr-cumhuriyet-arefe": "Republiekdag – vooravond (28 oktober, vanaf 13.00)",
+    "tr-cumhuriyet": "Republiekdag (29 oktober)",
+    "tr-ramazan-arefe": "Ramadanfeest – vooravond (vanaf 13.00)",
+    "tr-ramazan-1": "Ramadanfeest – dag 1",
+    "tr-ramazan-2": "Ramadanfeest – dag 2",
+    "tr-ramazan-3": "Ramadanfeest – dag 3",
+    "tr-kurban-arefe": "Offerfeest – vooravond (vanaf 13.00)",
+    "tr-kurban-1": "Offerfeest – dag 1",
+    "tr-kurban-2": "Offerfeest – dag 2",
+    "tr-kurban-3": "Offerfeest – dag 3",
+    "tr-kurban-4": "Offerfeest – dag 4"
   },
   "countries": {
     "NL": "Nederland",
@@ -867,7 +882,8 @@
     "SI": "Slovenië",
     "SE": "Zweden",
     "CH": "Zwitserland",
-    "LI": "Liechtenstein"
+    "LI": "Liechtenstein",
+    "TR": "Turkije"
   },
   "regions": {
     "DR": "Drenthe",

@@ -833,7 +833,22 @@
     "li-fasnachtsdienstag": "Shrove Tuesday (47 days before Easter; bank holiday)",
     "li-maria-geburt": "Nativity of Our Lady (8 September)",
     "li-kerstavond": "Christmas Eve (24 December; bank holiday)",
-    "li-silvester": "New Year’s Eve (31 December; bank holiday)"
+    "li-silvester": "New Year’s Eve (31 December; bank holiday)",
+    "tr-ulusal-egemenlik": "National Sovereignty and Children's Day (23 April)",
+    "tr-ataturk": "Commemoration of Atatürk, Youth and Sports Day (19 May)",
+    "tr-democratie": "Democracy and National Unity Day (15 July)",
+    "tr-zafer": "Victory Day (30 August)",
+    "tr-cumhuriyet-arefe": "Republic Day – eve (28 October, from 13:00)",
+    "tr-cumhuriyet": "Republic Day (29 October)",
+    "tr-ramazan-arefe": "Ramadan Feast – eve (from 13:00)",
+    "tr-ramazan-1": "Ramadan Feast – day 1",
+    "tr-ramazan-2": "Ramadan Feast – day 2",
+    "tr-ramazan-3": "Ramadan Feast – day 3",
+    "tr-kurban-arefe": "Sacrifice Feast – eve (from 13:00)",
+    "tr-kurban-1": "Sacrifice Feast – day 1",
+    "tr-kurban-2": "Sacrifice Feast – day 2",
+    "tr-kurban-3": "Sacrifice Feast – day 3",
+    "tr-kurban-4": "Sacrifice Feast – day 4"
   },
   "countries": {
     "NL": "Netherlands",
@@ -867,7 +882,8 @@
     "SI": "Slovenia",
     "SE": "Sweden",
     "CH": "Switzerland",
-    "LI": "Liechtenstein"
+    "LI": "Liechtenstein",
+    "TR": "Turkey"
   },
   "regions": {
     "DR": "Drenthe",

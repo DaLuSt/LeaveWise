@@ -833,7 +833,22 @@
     "li-fasnachtsdienstag": "Martes de carnaval (47 días antes de Pascua; festivo bancario)",
     "li-maria-geburt": "Natividad de Nuestra Señora (8 de septiembre)",
     "li-kerstavond": "Nochebuena (24 de diciembre; festivo bancario)",
-    "li-silvester": "Fin de año (31 de diciembre; festivo bancario)"
+    "li-silvester": "Fin de año (31 de diciembre; festivo bancario)",
+    "tr-ulusal-egemenlik": "Día de la Soberanía Nacional y de los Niños (23 de abril)",
+    "tr-ataturk": "Conmemoración de Atatürk, la Juventud y el Deporte (19 de mayo)",
+    "tr-democratie": "Día de la Democracia y de la Unidad Nacional (15 de julio)",
+    "tr-zafer": "Día de la Victoria (30 de agosto)",
+    "tr-cumhuriyet-arefe": "Día de la República – víspera (28 de octubre, a partir de las 13:00)",
+    "tr-cumhuriyet": "Día de la República (29 de octubre)",
+    "tr-ramazan-arefe": "Fiesta del Ramadán – víspera (a partir de las 13:00)",
+    "tr-ramazan-1": "Fiesta del Ramadán – día 1",
+    "tr-ramazan-2": "Fiesta del Ramadán – día 2",
+    "tr-ramazan-3": "Fiesta del Ramadán – día 3",
+    "tr-kurban-arefe": "Fiesta del Sacrificio – víspera (a partir de las 13:00)",
+    "tr-kurban-1": "Fiesta del Sacrificio – día 1",
+    "tr-kurban-2": "Fiesta del Sacrificio – día 2",
+    "tr-kurban-3": "Fiesta del Sacrificio – día 3",
+    "tr-kurban-4": "Fiesta del Sacrificio – día 4"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -867,7 +882,8 @@
     "SI": "Eslovenia",
     "SE": "Suecia",
     "CH": "Suiza",
-    "LI": "Liechtenstein"
+    "LI": "Liechtenstein",
+    "TR": "Turquía"
   },
   "regions": {
     "DR": "Drente",

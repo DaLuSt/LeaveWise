@@ -85,6 +85,8 @@ import { getSwissHolidaysForYear, getSwissRegionalHolidays } from './ch/holidays
 import { chRegions } from './ch/regions.js';
 import { liConfig } from './li/config.js';
 import { getLiechtensteinHolidaysForYear } from './li/holidays.js';
+import { trConfig } from './tr/config.js';
+import { getTurkishHolidaysForYear } from './tr/holidays.js';
 
 const registry = {
   NL: {
@@ -473,6 +475,17 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  TR: {
+    config: trConfig,
+    getHolidays: (year) => {
+      const holidays = getTurkishHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'TR');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -507,6 +520,7 @@ validateCountryConfig(siConfig);
 validateCountryConfig(seConfig);
 validateCountryConfig(chConfig);
 validateCountryConfig(liConfig);
+validateCountryConfig(trConfig);
 
 /**
  * @param {string} countryCode

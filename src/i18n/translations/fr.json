@@ -81,7 +81,7 @@
   },
   "dashboard": {
     "title": "Tableau de bord",
-    "subtitle": "Votre vue d'ensemble des congés.",
+    "subtitle": "Voyez d’un coup d’œil vos meilleures périodes et vos jours restants.",
     "onboardingTitle": "Bienvenue dans votre planificateur de congés",
     "onboardingText": "Définissez votre quota de congés et votre semaine de travail pour obtenir des recommandations personnalisées.",
     "onboardingCta": "Aller aux paramètres",
@@ -102,7 +102,8 @@
     "freeDays": "Jours de congé",
     "noBookingsYet": "Aucun congé réservé pour le moment.",
     "efficiencyHelp": "Efficacité de vos périodes réservées : jours de congé par jour de congé utilisé.",
-    "viewAll": "Tout voir"
+    "viewAll": "Tout voir",
+    "bestPeriodHint": "{days} jours de congé pour {leave} jours de vacances."
   },
   "calendar": {
     "title": "Calendrier",
@@ -149,7 +150,7 @@
   },
   "calculator": {
     "title": "Calculateur de congés",
-    "subtitle": "Calculez comment tirer le meilleur parti de vos congés.",
+    "subtitle": "Calculez vos ponts : combien de jours prendre pour de longues vacances ?",
     "mode1Title": "Jours de congé souhaités",
     "mode1Question": "Combien de jours de congé dois-je prendre pour être absent X jours de suite ?",
     "mode2Title": "Budget disponible",
@@ -183,7 +184,7 @@
   },
   "recommendations": {
     "title": "Recommandations",
-    "subtitle": "Suggestions personnelles, chacune avec une explication complète du calcul.",
+    "subtitle": "Des suggestions pour votre semaine de travail, avec le calcul à côté.",
     "tabLongest": "Périodes de vacances les plus longues",
     "tabEfficiency": "Les plus efficaces",
     "tabAnnualPlan": "Meilleur plan annuel",

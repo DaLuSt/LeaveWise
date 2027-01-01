@@ -34,6 +34,6 @@ npm test        # geautomatiseerde tests
 
 ## Documentatie
 
-Alle details staan in de **[wiki](https://github.com/DaLuSt/LeaveWise/wiki)**: architectuur, fases, feestdagen (NL/BE), optimalisatie, development, deployment, toegankelijkheid en roadmap. De bronbestanden voor de wiki staan in `wiki/` in deze repository; de wiki wordt **automatisch gesynchroniseerd** bij elke merge naar `main` via `.github/workflows/wiki-sync.yml` — je hoeft niets handmatig bij te werken.
+Alle details staan in de **[wiki](https://github.com/DaLuSt/LeaveWise/wiki)**: architectuur, fases, feestdagen, optimalisatie, development, deployment, toegankelijkheid en roadmap. Designregels en toon staan in **[DESIGN.md](DESIGN.md)**. De bronbestanden voor de wiki staan in `wiki/` in deze repository; de wiki wordt **automatisch gesynchroniseerd** bij elke merge naar `main` via `.github/workflows/wiki-sync.yml` — je hoeft niets handmatig bij te werken.
 
 > Disclaimer: een officiële feestdag is niet automatisch een vrije dag; de cao, arbeidsovereenkomst of het werkgeverbeleid bepaalt dit. Deze planner geeft geen juridisch advies.

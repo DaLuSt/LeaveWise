@@ -81,7 +81,7 @@
   },
   "dashboard": {
     "title": "Panel",
-    "subtitle": "Tu resumen de vacaciones de un vistazo.",
+    "subtitle": "Ve tus mejores periodos y días restantes de un vistazo.",
     "onboardingTitle": "Bienvenido a tu planificador de vacaciones",
     "onboardingText": "Define tus días de vacaciones y tu semana laboral para obtener recomendaciones personalizadas.",
     "onboardingCta": "Ir a ajustes",
@@ -102,7 +102,8 @@
     "freeDays": "Días libres",
     "noBookingsYet": "Aún no hay vacaciones reservadas.",
     "efficiencyHelp": "Eficiencia de tus periodos reservados: días libres por cada día de vacaciones usado.",
-    "viewAll": "Ver todo"
+    "viewAll": "Ver todo",
+    "bestPeriodHint": "{days} días libres por {leave} días de vacaciones."
   },
   "calendar": {
     "title": "Calendario",
@@ -149,7 +150,7 @@
   },
   "calculator": {
     "title": "Calculadora de vacaciones",
-    "subtitle": "Calcula cómo aprovechar al máximo tus vacaciones.",
+    "subtitle": "Calcula tus puentes: ¿cuántos días necesitas para unas vacaciones largas?",
     "mode1Title": "Días libres deseados",
     "mode1Question": "¿Cuántos días de vacaciones debo tomar para estar X días seguidos libre?",
     "mode2Title": "Presupuesto disponible",
@@ -183,7 +184,7 @@
   },
   "recommendations": {
     "title": "Recomendaciones",
-    "subtitle": "Sugerencias personalizadas, cada una con una explicación completa del cálculo.",
+    "subtitle": "Sugerencias para tu semana laboral, con el cálculo al lado.",
     "tabLongest": "Periodos de vacaciones más largos",
     "tabEfficiency": "Más eficientes",
     "tabAnnualPlan": "Mejor plan anual",

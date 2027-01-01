@@ -81,7 +81,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "subtitle": "Jouw vakantie-overzicht in één oogopslag.",
+    "subtitle": "Zie in één oogopslag je beste periodes en resterende dagen.",
     "onboardingTitle": "Welkom bij je vakantieplanner",
     "onboardingText": "Stel je vakantietegoed en werkweek in om persoonlijke aanbevelingen te krijgen.",
     "onboardingCta": "Into de instellingen",
@@ -102,7 +102,8 @@
     "freeDays": "Vrije dagen",
     "noBookingsYet": "Nog geen vakanties geboekt.",
     "efficiencyHelp": "Rendement van je geboekte periodes: vrije dagen per opgenomen vakantiedag.",
-    "viewAll": "Alles bekijken"
+    "viewAll": "Alles bekijken",
+    "bestPeriodHint": "{days} vrije dagen voor {leave} vakantiedagen."
   },
   "calendar": {
     "title": "Kalender",
@@ -149,7 +150,7 @@
   },
   "calculator": {
     "title": "Vakantiecalculator",
-    "subtitle": "Bereken hoe je het meeste uit je vakantiedagen haalt.",
+    "subtitle": "Bereken je brugdagen: hoeveel dagen moet je opnemen voor lang vrij?",
     "mode1Title": "Gewenst aantal vrije dagen",
     "mode1Question": "Hoeveel vakantiedagen moet ik opnemen om X dagen achter elkaar vrij te zijn?",
     "mode2Title": "Beschikbaar tegoed",
@@ -183,7 +184,7 @@
   },
   "recommendations": {
     "title": "Aanbevelingen",
-    "subtitle": "Persoonlijke suggesties, met een volledige uitleg van de berekening.",
+    "subtitle": "Suggesties voor jouw werkweek, met de berekening ernaast.",
     "tabLongest": "Langste vakantieperiodes",
     "tabEfficiency": "Meest efficiënt",
     "tabAnnualPlan": "Beste jaarplanning",

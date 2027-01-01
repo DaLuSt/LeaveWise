@@ -103,6 +103,18 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 13 officiële feestdagen: 1 jan, 6 jan (Driekoningen), Goede Vrijdag, Pasen en Paasmaandag, 1 mei, Hemelvaart, Pinksteren (zondag), **Midsommar (zaterdag tussen 20 en 26 juni)**, **Allerheiligen (zaterdag tussen 31 okt en 6 nov)**, 6 dec (Onafhankelijkheid), 25 en 26 dec. **Kerstavond en Midsommeraand zijn de facto vrije dagen, geen officiële feestdagen.** Valuta: euro.
 
+## Griekenland (GR)
+
+13 officiële feestdagen; mobiele dagen volgen het **orthodoxe** Pasen: 1 jan, 6 jan (Driekoningen), Schoonochtend (Paaszondag − 48), 25 mrt (Onafhankelijkheid en Annunciatie), Goede Vrijdag, Pasen, Paasmaandag, 1 mei, Pinkstermaandag (Paaszondag + 50), 15 aug, 28 okt (Ochi-dag), 25 en 26 dec. Griekenland verschuift feestdagen die in het weekend vallen **niet**. Valuta: euro.
+
+## Hongarije (HU)
+
+13 jaarlijkse feestdagen: 1 jan, 15 mrt (Revolutie van 1848), Goede Vrijdag, Pasen en Paasmaandag (westers Pasen), 1 mei, Pinksteren en Pinkstermaandag, 20 aug (Staat St. Stefanus), 23 okt (Revolutie van 1956), 1 nov, 25 en 26 dec. **Jaar-specifieke extra of bruggdagen** (bijv. 21 aug 2026) en de **24-december-wijziging** worden niet hardcoded; voeg die toe als custom feestdag. Valuta: Hongaarse forint (HUF).
+
+## Ierland (IE)
+
+10 feestdagen: 1 jan, **Sint-Brigiddag (eerste maandag in februari, of 1 feb zelf als dat een vrijdag is — sinds 2023)**, 17 mrt (Sint-Patrick), Paasmaandag (westers Pasen), **Mei (eerste maandag in mei)**, **Juni-bankholiday (eerste maandag in juni)**, **Augustus-bankholiday (eerste maandag in augustus)**, **Oktober-bankholiday (laatste maandag in oktober)**, 25 en 26 dec. **Goede Vrijdag is géén feestdag in Ierland.** Valuta: euro. Bron: Citizens Information.
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#19 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#22 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

@@ -57,6 +57,10 @@ Eenmalige bank holidays (jubilea, rouwdagen) worden niet automatisch opgenomen; 
 
 **Niet hardcoded** omdat deze per jaar via de BOE verschillen: substitutedagen bij een nationale feestdag op een zondag, Witte Donderdag, Corpus Christi, de keuze San José/Santiago, Paasmaandag in enkele regio's, gemeente- en eilandfeesten (o.a. Canarias) en de islamitische feesten van Ceuta en Melilla. Voeg die toe als custom feestdag voor je eigen regio.
 
+## Oostenrijk (AT)
+
+13 landelijke feestdagen (bron: [RIS – Arbeitsruhegesetz § 7](https://www.ris.bka.gv.at/)): 1 jan, 6 jan (Driekoningen), Paasmaandag, 1 mei (Staatsfeiertag), Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 26 okt (Nationalfeiertag), 1 nov, 8 dec (Onbevlekte Ontvangenis), 25 en 26 dec (Kerst/Stefanusdag). Mobiele dagen via het paasalgoritme. De Oostenrijkse Bundesländer kennen geen aanvullende algemene feestdagen; **bij een weekendval is er geen substitutedag** en Goede Vrijdag is géén feestdag.
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#11 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#12 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

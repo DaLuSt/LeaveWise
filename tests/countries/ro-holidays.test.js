@@ -92,7 +92,7 @@ describe('Romania in the country registry', () => {
   it('is supported with RON and no regional holiday list', () => {
     expect(isCountrySupported('RO')).toBe(true);
     expect(listSupportedCountries().map((country) => country.countryCode)).toEqual([
-      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI',
+      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE',
     ]);
     const config = getCountryConfig('RO');
     expect(config.currency).toBe('RON');

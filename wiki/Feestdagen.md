@@ -168,6 +168,10 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 23 officiële data volgens GOV.SI: 1 en 2 jan, 8 feb (Prešeren), Paaszondag en -maandag (westers Pasen), 27 apr, 1 en 2 mei, 8 jun (Trubar), 25 jun (Staatsheid), 7 aug (Triglav), 15 aug, 17 aug (Prekmurje), 15 sep (Primorska), 23 sep (Sport), 25 okt (Soevereiniteit), 31 okt (Reformatiedag), 1 nov, 10 nov (Wetenschap), 23 nov (Maister), Pinksteren en 25 en 26 dec. **15 zijn vrije dagen**; de acht staat-feestdagen Trubar, Triglav, Prekmurje, Primorska, Sport, Soevereiniteit, Wetenschap en Maister zijn gewone werkdagen. In 2025 vallen Pinksteren en TrubarDag allebei op 8 juni; beide data blijven apart in de bron, zonder dubbeltelling. Geen automatische substitutedagen of regionale feestdagen; lokale en eenmalige dagen zijn custom. Valuta: euro. Bron: [GOV.SI – nationale feestdagen en vrije dagen](https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/).
 
+## Zweden (SE)
+
+13 officiële feestdagen volgens [Lag (1989:253) om allmänna helgdagar](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1989253-om-allmanna-helgdagar_sfs-1989-253/): 1 jan, 6 jan (Driekoningen), Goede Vrijdag, Pasen en Paasmaandag (westers Pasen), 1 mei, Hemelvaart, 6 juni (Nationale Dag), Pinksteren, **Midzomerdag (zaterdag tussen 20 en 26 juni)** en **Allerheiligen (zaterdag tussen 31 okt en 6 nov)**, 25 en 26 dec. Zondagen, inclusief Pasen en Pinksteren, tellen volgens de wet mee als algemene feestdagen. **Midsommaraand, kerstavond en oudjaarsdag zijn de facto vrije dagen, geen officiële feestdagen.** Er zijn geen automatische weekend-substitutiedagen of regionale feestdagen; cao- en bedrijfsspecifieke dagen kun je zelf configureren. Valuta: Zweedse kroon (SEK).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#36 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

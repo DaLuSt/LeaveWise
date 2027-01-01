@@ -812,7 +812,9 @@
     "si-reformatiedag": "Jour de la Réformation (31 octobre)",
     "si-wetenschap": "Jour de la Science (10 novembre)",
     "si-maister": "Jour de Rudolf Maister (23 novembre)",
-    "si-onafhankelijkheid": "Jour de l’indépendance et de l’unité (26 décembre)"
+    "si-onafhankelijkheid": "Jour de l’indépendance et de l’unité (26 décembre)",
+    "se-nationale-dag": "Fête nationale de Suède (6 juin)",
+    "se-midsommardag": "Fête du solstice d’été (samedi en juin)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -843,7 +845,8 @@
     "PT": "Portugal",
     "RO": "Roumanie",
     "SK": "Slovaquie",
-    "SI": "Slovénie"
+    "SI": "Slovénie",
+    "SE": "Suède"
   },
   "regions": {
     "DR": "Drinthe",

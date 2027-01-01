@@ -86,6 +86,10 @@ België heeft 10 wettelijke feestdagen (bron: [belgium.be](https://www.belgium.b
 - **Strategie C — beste jaarplanning**: gewogen intervalplanning met dynamische programmering, uitgebreid met een verlofbudget (halve-dag-eenheden) en een kwartaal-bitmask voor gebalanceerde spreiding. Geselecteerde periodes zijn disjunct, zodat geen verlofdag dubbel wordt geteld. Prioriteiten: totaal vrije dagen, aantal periodes, efficiëntie of gebalanceerd.
 - **Rangschikking**: langste vakantie, minste verlof, hoogste efficiëntie of vroegste periode — altijd met een duidelijke uitleg.
 
+## Toegankelijkheid
+
+De site mikken op **WCAG 2.2 level AA** (superset van de wettelijke benchmark **EN 301 549**, die WCAG 2.1 AA incorporeert; zie issue #39 over de European Accessibility Act). Maatregelen: skip-link, semantische HTML, keyboard-bedienbare kalender, ARIA-labels en live-regio's voor dynamische resultaten, zichtbare focusindicators, indicatoren naast kleur (symbolen + labels), `prefers-reduced-motion` en light/dark-contrasten. Een volledige audit (geautomatiseerd + screenreader) staat gepland in issue #39.
+
 ## Documentatie
 
 - [Architectuur en technische ontwerpkeuzes](docs/architecture.md)

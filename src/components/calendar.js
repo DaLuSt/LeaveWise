@@ -207,7 +207,7 @@ function renderDayDetails(ctx, ui, context) {
 function renderRangePreview(ctx, ui, state) {
   if (!ui.rangeStart || !ui.rangeEnd) return '';
   const preview = previewPeriod(state, ui.rangeStart, ui.rangeEnd);
-  return `<div class="range-preview card">
+  return `<div class="range-preview card" aria-live="polite">
     <h3>${esc(ctx.t('calendar.rangePreview'))}: ${esc(ctx.dateRange(ui.rangeStart, ui.rangeEnd))}</h3>
     <dl class="definition-list">
       <div><dt>${esc(ctx.t('calendar.daysOff'))}</dt><dd>${esc(ctx.fmtNum(preview.totalDays))}</dd></div>

@@ -185,6 +185,10 @@ button {
   color: var(--color-primary);
 }
 
+.app-footer .sponsor-link {
+  font-weight: 600;
+}
+
 /* Cards */
 
 .card {

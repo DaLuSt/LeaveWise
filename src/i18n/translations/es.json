@@ -2,7 +2,8 @@
   "app": {
     "name": "Holiday Optimizer",
     "tagline": "Planifica mejor. Disfruta más tiempo libre.",
-    "skipToContent": "Ir al contenido"
+    "skipToContent": "Ir al contenido",
+    "sponsor": "Patrocinar"
   },
   "navigation": {
     "dashboard": "Panel",

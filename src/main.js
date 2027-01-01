@@ -6,6 +6,7 @@ import { initializeApplication, applyTheme } from './app/initialization.js';
 import { createStore } from './app/state.js';
 import { saveState } from './services/storage-service.js';
 import { ROUTES, getRouteFromHash, onRouteChange, navigate } from './app/router.js';
+import { APPLICATION_CONFIG } from './app/application-config.js';
 import { toISODate } from './engine/date-utils.js';
 import { createFormatters, renderMessage, esc } from './components/dom.js';
 import { renderNavigation } from './components/navigation.js';
@@ -85,6 +86,7 @@ async function main() {
       <footer class="app-footer container">
         <small>${ctx.t('settings.disclaimer')}</small>
         <small><a href="${ROUTES.privacy}">${esc(ctx.t('privacy.link'))}</a></small>
+        <small><a class="sponsor-link" href="${APPLICATION_CONFIG.sponsorUrl}"><span aria-hidden="true">♥</span> ${esc(ctx.t('app.sponsor'))}</a></small>
       </footer>`;
     if (page.mount) page.mount(ctx);
   }

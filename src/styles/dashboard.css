@@ -18,6 +18,22 @@
   background: var(--color-primary-soft);
 }
 
+.summary-card-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-color: var(--color-primary);
+}
+
+.summary-card-featured .summary-value {
+  font-size: 1.6rem;
+}
+
+.summary-card-featured p {
+  margin: 0;
+}
+
 .summary-label {
   color: var(--color-muted);
   font-size: 0.85rem;

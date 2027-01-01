@@ -42,11 +42,26 @@ export function render(ctx) {
     summaryCard(ctx.t('dashboard.plannedDays'), ctx.fmtNum(data.balance.planned)),
     summaryCard(ctx.t('dashboard.remainingDays'), ctx.fmtNum(data.balance.remaining), 'highlight'),
     summaryCard(ctx.t('dashboard.configuredHolidays'), ctx.fmtNum(data.configuredHolidays)),
-    summaryCard(
-      ctx.t('dashboard.bestPeriod'),
-      data.bestPeriod ? ctx.dateRange(data.bestPeriod.startDate, data.bestPeriod.endDate) : ctx.t('dashboard.bestPeriodEmpty'),
-    ),
   ].join('');
+
+  // Lead with the single most useful answer instead of a row of equal cards.
+  const bestPeriodValue = data.bestPeriod
+    ? ctx.dateRange(data.bestPeriod.startDate, data.bestPeriod.endDate)
+    : ctx.t('dashboard.bestPeriodEmpty');
+  const bestPeriodHint = data.bestPeriod
+    ? `<p class="muted small">${esc(
+        ctx.t('dashboard.bestPeriodHint', {
+          days: ctx.fmtNum(data.bestPeriod.totalDays),
+          leave: ctx.fmtNum(data.bestPeriod.leaveDays),
+        }),
+      )}</p>`
+    : '';
+  const bestPeriodFeatured = `
+    <section class="card summary-card-featured" aria-label="${esc(ctx.t('dashboard.bestPeriod'))}">
+      <span class="summary-label">${esc(ctx.t('dashboard.bestPeriod'))}</span>
+      <span class="summary-value">${esc(bestPeriodValue)}</span>
+      ${bestPeriodHint}
+    </section>`;
 
   const monthlyRows = data.monthly
     .map((month) => {
@@ -92,6 +107,7 @@ export function render(ctx) {
       <p>${esc(ctx.t('dashboard.onboardingText'))}</p>
       <a class="button button-primary" href="${ROUTES.settings}">${esc(ctx.t('dashboard.onboardingCta'))}</a>
     </div>` : ''}
+    ${bestPeriodFeatured}
     <section class="summary-grid" aria-label="${esc(ctx.t('dashboard.overview'))}">${cards}</section>
 
     <section class="dashboard-section">

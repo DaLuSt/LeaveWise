@@ -81,7 +81,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "subtitle": "Your vacation overview at a glance.",
+    "subtitle": "See your best periods and remaining days at a glance.",
     "onboardingTitle": "Welcome to your holiday planner",
     "onboardingText": "Set your leave allowance and working week to get personal recommendations.",
     "onboardingCta": "Go to settings",
@@ -102,7 +102,8 @@
     "freeDays": "Days off",
     "noBookingsYet": "No vacations booked yet.",
     "efficiencyHelp": "Efficiency of your booked periods: days off per leave day used.",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "bestPeriodHint": "{days} days off for {leave} leave days."
   },
   "calendar": {
     "title": "Calendar",
@@ -149,7 +150,7 @@
   },
   "calculator": {
     "title": "Vacation calculator",
-    "subtitle": "Calculate how to get the most out of your leave.",
+    "subtitle": "Calculate your bridge days: how many days do you need to take off for a long break?",
     "mode1Title": "Desired days off",
     "mode1Question": "How many leave days do I need to take to be off for X consecutive days?",
     "mode2Title": "Available budget",
@@ -183,7 +184,7 @@
   },
   "recommendations": {
     "title": "Recommendations",
-    "subtitle": "Personal suggestions, each with a full explanation of the calculation.",
+    "subtitle": "Suggestions for your working week, with the calculation beside each one.",
     "tabLongest": "Longest vacation periods",
     "tabEfficiency": "Most efficient",
     "tabAnnualPlan": "Best annual plan",

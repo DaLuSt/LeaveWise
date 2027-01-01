@@ -81,7 +81,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "subtitle": "Ihr Urlaubsüberblick auf einen Blick.",
+    "subtitle": "Sieh auf einen Blick deine besten Perioden und restlichen Tage.",
     "onboardingTitle": "Willkommen bei Ihrem Urlaubsplaner",
     "onboardingText": "Legen Sie Ihren Urlaubsanspruch und Ihre Arbeitswoche fest, um personalisierte Empfehlungen zu erhalten.",
     "onboardingCta": "Zu den Einstellungen",
@@ -102,7 +102,8 @@
     "freeDays": "Freie Tage",
     "noBookingsYet": "Noch keine Urlaubsbuchungen.",
     "efficiencyHelp": "Effizienz Ihrer gebuchten Perioden: freie Tage pro genommenem Urlaubstag.",
-    "viewAll": "Alle ansehen"
+    "viewAll": "Alle ansehen",
+    "bestPeriodHint": "{days} freie Tage für {leave} Urlaubstage."
   },
   "calendar": {
     "title": "Kalender",
@@ -149,7 +150,7 @@
   },
   "calculator": {
     "title": "Urlaubsrechner",
-    "subtitle": "Berechnen Sie, wie Sie Ihren Urlaub optimal nutzen.",
+    "subtitle": "Berechne deine Brückentage: Wie viele Tage brauchst du für lange freie Tage?",
     "mode1Title": "Gewünschte freie Tage",
     "mode1Question": "Wie viele Urlaubstage muss ich nehmen, um X Tage am Stück frei zu haben?",
     "mode2Title": "Verfügbares Budget",
@@ -183,7 +184,7 @@
   },
   "recommendations": {
     "title": "Empfehlungen",
-    "subtitle": "Persönliche Vorschläge, jeweils mit vollständiger Erklärung der Berechnung.",
+    "subtitle": "Vorschläge für deine Arbeitswoche, mit der Rechnung daneben.",
     "tabLongest": "Längste Urlaubsperioden",
     "tabEfficiency": "Am effizientesten",
     "tabAnnualPlan": "Bester Jahresplan",

@@ -11,6 +11,9 @@ import { parseISODate } from '../engine/date-utils.js';
 export const SUPPORTED_LANGUAGES = Object.freeze([
   { code: 'nl', label: 'Nederlands', locale: 'nl-NL' },
   { code: 'en', label: 'English', locale: 'en-GB' },
+  { code: 'fr', label: 'Français', locale: 'fr-FR' },
+  { code: 'de', label: 'Deutsch', locale: 'de-DE' },
+  { code: 'es', label: 'Español', locale: 'es-ES' },
 ]);
 
 export const DEFAULT_LANGUAGE = 'nl';

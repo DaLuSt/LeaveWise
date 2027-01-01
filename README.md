@@ -4,7 +4,7 @@
 
 **Haal meer uit je vakantiedagen. Plan smarter. Take more time off.**
 
-Statische webapp om je vakantiedagen optimaal te plannen door feestdagen, weekenden, werkweek en tegoed te combineren. Nederlands als standaard; taal en land zijn onafhankelijk.
+Statische webapp om je vakantiedagen optimaal te plannen door feestdagen, weekenden, werkweek en tegoed te combineren. Interfacetalen: **Nederlands (standaard), Engels, Frans, Duits en Spaans**; taal en land zijn onafhankelijk.
 
 Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankrijk (FR) en het Verenigd Koninkrijk (GB)** — Duitsland inclusief alle 16 Bundesländer, Frankrijk inclusief Elzas-Lotharingen als regio, en het VK per natie (Engeland, Wales, Schotland, Noord-Ierland) inclusief substitute-dagen.
 

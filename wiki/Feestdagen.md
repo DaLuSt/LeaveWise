@@ -143,6 +143,10 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 12 officiële feestdagen: 1 jan, Witte Donderdag, Goede Vrijdag, Paaszondag en -maandag, 1 mei, 17 mei (Grondwetdag), Hemelvaart, Pinksteren en Pinkstermaandag, 25 en 26 dec. **Kerstavond en Oudjaarsdag zijn geen officiële feestdagen**; ze zijn vaak een halve vrije dag, maar dat wordt niet automatisch gemodelleerd. Geen automatische weekendvervanging of regionale feestdagen. Valuta: Noorse kroon (NOK). Bron: [Lovdata – helligdagsloven](https://lovdata.no/dokument/NL/lov/1995-02-24-12).
 
+## Polen (PL)
+
+14 officiële vrije dagen vanaf 2025: 1 jan, 6 jan, Paaszondag en -maandag (westers Pasen), 1 mei, 3 mei (Constitutiedag), Pinksteren, Frontleichnam (Paaszondag + 60), 15 aug, 1 nov, 11 nov (Onafhankelijkheid), **24 dec (Kerstavond, sinds 2025)**, 25 en 26 dec. Vóór 2025 zijn het er 13 zonder Kerstavond. **Goede Vrijdag is geen feestdag.** Weekendcompensatie wordt niet automatisch als substitutedag berekend. Valuta: Poolse zloty (PLN). Bron: [Zielona Linia – święta wolne od pracy](https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#29 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#30 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

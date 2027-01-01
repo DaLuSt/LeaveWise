@@ -453,7 +453,11 @@
     "mt-onbevlekte-ontvangenis": "Unbefleckte Empfängnis (8. Dezember)",
     "mt-republiekdag": "Republiktag (13. Dezember)",
     "no-skjaertorsdag": "Gründonnerstag",
-    "no-grondwet": "Verfassungstag (17. Mai)"
+    "no-grondwet": "Verfassungstag (17. Mai)",
+    "pl-3-mei": "Verfassungstag (3. Mai)",
+    "pl-boze-cialo": "Fronleichnam (Ostersonntag + 60)",
+    "pl-onafhankelijkheid": "Unabhängigkeitstag (11. November)",
+    "pl-kerstavond": "Heiligabend (24. Dezember)"
   },
   "countries": {
     "NL": "Niederlande",
@@ -479,7 +483,8 @@
     "LT": "Litauen",
     "LU": "Luxemburg",
     "MT": "Malta",
-    "NO": "Norwegen"
+    "NO": "Norwegen",
+    "PL": "Polen"
   },
   "regions": {
     "DR": "Drenthe",

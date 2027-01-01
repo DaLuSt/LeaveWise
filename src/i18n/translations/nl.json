@@ -453,7 +453,11 @@
     "mt-onbevlekte-ontvangenis": "Onbevlekte Ontvangenis (8 december)",
     "mt-republiekdag": "Republiekdag (13 december)",
     "no-skjaertorsdag": "Witte Donderdag",
-    "no-grondwet": "Grondwetdag (17 mei)"
+    "no-grondwet": "Grondwetdag (17 mei)",
+    "pl-3-mei": "Constitutiedag (3 mei)",
+    "pl-boze-cialo": "Frontleichnam (Paaszondag + 60)",
+    "pl-onafhankelijkheid": "Onafhankelijkheidsdag (11 november)",
+    "pl-kerstavond": "Kerstavond (24 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -479,7 +483,8 @@
     "LT": "Litouwen",
     "LU": "Luxemburg",
     "MT": "Malta",
-    "NO": "Noorwegen"
+    "NO": "Noorwegen",
+    "PL": "Polen"
   },
   "regions": {
     "DR": "Drenthe",

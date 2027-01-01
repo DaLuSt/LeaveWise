@@ -812,7 +812,9 @@
     "si-reformatiedag": "Reformation Day (31 October)",
     "si-wetenschap": "Science Day (10 November)",
     "si-maister": "Rudolf Maister Day (23 November)",
-    "si-onafhankelijkheid": "Independence and Unity Day (26 December)"
+    "si-onafhankelijkheid": "Independence and Unity Day (26 December)",
+    "se-nationale-dag": "Sweden National Day (6 June)",
+    "se-midsommardag": "Midsummer Day (Saturday in June)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -843,7 +845,8 @@
     "PT": "Portugal",
     "RO": "Romania",
     "SK": "Slovakia",
-    "SI": "Slovenia"
+    "SI": "Slovenia",
+    "SE": "Sweden"
   },
   "regions": {
     "DR": "Drenthe",

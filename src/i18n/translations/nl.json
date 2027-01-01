@@ -812,7 +812,9 @@
     "si-reformatiedag": "Reformatiedag (31 oktober)",
     "si-wetenschap": "Dag van de Wetenschap (10 november)",
     "si-maister": "Dag van Rudolf Maister (23 november)",
-    "si-onafhankelijkheid": "Dag van Onafhankelijkheid en Eenheid (26 december)"
+    "si-onafhankelijkheid": "Dag van Onafhankelijkheid en Eenheid (26 december)",
+    "se-nationale-dag": "Zweedse Nationale Dag (6 juni)",
+    "se-midsommardag": "Midzomerdag (zina in juni)"
   },
   "countries": {
     "NL": "Nederland",
@@ -843,7 +845,8 @@
     "PT": "Portugal",
     "RO": "Roemenië",
     "SK": "Slowakije",
-    "SI": "Slovenië"
+    "SI": "Slovenië",
+    "SE": "Zweden"
   },
   "regions": {
     "DR": "Drenthe",

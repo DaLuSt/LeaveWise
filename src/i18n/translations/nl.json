@@ -368,7 +368,24 @@
     "be-irisfeest": "Irisfeest",
     "be-vlaamse-gemeenschap": "Feest van de Vlaamse Gemeenschap",
     "be-franse-gemeenschap": "Feest van de Franse Gemeenschap",
-    "be-duitstalige-gemeenschap": "Feest van de Duitstalige Gemeenschap"
+    "be-duitstalige-gemeenschap": "Feest van de Duitstalige Gemeenschap",
+    "hr-staatlikheid": "Dag van de Staatsheid",
+    "hr-antifascisme": "Dag van de Antifascistische Strijd",
+    "hr-overwinning": "Dag van de Overwinning en Vaderlandse Dankbaarheid",
+    "hr-herdenking": "Herdenkingsdag voor de slachtoffers van de Vaderlandse Oorlog",
+    "cy-schoon-maandag": "Schoonochtend (Clean Monday)",
+    "cy-griekse-onafhankelijkheid": "Griekse Onafhankelijkheidsdag",
+    "cy-nationale-feestdag": "Nationale Feestdag van Cyprus",
+    "cy-stille-zaterdag": "Stille Zaterdag",
+    "cy-onafhankelijkheid": "Onafhankelijkheidsdag van Cyprus",
+    "cy-ochi-dag": "Ochi-dag (Nee-dag)",
+    "cz-overwinning": "Dag van de Overwinning",
+    "cz-cyrillus": "Cyrillus en Methodius",
+    "cz-jan-hus": "Dag van Jan Hus",
+    "cz-staatlikheid": "Dag van de Tsjechische Staatelijkheid",
+    "cz-onafhankelijkheid": "Dag van de Onafhankelijkheid",
+    "cz-vrijheid-democratie": "Dag van de Strijd voor Vrijheid en Democratie",
+    "cz-kerstavond": "Kerstavond"
   },
   "countries": {
     "NL": "Nederland",
@@ -378,7 +395,10 @@
     "GB": "Verenigd Koninkrijk",
     "ES": "Spanje",
     "AT": "Oostenrijk",
-    "BG": "Bulgarije"
+    "BG": "Bulgarije",
+    "HR": "Kroatië",
+    "CY": "Cyprus",
+    "CZ": "Tsjechië"
   },
   "regions": {
     "DR": "Drenthe",

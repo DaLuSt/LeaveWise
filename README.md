@@ -6,7 +6,7 @@
 
 Statische webapp om je vakantiedagen optimaal te plannen door feestdagen, weekenden, werkweek en tegoed te combineren. Interfacetalen: **Nederlands (standaard), Engels, Frans, Duits en Spaans**; taal en land zijn onafhankelijk.
 
-Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankrijk (FR), het Verenigd Koninkrijk (GB), Spanje (ES), Oostenrijk (AT) en Bulgarije (BG)** — Duitsland inclusief alle 16 Bundesländer, Frankrijk inclusief Elzas-Lotharingen als regio, het VK per natie (Engeland, Wales, Schotland, Noord-Ierland) inclusief substitute-dagen, Spanje met de wettelijke dag van alle 17 autonome gemeenschappen plus Ceuta en Melilla, België ook met 4 gemeinschapsdagen (alleen overheid/scholen), Oostenrijk met 13 landelijke feestdagen plus 6 optionele regionale landsfeesten, en Bulgarije met 12 landelijke feestdagen volgens het **orthodoxe** paasalgoritme.
+Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankrijk (FR), het Verenigd Koninkrijk (GB), Spanje (ES), Oostenrijk (AT), Bulgarije (BG), Kroatië (HR), Cyprus (CY) en Tsjechië (CZ)** — Duitsland inclusief alle 16 Bundesländer, Frankrijk inclusief Elzas-Lotharingen als regio, het VK per natie (Engeland, Wales, Schotland, Noord-Ierland) inclusief substitute-dagen, Spanje met de wettelijke dag van alle 17 autonome gemeenschappen plus Ceuta en Melilla, België ook met 4 gemeinschapsdagen (alleen overheid/scholen), Oostenrijk met 13 landelijke feestdagen plus 6 optionele regionale landsfeesten, Bulgarije met 12 landelijke feestdagen volgens het **orthodoxe** paasalgoritme, Kroatië met 14 vrije dagen, Cyprus met 16 dagen volgens het **orthodoxe** paasalgoritme, en Tsjechië met 13 vrije dagen (CZK).
 
 ## Functionaliteit
 

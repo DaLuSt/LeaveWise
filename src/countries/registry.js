@@ -31,6 +31,12 @@ import { getAustrianHolidaysForYear, getAustrianRegionalHolidaysForYear } from '
 import { atRegions } from './at/regions.js';
 import { bgConfig } from './bg/config.js';
 import { getBulgarianHolidaysForYear } from './bg/holidays.js';
+import { hrConfig } from './hr/config.js';
+import { getCroatianHolidaysForYear } from './hr/holidays.js';
+import { cyConfig } from './cy/config.js';
+import { getCypriotHolidaysForYear } from './cy/holidays.js';
+import { czConfig } from './cz/config.js';
+import { getCzechHolidaysForYear } from './cz/holidays.js';
 
 const registry = {
   NL: {
@@ -146,6 +152,42 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  HR: {
+    config: hrConfig,
+    getHolidays: (year) => {
+      const holidays = getCroatianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'HR');
+      return holidays;
+    },
+    // Croatia has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  CY: {
+    config: cyConfig,
+    getHolidays: (year) => {
+      const holidays = getCypriotHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'CY');
+      return holidays;
+    },
+    // Cyprus has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  CZ: {
+    config: czConfig,
+    getHolidays: (year) => {
+      const holidays = getCzechHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'CZ');
+      return holidays;
+    },
+    // Czechia has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -156,6 +198,9 @@ validateCountryConfig(gbConfig);
 validateCountryConfig(esConfig);
 validateCountryConfig(atConfig);
 validateCountryConfig(bgConfig);
+validateCountryConfig(hrConfig);
+validateCountryConfig(cyConfig);
+validateCountryConfig(czConfig);
 
 /**
  * @param {string} countryCode

@@ -412,7 +412,26 @@
     "ie-sint-patrick": "Sint-Patrickdag",
     "ie-juni-bankholiday": "Juni-bankholiday",
     "ie-augustus-bankholiday": "Augustus-bankholiday",
-    "ie-oktober-bankholiday": "Oktober-bankholiday"
+    "ie-oktober-bankholiday": "Oktober-bankholiday",
+    "is-skirtorsdag": "Witte Donderdag",
+    "is-eerste-zomerdag": "Eerste dag van de zomer",
+    "is-nationale-dag": "Nationale dag (17 juni)",
+    "is-verslunarmanna": "Verslunarmannahelgi (eerste maandag in augustus)",
+    "is-kerstavond": "Kerstavond (vanaf 13.00)",
+    "is-oudjaarsdag": "Oudjaarsdag (vanaf 13.00)",
+    "it-bevrijdingsdag": "Bevrijdingsdag (25 april)",
+    "it-republiekdag": "Republiekdag (2 juni)",
+    "it-ferragosto": "Ferragosto (15 augustus)",
+    "it-san-francesco": "Feest van Sint-Franciscus van Assisi (4 oktober)",
+    "it-immaculata": "Onbevlekte Ontvangenis (8 december)",
+    "it-santo-stefano": "Sint-Stefanus (26 december)",
+    "lv-onafhankelijkheid": "Herstel van de Onafhankelijkheid (4 mei)",
+    "lv-moedersdag": "Moedersdag (tweede zondag in mei)",
+    "lv-ligo": "Līgo-dag (23 juni)",
+    "lv-jani": "Jāņi-dag (24 juni)",
+    "lv-proclamatie": "Proclamatie van de Republiek Letland (18 november)",
+    "lv-kerstavond": "Kerstavond (24 december)",
+    "lv-oudjaarsdag": "Oudjaarsdag (31 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -431,7 +450,10 @@
     "FI": "Finland",
     "GR": "Griekenland",
     "HU": "Hongarije",
-    "IE": "Ierland"
+    "IE": "Ierland",
+    "IS": "IJsland",
+    "IT": "Italië",
+    "LV": "Letland"
   },
   "regions": {
     "DR": "Drenthe",

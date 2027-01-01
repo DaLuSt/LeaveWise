@@ -412,7 +412,26 @@
     "ie-sint-patrick": "Jour de saint Patrick",
     "ie-juni-bankholiday": "Jour férié de juin",
     "ie-augustus-bankholiday": "Jour férié d'août",
-    "ie-oktober-bankholiday": "Jour férié d'octobre"
+    "ie-oktober-bankholiday": "Jour férié d'octobre",
+    "is-skirtorsdag": "Jeudi saint",
+    "is-eerste-zomerdag": "Premier jour de l’été",
+    "is-nationale-dag": "Fête nationale (17 juin)",
+    "is-verslunarmanna": "Jour du commerce (premier lundi d’août)",
+    "is-kerstavond": "Veille de Noël (à partir de 13 h)",
+    "is-oudjaarsdag": "Saint-Sylvestre (à partir de 13 h)",
+    "it-bevrijdingsdag": "Jour de la Libération (25 avril)",
+    "it-republiekdag": "Fête de la République (2 juin)",
+    "it-ferragosto": "Ferragosto (15 août)",
+    "it-san-francesco": "Fête de saint François d’Assise (4 octobre)",
+    "it-immaculata": "Immaculée Conception (8 décembre)",
+    "it-santo-stefano": "Saint-Étienne (26 décembre)",
+    "lv-onafhankelijkheid": "Restauration de l’indépendance (4 mai)",
+    "lv-moedersdag": "Fête des mères (deuxième dimanche de mai)",
+    "lv-ligo": "Jour de Līgo (23 juin)",
+    "lv-jani": "Jour de Jāņi (24 juin)",
+    "lv-proclamatie": "Proclamation de la république de Lettonie (18 novembre)",
+    "lv-kerstavond": "Veille de Noël (24 décembre)",
+    "lv-oudjaarsdag": "Saint-Sylvestre (31 décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -431,7 +450,10 @@
     "FI": "Finlande",
     "GR": "Grèce",
     "HU": "Hongrie",
-    "IE": "Irlande"
+    "IE": "Irlande",
+    "IS": "Islande",
+    "IT": "Italie",
+    "LV": "Lettonie"
   },
   "regions": {
     "DR": "Drinthe",

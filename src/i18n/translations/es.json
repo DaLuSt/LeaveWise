@@ -412,7 +412,26 @@
     "ie-sint-patrick": "Día de san Patricio",
     "ie-juni-bankholiday": "Festivo de junio",
     "ie-augustus-bankholiday": "Festivo de agosto",
-    "ie-oktober-bankholiday": "Festivo de octubre"
+    "ie-oktober-bankholiday": "Festivo de octubre",
+    "is-skirtorsdag": "Jueves Santo",
+    "is-eerste-zomerdag": "Primer día de verano",
+    "is-nationale-dag": "Día Nacional (17 de junio)",
+    "is-verslunarmanna": "Día del Comercio (primer lunes de agosto)",
+    "is-kerstavond": "Nochebuena (desde las 13:00)",
+    "is-oudjaarsdag": "Fin de año (desde las 13:00)",
+    "it-bevrijdingsdag": "Día de la Liberación (25 de abril)",
+    "it-republiekdag": "Día de la República (2 de junio)",
+    "it-ferragosto": "Ferragosto (15 de agosto)",
+    "it-san-francesco": "Fiesta de san Francisco de Asís (4 de octubre)",
+    "it-immaculata": "Inmaculada Concepción (8 de diciembre)",
+    "it-santo-stefano": "San Esteban (26 de diciembre)",
+    "lv-onafhankelijkheid": "Restauración de la Independencia (4 de mayo)",
+    "lv-moedersdag": "Día de la Madre (segundo domingo de mayo)",
+    "lv-ligo": "Día de Līgo (23 de junio)",
+    "lv-jani": "Día de Jāņi (24 de junio)",
+    "lv-proclamatie": "Proclamación de la República de Letonia (18 de noviembre)",
+    "lv-kerstavond": "Nochebuena (24 de diciembre)",
+    "lv-oudjaarsdag": "Fin de año (31 de diciembre)"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -431,7 +450,10 @@
     "FI": "Finlandia",
     "GR": "Grecia",
     "HU": "Hungría",
-    "IE": "Irlanda"
+    "IE": "Irlanda",
+    "IS": "Islandia",
+    "IT": "Italia",
+    "LV": "Letonia"
   },
   "regions": {
     "DR": "Drente",

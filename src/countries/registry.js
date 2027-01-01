@@ -49,6 +49,12 @@ import { huConfig } from './hu/config.js';
 import { getHungarianHolidaysForYear } from './hu/holidays.js';
 import { ieConfig } from './ie/config.js';
 import { getIrishHolidaysForYear } from './ie/holidays.js';
+import { isConfig } from './is/config.js';
+import { getIcelandicHolidaysForYear } from './is/holidays.js';
+import { itConfig } from './it/config.js';
+import { getItalianHolidaysForYear } from './it/holidays.js';
+import { lvConfig } from './lv/config.js';
+import { getLatvianHolidaysForYear } from './lv/holidays.js';
 
 const registry = {
   NL: {
@@ -272,6 +278,39 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  IS: {
+    config: isConfig,
+    getHolidays: (year) => {
+      const holidays = getIcelandicHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'IS');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  IT: {
+    config: itConfig,
+    getHolidays: (year) => {
+      const holidays = getItalianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'IT');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  LV: {
+    config: lvConfig,
+    getHolidays: (year) => {
+      const holidays = getLatvianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'LV');
+      return holidays;
+    },
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -291,6 +330,9 @@ validateCountryConfig(fiConfig);
 validateCountryConfig(grConfig);
 validateCountryConfig(huConfig);
 validateCountryConfig(ieConfig);
+validateCountryConfig(isConfig);
+validateCountryConfig(itConfig);
+validateCountryConfig(lvConfig);
 
 /**
  * @param {string} countryCode

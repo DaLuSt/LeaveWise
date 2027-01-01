@@ -223,7 +223,12 @@
     "explanationLabel": "Wie dies berechnet wird",
     "includedExistingBooking": "Enthält bestehende Buchung",
     "planStartYear": "Startjahr",
-    "planEndYear": "Endjahr"
+    "planEndYear": "Endjahr",
+    "preferences": "Zeitraumpräferenzen",
+    "preferenceHelp": "Optional: Begrenze den Jahresplan auf Zeiträume, die einen ausgewählten Monat oder eigenen Zeitraum überschneiden. Ohne Auswahl wird das ganze Jahr verwendet.",
+    "preferredPeriods": "Eigene Zeiträume",
+    "addPreferredPeriod": "Zeitraum hinzufügen",
+    "clearPreferences": "Filter löschen"
   },
   "settings": {
     "title": "Einstellungen",

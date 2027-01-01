@@ -165,7 +165,16 @@ function toRecommendationItems(candidates, context, { rejected = new Set() } = {
  */
 export function getRecommendations(
   state,
-  { strategy = 'MAX_CONSECUTIVE', sortBy, priority, limit = 5, startYear, endYear } = {},
+  {
+    strategy = 'MAX_CONSECUTIVE',
+    sortBy,
+    priority,
+    limit = 5,
+    startYear,
+    endYear,
+    preferredMonths,
+    preferredPeriods,
+  } = {},
 ) {
   // Optional year range so planning can span multiple calendar years; when
   // omitted the range is the configured calendar year.
@@ -179,11 +188,14 @@ export function getRecommendations(
   const rejected = new Set(state.rejectedRecommendations);
 
   if (strategy === 'ANNUAL_PLAN') {
+    const optimization = state.settings.optimization || {};
     const plan = optimizeAnnualPlan(context, {
       startDate,
       endDate,
       budget,
-      priority: priority || state.settings.optimization.priority,
+      priority: priority || optimization.priority,
+      preferredMonths: preferredMonths ?? optimization.preferredMonths ?? [],
+      preferredPeriods: preferredPeriods ?? optimization.preferredPeriods ?? [],
     });
     const periods = toRecommendationItems(plan.periods, context, { rejected });
     return { strategy, plan: { ...plan, periods }, items: periods };

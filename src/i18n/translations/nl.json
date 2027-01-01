@@ -223,7 +223,12 @@
     "explanationLabel": "Zo is dit berekend",
     "includedExistingBooking": "Bevat bestaande boeking",
     "planStartYear": "Startjaar",
-    "planEndYear": "Eindjaar"
+    "planEndYear": "Eindjaar",
+    "preferences": "Periodevoorkeuren",
+    "preferenceHelp": "Optioneel: beperk het jaarplan tot periodes die een gekozen maand of eigen periode overlappen. Zonder selectie wordt het hele jaar gebruikt.",
+    "preferredPeriods": "Eigen periodes",
+    "addPreferredPeriod": "Periode toevoegen",
+    "clearPreferences": "Filters wissen"
   },
   "settings": {
     "title": "Instellingen",

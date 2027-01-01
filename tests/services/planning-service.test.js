@@ -175,3 +175,25 @@ describe('planning service - multi-year recommendations', () => {
     }
   });
 });
+
+describe('planning service - annual plan preferences', () => {
+  it('uses the saved month preference', () => {
+    const state = stateWith();
+    state.settings.optimization.preferredMonths = [7];
+    const result = getRecommendations(state, { strategy: 'ANNUAL_PLAN' });
+    expect(result.plan.periods.length).toBeGreaterThan(0);
+    for (const period of result.plan.periods) {
+      expect(period.startDate <= '2025-07-31' && period.endDate >= '2025-07-01').toBe(true);
+    }
+  });
+
+  it('accepts explicit custom periods without changing saved settings', () => {
+    const state = stateWith();
+    const result = getRecommendations(state, {
+      strategy: 'ANNUAL_PLAN',
+      preferredPeriods: [{ startDate: '2025-05-29', endDate: '2025-06-01' }],
+    });
+    expect(result.plan.periods.length).toBeGreaterThan(0);
+    expect(state.settings.optimization.preferredPeriods).toEqual([]);
+  });
+});

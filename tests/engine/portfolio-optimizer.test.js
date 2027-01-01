@@ -129,3 +129,44 @@ describe('portfolio optimizer - multi-year ranges and large budgets', () => {
     expect(isCompatiblePlan(plan.periods)).toBe(true);
   });
 });
+
+describe('portfolio optimizer - planning preferences', () => {
+  it('limits an annual plan to a preferred month', () => {
+    const plan = optimizeAnnualPlan(nlContext(), {
+      ...YEAR_2025,
+      budget: 5,
+      priority: PlanningPriority.TOTAL_DAYS,
+      preferredMonths: [7],
+    });
+    expect(plan.periods.length).toBeGreaterThan(0);
+    for (const period of plan.periods) {
+      expect(period.startDate <= '2025-07-31' && period.endDate >= '2025-07-01').toBe(true);
+    }
+    expect(plan.totalLeaveDays).toBeLessThanOrEqual(5);
+    expect(isCompatiblePlan(plan.periods)).toBe(true);
+  });
+
+  it('limits an annual plan to a custom period', () => {
+    const plan = optimizeAnnualPlan(nlContext(), {
+      ...YEAR_2025,
+      budget: 1,
+      priority: PlanningPriority.TOTAL_DAYS,
+      preferredPeriods: [{ startDate: '2025-05-29', endDate: '2025-06-01' }],
+    });
+    expect(plan.periods.length).toBeGreaterThan(0);
+    for (const period of plan.periods) {
+      expect(period.startDate <= '2025-06-01' && period.endDate >= '2025-05-29').toBe(true);
+    }
+    expect(isCompatiblePlan(plan.periods)).toBe(true);
+  });
+
+  it('returns an empty plan when no candidate matches the preferences', () => {
+    const plan = optimizeAnnualPlan(nlContext(), {
+      ...YEAR_2025,
+      budget: 5,
+      preferredPeriods: [{ startDate: '2024-01-01', endDate: '2024-01-02' }],
+    });
+    expect(plan.periods).toEqual([]);
+    expect(plan.totalDaysOff).toBe(0);
+  });
+});

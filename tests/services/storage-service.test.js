@@ -185,3 +185,32 @@ describe('hour-based leave and employer days (issue #4)', () => {
     expect(bookingLeaveValue({ startDate: '2025-01-06', endDate: '2025-01-06', type: 'FULL' })).toBe(1);
   });
 });
+
+describe('planning preference storage', () => {
+  it('defaults and validates preferred months and periods', () => {
+    const state = createDefaultState();
+    expect(state.settings.optimization.preferredPeriods).toEqual([]);
+    state.settings.optimization.preferredMonths = [7];
+    state.settings.optimization.preferredPeriods = [
+      { startDate: '2025-07-01', endDate: '2025-07-31' },
+    ];
+    expect(validateState(state)).toEqual([]);
+    state.settings.optimization.preferredMonths = [13];
+    expect(validateState(state)).toContain('invalid preferredMonths');
+    state.settings.optimization.preferredMonths = [7];
+    state.settings.optimization.preferredPeriods = [
+      { startDate: '2025-08-01', endDate: '2025-07-01' },
+    ];
+    expect(validateState(state)).toContain('invalid preferredPeriods');
+  });
+
+  it('adds preference defaults when migrating older optimization settings', () => {
+    const migrated = migrateState({
+      version: 0,
+      settings: { optimization: { priority: 'TOTAL_DAYS' } },
+      bookings: [],
+    });
+    expect(migrated.settings.optimization.preferredMonths).toEqual([]);
+    expect(migrated.settings.optimization.preferredPeriods).toEqual([]);
+  });
+});

@@ -9,8 +9,9 @@
  */
 
 import { getRecommendations, addRecommendationToBookings } from '../services/planning-service.js';
-import { rejectRecommendation, undoRejectRecommendation } from '../app/state.js';
+import { rejectRecommendation, undoRejectRecommendation, updateSettings } from '../app/state.js';
 import { RecommendationSort } from '../engine/ranking-engine.js';
+import { compareDates, isValidISODate } from '../engine/date-utils.js';
 import { PlanningPriority } from '../engine/portfolio-optimizer.js';
 import { esc, renderMessage, setMessage } from './dom.js';
 
@@ -19,11 +20,12 @@ function ensureUi(ctx) {
     ctx.ui.recommendations = {
       tab: 'MAX_CONSECUTIVE',
       sortBy: RecommendationSort.LONGEST,
-      priority: ctx.state.settings.optimization.priority,
+      priority: (ctx.state.settings.optimization || {}).priority || PlanningPriority.BALANCED,
       startYear: ctx.state.settings.year,
       endYear: ctx.state.settings.year,
       compare: [],
       itemsByKey: {},
+      preferencesOpen: false,
     };
   }
   return ctx.ui.recommendations;
@@ -129,6 +131,59 @@ function priorityOptions(ctx, selected) {
     .join('');
 }
 
+function preferenceControls(ctx, state, ui) {
+  const optimization = state.settings.optimization || {};
+  const months = optimization.preferredMonths || [];
+  const periods = optimization.preferredPeriods || [];
+  const monthInputs = Array.from({ length: 12 }, (_, index) => {
+    const month = index + 1;
+    return `<label class="checkbox-label">
+      <input type="checkbox" data-change="rec-preferred-month" data-month="${month}" ${months.includes(month) ? 'checked' : ''} />
+      ${esc(ctx.monthName(ui.startYear, month))}
+    </label>`;
+  }).join('');
+  const periodItems = periods
+    .map(
+      (period, index) => `<li class="holiday-row">
+        <span>${esc(ctx.dateRange(period.startDate, period.endDate))}</span>
+        <button type="button" class="button button-small button-danger" data-action="rec-remove-preferred-period" data-index="${index}" aria-label="${esc(ctx.t('common.remove'))} ${esc(ctx.dateRange(period.startDate, period.endDate))}">${esc(ctx.t('common.remove'))}</button>
+      </li>`,
+    )
+    .join('');
+  const hasPreferences = months.length > 0 || periods.length > 0;
+  const errorAttrs = ui.error ? ' aria-describedby="recommendations-preference-error" aria-invalid="true"' : '';
+  return `<details class="preference-panel" ${ui.preferencesOpen ? 'open' : ''}>
+    <summary data-action="rec-toggle-preferences">${esc(ctx.t('recommendations.preferences'))}</summary>
+    <p class="muted small">${esc(ctx.t('recommendations.preferenceHelp'))}</p>
+    <fieldset>
+      <legend>${esc(ctx.t('settings.preferredMonths'))}</legend>
+      <div class="checkbox-grid">${monthInputs}</div>
+    </fieldset>
+    <fieldset>
+      <legend>${esc(ctx.t('recommendations.preferredPeriods'))}</legend>
+      ${periodItems ? `<ul class="holiday-list">${periodItems}</ul>` : ''}
+      <form data-form="rec-preferred-period" class="form-grid">
+        <label>${esc(ctx.t('common.startDate'))}
+          <input type="date" name="startDate" required${errorAttrs} />
+        </label>
+        <label>${esc(ctx.t('common.endDate'))}
+          <input type="date" name="endDate" required${errorAttrs} />
+        </label>
+        <button type="submit" class="button button-primary">${esc(ctx.t('recommendations.addPreferredPeriod'))}</button>
+      </form>
+      ${hasPreferences ? `<button type="button" class="button button-small" data-action="rec-clear-preferences">${esc(ctx.t('recommendations.clearPreferences'))}</button>` : ''}
+    </fieldset>
+  </details>`;
+}
+
+function updateOptimization(ctx, patch) {
+  ctx.updateState((state) =>
+    updateSettings(state, {
+      optimization: { ...(state.settings.optimization || {}), ...patch },
+    }),
+  );
+}
+
 /** @returns {string} recommendations HTML */
 export function render(ctx) {
   const ui = ensureUi(ctx);
@@ -160,7 +215,9 @@ export function render(ctx) {
         <label>${esc(ctx.t('recommendations.planEndYear'))}
           <input type="number" min="2000" max="2100" step="1" data-change="rec-end-year" value="${esc(ui.endYear)}" />
         </label>
+        ${preferenceControls(ctx, state, ui)}
       </div>
+      ${ui.error ? `<div class="alert alert-error" id="recommendations-preference-error" role="alert">${esc(ctx.t(ui.error))}</div>` : ''}
       ${result.plan.periods.length === 0 ? `<p class="muted">${esc(ctx.t('recommendations.noRecommendations'))}</p>` : `
         <section class="summary-grid">
           <div class="card summary-card"><span class="summary-label">${esc(ctx.t('recommendations.annualPlanTotal'))}</span><span class="summary-value">${esc(ctx.fmtNum(result.plan.totalDaysOff))}</span></div>
@@ -220,9 +277,15 @@ export function render(ctx) {
 }
 
 export const actions = {
+  'rec-toggle-preferences'(ctx) {
+    const ui = ensureUi(ctx);
+    ui.preferencesOpen = !ui.preferencesOpen;
+    ctx.rerender();
+  },
   'rec-tab'(ctx, dataset) {
     const ui = ensureUi(ctx);
     ui.tab = dataset.tab;
+    ui.error = null;
     ui.compare = [];
     ctx.rerender();
   },
@@ -252,11 +315,56 @@ export const actions = {
   'rec-undo-reject'(ctx, dataset) {
     ctx.updateState((state) => undoRejectRecommendation(state, dataset.key));
   },
+  'rec-remove-preferred-period'(ctx, dataset) {
+    const index = Number(dataset.index);
+    const periods = ctx.state.settings.optimization?.preferredPeriods || [];
+    if (!Number.isInteger(index) || index < 0 || index >= periods.length) return;
+    ensureUi(ctx).error = null;
+    updateOptimization(ctx, { preferredPeriods: periods.filter((_, entryIndex) => entryIndex !== index) });
+  },
+  'rec-clear-preferences'(ctx) {
+    ensureUi(ctx).error = null;
+    updateOptimization(ctx, { preferredMonths: [], preferredPeriods: [] });
+  },
 };
 
-export const forms = {};
+export const forms = {
+  'rec-preferred-period'(ctx, form) {
+    const ui = ensureUi(ctx);
+    const data = new FormData(form);
+    const startDate = data.get('startDate');
+    const endDate = data.get('endDate');
+    if (!isValidISODate(startDate) || !isValidISODate(endDate)) {
+      ui.error = 'errors.invalidDate';
+      ctx.rerender();
+      return;
+    }
+    if (compareDates(startDate, endDate) > 0) {
+      ui.error = 'validation.endBeforeStart';
+      ctx.rerender();
+      return;
+    }
+    ui.error = null;
+    const periods = ctx.state.settings.optimization?.preferredPeriods || [];
+    if (!periods.some((period) => period.startDate === startDate && period.endDate === endDate)) {
+      updateOptimization(ctx, { preferredPeriods: [...periods, { startDate, endDate }] });
+    } else {
+      ctx.rerender();
+    }
+  },
+};
 
 export const changes = {
+  'rec-preferred-month'(ctx, dataset, event, element) {
+    const month = Number(dataset.month);
+    if (!Number.isInteger(month) || month < 1 || month > 12) return;
+    const current = ctx.state.settings.optimization?.preferredMonths || [];
+    const preferredMonths = element.checked
+      ? [...new Set([...current, month])].sort((a, b) => a - b)
+      : current.filter((entry) => entry !== month);
+    ensureUi(ctx).error = null;
+    updateOptimization(ctx, { preferredMonths });
+  },
   'rec-sort'(ctx, dataset, event, element) {
     ensureUi(ctx).sortBy = element.value;
     ctx.rerender();

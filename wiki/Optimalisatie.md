@@ -16,6 +16,10 @@ Gewogen intervalplanning met dynamische programmering, uitgebreid met:
 
 Geselecteerde periodes zijn disjunct, zodat geen verlofdag dubbel wordt geteld. Prioriteiten: totaal vrije dagen, aantal periodes, efficiëntie of gebalanceerd. Begrensde zoekruimte: de kandidatenset is begrensd op circa 1000 kandidaten (per verlofkosten-niveau wordt de cap automatisch verlaagd bij veel kosten-niveaus). De UI (Aanbevelingen → Beste jaarplanning) heeft start-/eindjaar-selectors voor plannen over meerdere kalenderjaren.
 
+## Jaarplanning met voorkeursmaanden en -perioden (#84)
+
+De jaarplanning verdeelt het resterende vakantietegoed over meerdere disjuncte periodes. Optionele filters beperken de kandidaten tot periodes die ten minste één geselecteerde maand of eigen datumperiode overlappen. Zonder selectie wordt het hele jaar gebruikt. De voorkeuren worden in de optimalisatie-instellingen opgeslagen en gevalideerd. Schoolvakanties, de Bouwvak en andere persoonlijke periodes zijn gebruikersinvoer; er worden geen land-specifieke vakantiadata verzonnen.
+
 ## Calculator modus 1 — gewenste vrije dagen
 
 Voor elke startdatum wordt de goedkoopste periode van minimaal X dagen gevonden (verlofkost is niet-dalend in de einddatum) en daarna door vrije dagen verlengd tegen geen extra kost.

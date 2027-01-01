@@ -19,6 +19,7 @@
 
 import { analyzePeriod } from './working-day-engine.js';
 import { eachDayInRange, getDayOfMonth, getMonth } from './date-utils.js';
+import { candidateMatchesPreferences } from './planning-preferences.js';
 
 /** Upper bound of leave budget scanned for efficiency candidates (days). */
 export const MAX_EFFICIENCY_SCAN_BUDGET = 14;
@@ -275,14 +276,21 @@ export function findMaximumEfficiency(context, { startDate, endDate, budget, lim
  * @param {Object} options
  * @returns {Object[]} candidates sorted by end date
  */
-export function generatePortfolioCandidates(context, { startDate, endDate, budget }) {
+export function generatePortfolioCandidates(
+  context,
+  { startDate, endDate, budget, preferredMonths = [], preferredPeriods = [] },
+) {
   const metrics = buildMetrics(startDate, endDate, context);
   const cap = Math.max(0.5, Math.min(budget, MAX_PORTFOLIO_SCAN_BUDGET));
   const all = [];
   for (let b = 0.5; b <= cap; b += 0.5) {
     all.push(...scanMaximalPeriods(metrics, b));
   }
-  let deduped = dedupeCandidates(all).filter((candidate) => !candidate.zeroLeave && candidate.leaveDays <= budget);
+  let deduped = dedupeCandidates(all)
+    .filter((candidate) => !candidate.zeroLeave && candidate.leaveDays <= budget)
+    .filter((candidate) =>
+      candidateMatchesPreferences(candidate, metrics, { preferredMonths, preferredPeriods }),
+    );
 
   // Pareto-prune per start index: keep only candidates with strictly
   // increasing days off as leave cost increases.

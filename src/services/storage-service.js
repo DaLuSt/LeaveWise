@@ -12,6 +12,7 @@ import { BookingType } from '../engine/working-day-engine.js';
 import { LiberationPolicyType, DEFAULT_LIBERATION_POLICY } from '../countries/nl/rules.js';
 import { isLanguageSupported } from '../i18n/locale-config.js';
 import { isCountrySupported } from '../countries/registry.js';
+import { validatePlanningPreferences } from '../engine/planning-preferences.js';
 
 const STORAGE_KEY = APPLICATION_CONFIG.storageKey;
 const CORRUPTED_BACKUP_KEY = APPLICATION_CONFIG.corruptedBackupKey;
@@ -36,7 +37,7 @@ export function createDefaultState(now = new Date()) {
       holidayOverrides: {},
       liberationDayPolicy: { ...DEFAULT_LIBERATION_POLICY, years: [] },
       regionalHolidays: {},
-      optimization: { priority: 'BALANCED', preferredMonths: [] },
+      optimization: { priority: 'BALANCED', preferredMonths: [], preferredPeriods: [] },
     },
     bookings: [],
     customHolidays: [],
@@ -70,7 +71,14 @@ export function migrateState(data) {
     ...defaults,
     ...data,
     version: STORAGE_VERSION,
-    settings: { ...defaults.settings, ...(data.settings || {}) },
+    settings: {
+      ...defaults.settings,
+      ...(data.settings || {}),
+      optimization: {
+        ...defaults.settings.optimization,
+        ...((data.settings || {}).optimization || {}),
+      },
+    },
   };
 }
 
@@ -124,6 +132,13 @@ export function validateState(state) {
           errors.push(`invalid workHours for weekday ${day}`);
         }
       }
+    }
+  }
+  if (settings.optimization !== undefined) {
+    if (!settings.optimization || typeof settings.optimization !== 'object' || Array.isArray(settings.optimization)) {
+      errors.push('invalid optimization');
+    } else {
+      errors.push(...validatePlanningPreferences(settings.optimization));
     }
   }
   if (!Array.isArray(state.bookings)) {

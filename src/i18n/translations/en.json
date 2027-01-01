@@ -223,7 +223,12 @@
     "explanationLabel": "How this is calculated",
     "includedExistingBooking": "Includes existing booking",
     "planStartYear": "Start year",
-    "planEndYear": "End year"
+    "planEndYear": "End year",
+    "preferences": "Period preferences",
+    "preferenceHelp": "Optional: limit the annual plan to periods overlapping a selected month or custom period. With no selection, the whole year is used.",
+    "preferredPeriods": "Custom periods",
+    "addPreferredPeriod": "Add period",
+    "clearPreferences": "Clear filters"
   },
   "settings": {
     "title": "Settings",

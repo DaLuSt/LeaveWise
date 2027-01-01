@@ -262,3 +262,25 @@ describe('issue #4: half-day quick actions and hour/employer settings', () => {
     expect(ctx.state.employerHolidays).toHaveLength(0);
   });
 });
+
+describe('annual plan preference interactions', () => {
+  it('renders and updates saved month and custom period filters', () => {
+    recommendations.actions['rec-tab'](ctx, { tab: 'ANNUAL_PLAN' });
+    let html = recommendations.render(ctx);
+    expect(html).toContain('data-form="rec-preferred-period"');
+    recommendations.actions['rec-toggle-preferences'](ctx);
+    html = recommendations.render(ctx);
+    expect(html).toContain('<details class="preference-panel" open>');
+    recommendations.changes['rec-preferred-month'](ctx, { month: '7' }, null, { checked: true });
+    expect(ctx.state.settings.optimization.preferredMonths).toEqual([7]);
+    ctx.state.settings.optimization.preferredPeriods = [
+      { startDate: '2025-07-01', endDate: '2025-07-31' },
+    ];
+    html = recommendations.render(ctx);
+    expect(html).toContain('data-action="rec-remove-preferred-period"');
+    recommendations.actions['rec-remove-preferred-period'](ctx, { index: 0 });
+    expect(ctx.state.settings.optimization.preferredPeriods).toEqual([]);
+    recommendations.actions['rec-clear-preferences'](ctx);
+    expect(ctx.state.settings.optimization.preferredMonths).toEqual([]);
+  });
+});

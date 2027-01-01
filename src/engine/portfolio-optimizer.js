@@ -68,8 +68,17 @@ function toUnits(days) {
  * @param {string} [options.priority] PlanningPriority value
  * @returns {Object} combined plan with periods and totals
  */
-export function optimizeAnnualPlan(context, { startDate, endDate, budget, priority = PlanningPriority.BALANCED }) {
-  const { candidates } = generatePortfolioCandidates(context, { startDate, endDate, budget });
+export function optimizeAnnualPlan(
+  context,
+  { startDate, endDate, budget, priority = PlanningPriority.BALANCED, preferredMonths = [], preferredPeriods = [] },
+) {
+  const { candidates } = generatePortfolioCandidates(context, {
+    startDate,
+    endDate,
+    budget,
+    preferredMonths,
+    preferredPeriods,
+  });
   const n = candidates.length;
   const empty = {
     strategy: 'ANNUAL_PLAN',

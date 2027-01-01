@@ -16,6 +16,8 @@ npm run serve   # http://localhost:8080
 npm test        # geautomatiseerde tests
 ```
 
+> **Let op:** deze wiki-pagina's worden automatisch gesynchroniseerd vanuit de `wiki/`-map in de repository (GitHub Actions). Wijzigingen doe je daarom in de repo, niet direct in de wiki — directe wiki-wijzigingen worden overschreven.
+
 ## Documentatie
 
 - [[Architectuur]] — lagen, ontwerpkeuzes en datamodellen

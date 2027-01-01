@@ -287,11 +287,19 @@
     "be-olv-hemelvaart": "O.L.V. Hemelvaart",
     "be-allerheiligen": "Allerheiligen",
     "be-wapenstilstand": "Wapenstilstand",
-    "be-kerstmis": "Kerstmis"
+    "be-kerstmis": "Kerstmis",
+    "de-eenheid": "Dag van de Duitse Eenheid",
+    "de-driekoningen": "Driekoningen",
+    "de-fronleichnam": "Fronleichnam",
+    "de-maria-hemelvaart": "Maria Hemelvaart",
+    "de-reformatiedag": "Reformatiedag",
+    "de-buss-und-bettag": "Buß- und Bettag",
+    "de-bevrijdingsdag-berlin": "Bevrijdingsdag (Berlijn, eenmalig)"
   },
   "countries": {
     "NL": "Nederland",
-    "BE": "België"
+    "BE": "België",
+    "DE": "Duitsland"
   },
   "regions": {
     "DR": "Drenthe",
@@ -305,7 +313,23 @@
     "OV": "Overijssel",
     "UT": "Utrecht",
     "ZE": "Zeeland",
-    "ZH": "Zuid-Holland"
+    "ZH": "Zuid-Holland",
+    "BW": "Baden-Württemberg",
+    "BY": "Beieren",
+    "BE": "Berlijn",
+    "BB": "Brandenburg",
+    "HB": "Bremen",
+    "HH": "Hamburg",
+    "HE": "Hessen",
+    "MV": "Meklenburg-Voor-Pommeren",
+    "NI": "Nedersaksen",
+    "NW": "Noordrijn-Westfalen",
+    "RP": "Rijnland-Palts",
+    "SL": "Saarland",
+    "SN": "Saksen",
+    "ST": "Saksen-Anhalt",
+    "SH": "Sleeswijk-Holstein",
+    "TH": "Thüringen"
   },
   "statistics": {
     "title": "Statistieken",

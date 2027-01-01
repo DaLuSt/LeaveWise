@@ -58,8 +58,8 @@ describe('Belgian holidays 2025', () => {
 describe('Belgium in the country registry', () => {
   it('is supported next to NL; other countries still throw', () => {
     expect(isCountrySupported('BE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE']);
-    expect(() => getHolidaysForYear('DE', 2025)).toThrow(/Unsupported country/);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE']);
+    expect(() => getHolidaysForYear('FR', 2025)).toThrow(/Unsupported country/);
   });
 
   it('returns the BE configuration and no regions', () => {

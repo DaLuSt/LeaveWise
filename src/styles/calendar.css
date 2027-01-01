@@ -1,0 +1,233 @@
+/* Interactive calendar: year grid, day states, legend, sidebar. */
+
+.calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.calendar-toolbar .button-row {
+  margin-top: 0;
+  align-items: center;
+}
+
+.year-title {
+  margin: 0;
+  min-width: 70px;
+  text-align: center;
+}
+
+.filters {
+  margin: 0;
+}
+
+.filters .checkbox-label {
+  margin-right: 12px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  padding: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.legend-swatch {
+  pointer-events: none;
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.month {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--color-shadow);
+  padding: 12px;
+}
+
+.month-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.month-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.month-table th,
+.month-table td {
+  padding: 1px;
+  text-align: center;
+}
+
+.month-table thead th {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.month-table .week-number {
+  width: 26px;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.day-cell {
+  height: 34px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1.1;
+}
+
+.day-number {
+  font-size: 0.82rem;
+}
+
+.day-marker {
+  font-size: 0.62rem;
+  min-height: 10px;
+}
+
+.day-work {
+  background: var(--color-surface);
+}
+
+.day-weekend {
+  background: var(--color-day-weekend);
+  color: var(--color-marker-weekend);
+}
+
+.day-holiday-official {
+  background: var(--color-day-holiday-official);
+  border: 1px dashed var(--color-marker-holiday-official);
+  color: var(--color-marker-holiday-official);
+}
+
+.day-holiday-free {
+  background: var(--color-day-holiday-free);
+  color: var(--color-marker-holiday-free);
+}
+
+.day-booked {
+  background: var(--color-day-booked);
+  color: var(--color-marker-booked);
+  font-weight: 700;
+}
+
+.day-recommended {
+  background: var(--color-day-recommended);
+  color: var(--color-marker-recommended);
+}
+
+.day-custom {
+  background: var(--color-day-custom);
+  color: var(--color-marker-custom);
+}
+
+.day.in-range {
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+.day.range-start,
+.day.range-end,
+.day.selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+.day.today .day-number {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.day-empty {
+  background: transparent;
+}
+
+.calendar-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 16px;
+}
+
+.day-details .badge {
+  margin-bottom: 8px;
+}
+
+.badge-work {
+  background: var(--color-surface-alt);
+}
+
+.badge-weekend {
+  background: var(--color-day-weekend);
+}
+
+.badge-holiday-official {
+  background: var(--color-day-holiday-official);
+}
+
+.badge-holiday-free {
+  background: var(--color-day-holiday-free);
+}
+
+.badge-booked {
+  background: var(--color-day-booked);
+}
+
+.badge-recommended {
+  background: var(--color-day-recommended);
+}
+
+.badge-custom {
+  background: var(--color-day-custom);
+}
+
+.range-preview h3 {
+  font-size: 1rem;
+}

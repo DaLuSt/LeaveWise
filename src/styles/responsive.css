@@ -1,0 +1,104 @@
+/* Responsive layout: desktop, tablet and mobile. */
+
+@media (max-width: 1100px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-sidebar {
+    position: static;
+  }
+
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-list a {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .summary-value {
+    font-size: 1.1rem;
+  }
+
+  .year-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-cell {
+    height: 40px;
+  }
+
+  .day {
+    height: 38px;
+  }
+
+  .day-number {
+    font-size: 0.95rem;
+  }
+
+  .form-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .definition-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .button-row .button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .definition-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    flex-direction: column;
+    border-bottom: none;
+  }
+
+  .tab {
+    text-align: left;
+    border-bottom: none;
+    border-left: 2px solid transparent;
+    padding: 8px 12px;
+  }
+
+  .tab.active {
+    border-left-color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -329,7 +329,10 @@
     "es-rioja": "Dag van La Rioja",
     "es-valencia": "Dag van de Valenciaanse Gemeenschap",
     "es-ceuta": "Dag van Ceuta",
-    "es-melilla": "Dag van Melilla"
+    "es-melilla": "Dag van Melilla",
+    "at-drei-koenige": "Driekoningen (Epifanie)",
+    "at-nationalfeiertag": "Nationalfeiertag (26 oktober)",
+    "at-stefanitag": "Stefanusdag"
   },
   "countries": {
     "NL": "Nederland",
@@ -337,7 +340,8 @@
     "DE": "Duitsland",
     "FR": "Frankrijk",
     "GB": "Verenigd Koninkrijk",
-    "ES": "Spanje"
+    "ES": "Spanje",
+    "AT": "Oostenrijk"
   },
   "regions": {
     "DR": "Drenthe",

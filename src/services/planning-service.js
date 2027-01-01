@@ -160,12 +160,19 @@ function toRecommendationItems(candidates, context, { rejected = new Set() } = {
 /**
  * Get recommendations for one of the three strategies.
  * @param {Object} state
- * @param {Object} options {strategy: 'MAX_CONSECUTIVE'|'MAX_EFFICIENCY'|'ANNUAL_PLAN', sortBy, priority, limit}
+ * @param {Object} options {strategy: 'MAX_CONSECUTIVE'|'MAX_EFFICIENCY'|'ANNUAL_PLAN', sortBy, priority, limit, startYear, endYear}
  * @returns {Object}
  */
-export function getRecommendations(state, { strategy = 'MAX_CONSECUTIVE', sortBy, priority, limit = 5 } = {}) {
-  const year = state.settings.year;
-  const { startDate, endDate } = getYearRange(year);
+export function getRecommendations(
+  state,
+  { strategy = 'MAX_CONSECUTIVE', sortBy, priority, limit = 5, startYear, endYear } = {},
+) {
+  // Optional year range so planning can span multiple calendar years; when
+  // omitted the range is the configured calendar year.
+  const firstYear = startYear ?? state.settings.year;
+  const lastYear = Math.max(firstYear, endYear ?? firstYear);
+  const startDate = startOfYear(firstYear);
+  const endDate = endOfYear(lastYear);
   const balance = getLeaveBalance(state);
   const budget = Math.max(0, balance.remaining);
   const context = buildContext(state, startDate, endDate);

@@ -217,7 +217,9 @@
     "rejectedItems": "Recomendaciones rechazadas",
     "undoReject": "Deshacer",
     "explanationLabel": "Cómo se calcula esto",
-    "includedExistingBooking": "Incluye una reserva existente"
+    "includedExistingBooking": "Incluye una reserva existente",
+    "planStartYear": "Año de inicio",
+    "planEndYear": "Año de fin"
   },
   "settings": {
     "title": "Ajustes",
@@ -276,7 +278,13 @@
     "workHours": "Horas de trabajo",
     "employerDays": "Días del empleador",
     "addEmployerDay": "Añadir día del empleador",
-    "employerDayHelp": "Días libres establecidos por tu empleador (categoría EMPLOYER)."
+    "employerDayHelp": "Días libres establecidos por tu empleador (categoría EMPLOYER).",
+    "sharePlan": "Compartir planificación",
+    "sharePlanDescription": "Comparte tu planificación de vacaciones mediante un plan JSON portable. La importación nunca sobrescribe reservas existentes; las reservas superpuestas se omiten.",
+    "sharePlanExport": "Exportar plan para compartir (JSON)",
+    "sharePlanImport": "Importar plan para compartir (JSON)",
+    "sharePlanConfirm": "¿Importar {count} reservas de este plan compartido? Las reservas existentes no se sobrescriben.",
+    "sharePlanSuccess": "{added} reservas importadas, {skipped} omitidas por superposicion."
   },
   "holidays": {
     "nieuwjaarsdag": "Año Nuevo",

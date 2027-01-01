@@ -217,7 +217,9 @@
     "rejectedItems": "Recommandations rejetées",
     "undoReject": "Annuler",
     "explanationLabel": "Comment ce calcul est effectué",
-    "includedExistingBooking": "Inclut une réservation existante"
+    "includedExistingBooking": "Inclut une réservation existante",
+    "planStartYear": "Année de début",
+    "planEndYear": "Année de fin"
   },
   "settings": {
     "title": "Paramètres",
@@ -276,7 +278,13 @@
     "workHours": "Heures de travail",
     "employerDays": "Jours employeur",
     "addEmployerDay": "Ajouter un jour employeur",
-    "employerDayHelp": "Jours de repos définis par votre employeur (catégorie EMPLOYER)."
+    "employerDayHelp": "Jours de repos définis par votre employeur (catégorie EMPLOYER).",
+    "sharePlan": "Partager la planification",
+    "sharePlanDescription": "Partagez votre planification via un plan JSON portable. L'importation n'écrase jamais les réservations existantes ; les réservations qui se chevauchent sont ignorées.",
+    "sharePlanExport": "Exporter le plan de partage (JSON)",
+    "sharePlanImport": "Importer un plan de partage (JSON)",
+    "sharePlanConfirm": "Importer {count} réservations de ce plan partagé ? Les réservations existantes ne sont pas écrases.",
+    "sharePlanSuccess": "{added} réservations importées, {skipped} ignorées en raison d'un chevauchement."
   },
   "holidays": {
     "nieuwjaarsdag": "Jour de l'An",

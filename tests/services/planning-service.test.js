@@ -152,3 +152,26 @@ describe('planning service - hour-based leave and work hours', () => {
     expect(balance.remaining).toBe(19.625);
   });
 });
+
+describe('planning service - multi-year recommendations', () => {
+  it('builds an annual plan across two calendar years', () => {
+    const state = stateWith();
+    const result = getRecommendations(state, { strategy: 'ANNUAL_PLAN', startYear: 2025, endYear: 2026 });
+    expect(result.plan.periods.length).toBeGreaterThan(0);
+    for (const period of result.plan.periods) {
+      expect(period.startDate >= '2025-01-01').toBe(true);
+      expect(period.endDate <= '2026-12-31').toBe(true);
+    }
+    expect(result.plan.totalLeaveDays).toBeLessThanOrEqual(20);
+  });
+
+  it('clamps an end year before the start year to a single year', () => {
+    const state = stateWith();
+    const result = getRecommendations(state, { strategy: 'ANNUAL_PLAN', startYear: 2026, endYear: 2025 });
+    expect(result.plan.periods.length).toBeGreaterThan(0);
+    for (const period of result.plan.periods) {
+      expect(period.startDate >= '2026-01-01').toBe(true);
+      expect(period.endDate <= '2026-12-31').toBe(true);
+    }
+  });
+});

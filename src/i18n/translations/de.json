@@ -217,7 +217,9 @@
     "rejectedItems": "Abgelehnte Empfehlungen",
     "undoReject": "Rückgängig",
     "explanationLabel": "Wie dies berechnet wird",
-    "includedExistingBooking": "Enthält bestehende Buchung"
+    "includedExistingBooking": "Enthält bestehende Buchung",
+    "planStartYear": "Startjahr",
+    "planEndYear": "Endjahr"
   },
   "settings": {
     "title": "Einstellungen",
@@ -276,7 +278,13 @@
     "workHours": "Arbeitsstunden",
     "employerDays": "Arbeitgeberfreie Tage",
     "addEmployerDay": "Arbeitgeberfreien Tag hinzufügen",
-    "employerDayHelp": "Vom Arbeitgeber festgelegte freie Tage (Kategorie EMPLOYER)."
+    "employerDayHelp": "Vom Arbeitgeber festgelegte freie Tage (Kategorie EMPLOYER).",
+    "sharePlan": "Plan teilen",
+    "sharePlanDescription": "Teile deine Urlaubsplanung als portables JSON-Plan. Beim Import werden bestehende Buchungen nie überschrieben; sich überschneidende Buchungen werden übersprungen.",
+    "sharePlanExport": "Teilplan exportieren (JSON)",
+    "sharePlanImport": "Teilplan importieren (JSON)",
+    "sharePlanConfirm": "{count} Buchungen aus diesem geteilten Plan importieren? Bestehende Buchungen werden nicht überschrieben.",
+    "sharePlanSuccess": "{added} Buchungen importiert, {skipped} wegen Überschneidung übersprungen."
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",

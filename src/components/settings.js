@@ -30,6 +30,7 @@ import {
 } from '../app/state.js';
 import { exportJSON } from '../services/storage-service.js';
 import { importJSON } from '../services/import-service.js';
+import { exportSharePlan, parseSharePlan, mergeSharePlan } from '../services/plan-share-service.js';
 import { bookingsToCSV, buildICS, collectCalendarEvents } from '../services/export-service.js';
 import { downloadFile, esc, renderMessage, setMessage } from './dom.js';
 import { PlanningPriority } from '../engine/portfolio-optimizer.js';
@@ -313,6 +314,16 @@ export function render(ctx) {
       </label>
     </fieldset>
     <fieldset>
+      <legend>${esc(ctx.t('settings.sharePlan'))}</legend>
+      <p class="muted small">${esc(ctx.t('settings.sharePlanDescription'))}</p>
+      <div class="button-row">
+        <button type="button" class="button" data-action="settings-share-export">${esc(ctx.t('settings.sharePlanExport'))}</button>
+      </div>
+      <label class="file-label">${esc(ctx.t('settings.sharePlanImport'))}
+        <input type="file" accept=".json,application/json" data-change="import-share-plan" />
+      </label>
+    </fieldset>
+    <fieldset>
       <legend>${esc(ctx.t('settings.resetData'))}</legend>
       <button type="button" class="button button-danger" data-action="settings-reset">${esc(ctx.t('settings.resetData'))}</button>
     </fieldset>`;
@@ -353,6 +364,13 @@ export const actions = {
   },
   'settings-export-json'(ctx) {
     downloadFile(`vakantieplanner-backup-${ctx.state.settings.year}.json`, exportJSON(ctx.state), 'application/json');
+  },
+  'settings-share-export'(ctx) {
+    downloadFile(
+      `vakantieplanner-deelplan-${ctx.state.settings.year}.json`,
+      exportSharePlan(ctx.state),
+      'application/json',
+    );
   },
   'settings-export-csv'(ctx) {
     const ui = ensureUi(ctx);
@@ -581,6 +599,30 @@ export const changes = {
         ctx.updateState(() => imported);
         ctx.setLanguage(imported.settings.language);
         setMessage(ctx, 'message', 'settings.importSuccess');
+      } catch (error) {
+        setMessage(ctx, 'globalMessage', 'settings.importError', { message: error.message }, 'error');
+      }
+      ctx.rerender();
+    };
+    reader.readAsText(file);
+  },
+  'import-share-plan'(ctx, dataset, event, element) {
+    const file = element.files && element.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const plan = parseSharePlan(String(reader.result));
+        if (!window.confirm(ctx.t('settings.sharePlanConfirm', { count: plan.bookings.length }))) {
+          ctx.rerender();
+          return;
+        }
+        const result = mergeSharePlan(ctx.state, plan);
+        ctx.updateState(() => result.state);
+        setMessage(ctx, 'message', 'settings.sharePlanSuccess', {
+          added: result.added.length,
+          skipped: result.skipped,
+        });
       } catch (error) {
         setMessage(ctx, 'globalMessage', 'settings.importError', { message: error.message }, 'error');
       }

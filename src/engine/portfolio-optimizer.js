@@ -20,7 +20,7 @@
  */
 
 import { generatePortfolioCandidates } from './optimization-engine.js';
-import { getQuarter } from './date-utils.js';
+import { eachDayInRange, getQuarter, getYear } from './date-utils.js';
 
 export const PlanningPriority = Object.freeze({
   TOTAL_DAYS: 'TOTAL_DAYS',
@@ -32,8 +32,11 @@ export const PlanningPriority = Object.freeze({
 /** Bonus (in score points) for covering a new quarter with BALANCED priority. */
 export const QUARTER_BONUS = 3;
 
-/** Maximum leave budget (days) supported by the DP table. */
-export const MAX_DP_LEAVE_DAYS = 50;
+/**
+ * Upper bound for the dynamic-programming leave budget (in days). Usual
+ * annual allowances (also for multi-year plans) stay well below this cap.
+ */
+export const MAX_DP_LEAVE_DAYS = 100;
 
 const MASK_COUNT = 16; // 4 quarters
 const NEG = -Infinity;
@@ -80,17 +83,24 @@ export function optimizeAnnualPlan(context, { startDate, endDate, budget, priori
   if (n === 0 || budget <= 0) return empty;
 
   const maxUnits = Math.min(toUnits(budget), MAX_DP_LEAVE_DAYS * 2);
+  const singleYear = getYear(startDate) === getYear(endDate);
+  // The quarter-distribution bonus uses one bit per quarter. A multi-year
+  // range would need an exponentially larger mask, so the DP runs without a
+  // quarter mask for multi-year plans; covered quarters are counted from the
+  // selected periods instead.
+  const maskCount = singleYear ? MASK_COUNT : 1;
+  const quarterBonus = singleYear && priority === PlanningPriority.BALANCED;
   const strideU = maxUnits + 1;
-  const strideMask = MASK_COUNT * strideU;
+  const strideMask = maskCount * strideU;
   const size = (n + 1) * strideMask;
   const dp = new Float64Array(size).fill(NEG);
   const taken = new Uint8Array(size);
   const prevMaskArr = new Uint8Array(size);
   const costs = candidates.map((candidate) => toUnits(candidate.leaveDays));
-  const bits = candidates.map((candidate) => 1 << (getQuarter(candidate.startDate) - 1));
+  const bits = candidates.map((candidate) => (singleYear ? 1 << (getQuarter(candidate.startDate) - 1) : 0));
   const bases = candidates.map((candidate) => baseScore(candidate, priority));
   const ends = candidates.map((candidate) => candidate.endIndex);
-  const idx = (i, mask, u) => (i * MASK_COUNT + mask) * strideU + u;
+  const idx = (i, mask, u) => (i * maskCount + mask) * strideU + u;
 
   // Number of candidates (among 0..j-1) whose end index is before candidate
   // j's start index: the DP row of the last compatible state.
@@ -114,7 +124,7 @@ export function optimizeAnnualPlan(context, { startDate, endDate, budget, priori
     const cost = costs[j];
     const bit = bits[j];
     const p = prevCounts[j];
-    for (let mask = 0; mask < MASK_COUNT; mask += 1) {
+    for (let mask = 0; mask < maskCount; mask += 1) {
       for (let u = 0; u <= maxUnits; u += 1) {
         const stateIdx = idx(i, mask, u);
         let best = dp[idx(i - 1, mask, u)];
@@ -122,14 +132,13 @@ export function optimizeAnnualPlan(context, { startDate, endDate, budget, priori
         let bestPrevMask = mask;
         // Taking candidate j sets its quarter bit, so the resulting mask must
         // contain that bit; the previous mask is then mask or mask without it.
-        if (cost <= u && (mask & bit)) {
+        if (cost <= u && (bit === 0 || (mask & bit))) {
           const options = mask === (mask & ~bit) ? [mask] : [mask, mask & ~bit];
           for (const prevMask of options) {
             const prevValue = dp[idx(p, prevMask, u - cost)];
             if (prevValue === NEG) continue;
             const newQuarter = (prevMask & bit) === 0;
-            const value =
-              prevValue + bases[j] + (priority === PlanningPriority.BALANCED && newQuarter ? QUARTER_BONUS : 0);
+            const value = prevValue + bases[j] + (quarterBonus && newQuarter ? QUARTER_BONUS : 0);
             if (value > best) {
               best = value;
               bestTaken = 1;
@@ -147,7 +156,7 @@ export function optimizeAnnualPlan(context, { startDate, endDate, budget, priori
   let bestValue = NEG;
   let bestMask = 0;
   let bestUnits = 0;
-  for (let mask = 0; mask < MASK_COUNT; mask += 1) {
+  for (let mask = 0; mask < maskCount; mask += 1) {
     for (let u = 0; u <= maxUnits; u += 1) {
       const value = dp[idx(n, mask, u)];
       if (value > bestValue) {
@@ -177,13 +186,26 @@ export function optimizeAnnualPlan(context, { startDate, endDate, budget, priori
   }
   selected.reverse();
 
+  let quartersCovered = 0;
+  if (singleYear) {
+    quartersCovered = bestMask.toString(2).split('1').length - 1;
+  } else {
+    const quarters = new Set();
+    for (const period of selected) {
+      for (const date of eachDayInRange(period.startDate, period.endDate)) {
+        quarters.add(`${getYear(date)}-Q${getQuarter(date)}`);
+      }
+    }
+    quartersCovered = quarters.size;
+  }
+
   return {
     strategy: 'ANNUAL_PLAN',
     priority,
     periods: selected,
     totalDaysOff: selected.reduce((sum, candidate) => sum + candidate.totalDays, 0),
     totalLeaveDays: selected.reduce((sum, candidate) => sum + candidate.leaveDays, 0),
-    quartersCovered: bestMask.toString(2).split('1').length - 1,
+    quartersCovered,
     score: bestValue,
   };
 }

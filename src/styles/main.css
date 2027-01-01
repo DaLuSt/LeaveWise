@@ -176,6 +176,15 @@ button {
   color: var(--color-muted);
 }
 
+.app-footer small {
+  display: block;
+  margin-top: 4px;
+}
+
+.app-footer a {
+  color: var(--color-primary);
+}
+
 /* Cards */
 
 .card {

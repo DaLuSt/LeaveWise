@@ -5,17 +5,18 @@
 import { initializeApplication, applyTheme } from './app/initialization.js';
 import { createStore } from './app/state.js';
 import { saveState } from './services/storage-service.js';
-import { getRouteFromHash, onRouteChange, navigate } from './app/router.js';
+import { ROUTES, getRouteFromHash, onRouteChange, navigate } from './app/router.js';
 import { toISODate } from './engine/date-utils.js';
-import { createFormatters, renderMessage } from './components/dom.js';
+import { createFormatters, renderMessage, esc } from './components/dom.js';
 import { renderNavigation } from './components/navigation.js';
 import * as dashboard from './components/dashboard.js';
 import * as calendar from './components/calendar.js';
 import * as calculator from './components/vacation-calculator.js';
 import * as recommendations from './components/recommendations.js';
 import * as settings from './components/settings.js';
+import * as privacy from './components/privacy.js';
 
-const PAGES = { dashboard, calendar, calculator, recommendations, settings };
+const PAGES = { dashboard, calendar, calculator, recommendations, settings, privacy };
 
 const actionHandlers = {};
 const formHandlers = {};
@@ -83,6 +84,7 @@ async function main() {
       </main>
       <footer class="app-footer container">
         <small>${ctx.t('settings.disclaimer')}</small>
+        <small><a href="${ROUTES.privacy}">${esc(ctx.t('privacy.link'))}</a></small>
       </footer>`;
     if (page.mount) page.mount(ctx);
   }

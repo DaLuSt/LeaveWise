@@ -46,6 +46,7 @@ const TEXT_PAIRS = [
   ['muted on background', 'color-muted', 'color-bg'],
   ['muted on surface alt', 'color-muted', 'color-surface-alt'],
   ['primary on surface (links)', 'color-primary', 'color-surface'],
+  ['primary on background (footer links)', 'color-primary', 'color-bg'],
   ['primary on primary soft (badges)', 'color-primary', 'color-primary-soft'],
   ['button text on primary', 'color-primary-contrast', 'color-primary'],
   ['button text on primary hover', 'color-primary-contrast', 'color-primary-hover'],

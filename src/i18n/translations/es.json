@@ -419,5 +419,18 @@
     "budgetNegative": "El presupuesto no puede ser negativo.",
     "yearInvalid": "Introduce un año válido.",
     "holidayNameRequired": "Introduce un nombre."
+  },
+  "privacy": {
+    "link": "Privacidad y seguridad",
+    "title": "Privacidad y seguridad",
+    "intro": "El planificador de vacaciones es una aplicación web estática sin backend, cuentas, analytics ni seguimiento. Tus datos se almacenan solo en tu propio navegador.",
+    "storedTitle": "¿Qué se almacena localmente?",
+    "storedText": "El LocalStorage de tu navegador contiene tus ajustes (idioma, país, año, tema, días de vacaciones y semana laboral), tus reservas de vacaciones (fechas, tipo y nota opcional), los festivos y días libres personalizados y las recomendaciones rechazadas.",
+    "persistenceTitle": "Conservación entre visitas",
+    "persistenceText": "Tus datos se conservan si vuelves a abrir el sitio en el mismo navegador. No hay sincronización entre dispositivos: otro navegador o borrar los datos del navegador significa que tus datos no están disponibles allí. Crea una copia de seguridad JSON en Ajustes para exportar tus datos o trasladarlos a otro dispositivo.",
+    "personalDataTitle": "Datos personales",
+    "personalDataText": "No se envían datos personales a servidores ni a terceros. Lo que introduces tú mismo — incluida una nota opcional de reserva — permanece exclusivamente local en tu navegador. La aplicación no usa cookies, analytics ni píxeles de seguimiento.",
+    "securityTitle": "Seguridad",
+    "securityText": "La aplicación solo carga sus propios archivos estáticos del alojamiento (GitHub Pages) y luego calcula completamente sin conexión en tu navegador. No se usan claves API ni servicios externos. Los archivos solo se descargan mediante la función de exportación integrada de Ajustes."
   }
 }

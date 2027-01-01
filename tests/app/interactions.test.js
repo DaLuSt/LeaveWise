@@ -133,6 +133,23 @@ describe('recommendation interactions', () => {
   });
 });
 
+describe('dashboard quick settings', () => {
+  it('offers language and country selection on the dashboard', () => {
+    const html = dashboard.render(ctx);
+    expect(html).toContain('quick-settings');
+    expect(html).toContain('data-change="settings-language"');
+    expect(html).toContain('data-change="settings-country"');
+  });
+
+  it('switches country from the dashboard selector', () => {
+    settings.changes['settings-country'](ctx, {}, null, { value: 'FR' });
+    expect(ctx.state.settings.country).toBe('FR');
+    expect(ctx.state.settings.region).toBe('');
+    const html = dashboard.render(ctx);
+    expect(html).not.toContain('undefined');
+  });
+});
+
 describe('settings interactions', () => {
   it('switches the interface language without changing holidays', () => {
     settings.changes['settings-language'](ctx, {}, null, { value: 'en' });

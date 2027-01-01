@@ -130,9 +130,10 @@ describe('country registry', () => {
     expect(isCountrySupported('NL')).toBe(true);
     expect(isCountrySupported('BE')).toBe(true);
     expect(isCountrySupported('DE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE']);
-    expect(() => getCountryConfig('FR')).toThrow(/Unsupported country/);
-    expect(() => getHolidaysForYear('FR', 2025)).toThrow(/Unsupported country/);
+    expect(isCountrySupported('FR')).toBe(true);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR']);
+    expect(() => getCountryConfig('GB')).toThrow(/Unsupported country/);
+    expect(() => getHolidaysForYear('ES', 2025)).toThrow(/Unsupported country/);
   });
 
   it('returns the NL configuration and regions', () => {

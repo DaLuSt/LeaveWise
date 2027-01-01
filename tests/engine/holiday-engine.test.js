@@ -87,6 +87,6 @@ describe('holiday-engine', () => {
   it('never contains country-specific rules in the engine itself', () => {
     // The engine resolves any registered country through the registry; an
     // unsupported country raises instead of returning invented data.
-    expect(() => resolveHolidaysForYear('FR', 2025, {})).toThrow(/Unsupported country/);
+    expect(() => resolveHolidaysForYear('ES', 2025, {})).toThrow(/Unsupported country/);
   });
 });

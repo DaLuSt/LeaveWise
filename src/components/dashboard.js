@@ -5,6 +5,8 @@
 
 import { getDashboardData, getRecommendations } from '../services/planning-service.js';
 import { ROUTES } from '../app/router.js';
+import { SUPPORTED_LANGUAGES } from '../i18n/locale-config.js';
+import { listSupportedCountries } from '../countries/registry.js';
 import { esc, renderMessage } from './dom.js';
 import { renderStatistics } from './statistics.js';
 
@@ -64,6 +66,26 @@ export function render(ctx) {
       <h1>${esc(ctx.t('dashboard.title'))}</h1>
       <p class="muted">${esc(ctx.t('dashboard.subtitle'))}</p>
     </div>
+    <section class="card quick-settings" aria-label="${esc(ctx.t('settings.general'))}">
+      <div class="form-grid">
+        <label>${esc(ctx.t('settings.language'))}
+          <select data-change="settings-language">
+            ${SUPPORTED_LANGUAGES.map(
+              (language) => `<option value="${language.code}" ${state.settings.language === language.code ? 'selected' : ''}>${esc(language.label)}</option>`,
+            ).join('')}
+          </select>
+        </label>
+        <label>${esc(ctx.t('settings.country'))}
+          <select data-change="settings-country">
+            ${listSupportedCountries()
+              .map(
+                (country) => `<option value="${country.countryCode}" ${state.settings.country === country.countryCode ? 'selected' : ''}>${esc(ctx.t(country.nameKey))}</option>`,
+              )
+              .join('')}
+          </select>
+        </label>
+      </div>
+    </section>
     ${renderMessage(ctx)}
     ${isFirstRun ? `<div class="alert alert-info onboarding">
       <h2>${esc(ctx.t('dashboard.onboardingTitle'))}</h2>

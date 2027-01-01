@@ -185,7 +185,8 @@ button {
   color: var(--color-primary);
 }
 
-.app-footer .sponsor-link {
+.app-footer .sponsor-link,
+.app-footer .coffee-link {
   font-weight: 600;
 }
 

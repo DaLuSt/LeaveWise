@@ -14,8 +14,9 @@ export const APPLICATION_CONFIG = Object.freeze({
   storageKey: 'holiday-optimizer:data',
   corruptedBackupKey: 'holiday-optimizer:corrupted-backup',
   storageVersion: 1,
-  // External sponsorship page (GitHub Sponsors) for the project maintainer.
+  // External sponsorship pages for the project maintainer.
   sponsorUrl: 'https://github.com/sponsors/DaLuSt',
+  coffeeUrl: 'https://buymeacoffee.com/dalust',
 });
 
 export const THEMES = Object.freeze(['light', 'dark', 'system']);

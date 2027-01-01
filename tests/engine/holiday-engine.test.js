@@ -35,7 +35,7 @@ describe('holiday-engine', () => {
     expect(byId(yearly, 'nl-bevrijdingsdag').isNonWorking).toBe(true);
   });
 
-  it('includes regional holidays only when selected and enabled', () => {
+  it('includes regional holidays only when individually enabled', () => {
     const base = resolveHolidaysForYear('NL', 2025, { region: 'NB' });
     expect(byId(base, 'nl-carnavalsdinsdag')).toBeUndefined();
 
@@ -48,12 +48,38 @@ describe('holiday-engine', () => {
     expect(carnival.date).toBe('2025-03-04');
     expect(carnival.isNonWorking).toBe(false);
 
-    // A region without carnival traditions gets nothing.
-    const other = resolveHolidaysForYear('NL', 2025, {
+    // Individual selection works without a selected region and does not
+    // depend on the region a user lives in.
+    const withoutRegion = resolveHolidaysForYear('NL', 2025, {
+      regionalHolidays: { 'nl-carnavalsdinsdag': true },
+    });
+    expect(byId(withoutRegion, 'nl-carnavalsdinsdag')).toBeDefined();
+
+    const otherRegion = resolveHolidaysForYear('NL', 2025, {
       region: 'GE',
       regionalHolidays: { 'nl-carnavalsdinsdag': true },
     });
-    expect(byId(other, 'nl-carnavalsdinsdag')).toBeUndefined();
+    expect(byId(otherRegion, 'nl-carnavalsdinsdag')).toBeDefined();
+  });
+
+  it('enables individual regional holidays without a selected region', () => {
+    const holidays = resolveHolidaysForYear('DE', 2025, {
+      regionalHolidays: { 'de-driekoningen': true },
+    });
+    const dreikoningen = byId(holidays, 'de-driekoningen');
+    expect(dreikoningen).toBeDefined();
+    expect(dreikoningen.date).toBe('2025-01-06');
+    expect(dreikoningen.isNonWorking).toBe(true);
+    // Other regional holidays stay off.
+    expect(byId(holidays, 'de-fronleichnam')).toBeUndefined();
+  });
+
+  it('does not duplicate a regional holiday already provided via region', () => {
+    const holidays = resolveHolidaysForYear('DE', 2025, {
+      region: 'BY',
+      regionalHolidays: { 'de-driekoningen': true },
+    });
+    expect(holidays.filter((holiday) => holiday.id === 'de-driekoningen')).toHaveLength(1);
   });
 
   it('includes custom holidays only in their own year', () => {

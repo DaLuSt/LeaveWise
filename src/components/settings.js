@@ -12,10 +12,10 @@ import {
   listSupportedCountries,
   getRegionsForCountry,
   getCountryConfig,
+  getRegionalHolidaysForYear,
 } from '../countries/registry.js';
 import { resolveHolidaysForYear } from '../engine/holiday-engine.js';
 import { LiberationPolicyType } from '../countries/nl/rules.js';
-import { CARNIVAL_REGION_CODES } from '../countries/nl/regions.js';
 import { isValidISODate } from '../engine/date-utils.js';
 import { getLeaveBalance } from '../services/planning-service.js';
 import {
@@ -40,6 +40,7 @@ function ensureUi(ctx) {
     ctx.ui.settings = {
       error: null,
       errorField: null,
+      holidaySearch: '',
       export: { bookings: true, holidays: true, custom: true },
     };
   }
@@ -72,6 +73,11 @@ export function render(ctx) {
   const balance = getLeaveBalance(state);
   const countryConfig = getCountryConfig(settings.country);
   const regions = getRegionsForCountry(settings.country);
+  const regionNamesByCode = new Map(regions.map((region) => [region.code, ctx.t(region.nameKey)]));
+  const regionalHolidays = getRegionalHolidaysForYear(settings.country, settings.year).map((holiday) => ({
+    ...holiday,
+    enabled: settings.regionalHolidays[holiday.id] === true,
+  }));
   const holidays = resolveHolidaysForYear(settings.country, settings.year, {
     ...settings,
     customHolidays: state.customHolidays,
@@ -92,16 +98,6 @@ export function render(ctx) {
           ${listSupportedCountries()
             .map(
               (country) => `<option value="${country.countryCode}" ${settings.country === country.countryCode ? 'selected' : ''}>${esc(ctx.t(country.nameKey))}</option>`,
-            )
-            .join('')}
-        </select>
-      </label>
-      <label>${esc(ctx.t('settings.region'))}
-        <select data-change="settings-region">
-          <option value="">${esc(ctx.t('settings.noRegion'))}</option>
-          ${regions
-            .map(
-              (region) => `<option value="${region.code}" ${settings.region === region.code ? 'selected' : ''}>${esc(ctx.t(region.nameKey))}</option>`,
             )
             .join('')}
         </select>
@@ -156,17 +152,42 @@ export function render(ctx) {
 
   const holidayRows = holidays
     .map((holiday) => {
-      return `<li class="holiday-row">
+      const name = holidayName(ctx, holiday);
+      const search = `${name} ${holiday.date}`.toLowerCase();
+      return `<li class="holiday-row" data-search="${esc(search)}">
         <label class="checkbox-label">
           <input type="checkbox" data-change="settings-holiday-override" data-id="${esc(holiday.id)}" ${holiday.isNonWorking ? 'checked' : ''} />
           <span>
-            ${esc(holidayName(ctx, holiday))} — ${esc(ctx.fmtDate(holiday.date))}
+            ${esc(name)} — ${esc(ctx.fmtDate(holiday.date))}
             ${holiday.official ? `<span class="badge">${esc(ctx.t('settings.officialHoliday'))}</span>` : ''}
           </span>
         </label>
       </li>`;
     })
     .join('');
+
+  const regionalRows = regionalHolidays
+    .map((holiday) => {
+      const name = holidayName(ctx, holiday);
+      const regionNames = holiday.regions.map((code) => regionNamesByCode.get(code) || code).join(', ');
+      const search = `${name} ${holiday.date} ${regionNames}`.toLowerCase();
+      return `<li class="holiday-row" data-search="${esc(search)}">
+        <label class="checkbox-label">
+          <input type="checkbox" data-change="settings-regional" data-id="${esc(holiday.id)}" ${holiday.enabled ? 'checked' : ''} />
+          <span>
+            ${esc(name)} — ${esc(ctx.fmtDate(holiday.date))}
+            <span class="badge">${esc(regionNames)}</span>
+            <span class="badge">${esc(ctx.t('settings.regionalBadge'))}</span>
+          </span>
+        </label>
+      </li>`;
+    })
+    .join('');
+
+  const regionalSection = regionalHolidays.length > 0 ? `
+    <h3>${esc(ctx.t('settings.extraHolidays'))}</h3>
+    <p class="muted small">${esc(ctx.t('settings.extraHolidaysHelp'))}</p>
+    <ul class="holiday-list">${regionalRows}</ul>` : '';
 
   const liberationPolicyOptions = [
     [LiberationPolicyType.EVERY_YEAR, 'settings.policyEveryYear'],
@@ -177,10 +198,9 @@ export function render(ctx) {
     .map(([value, labelKey]) => `<option value="${value}" ${policy.type === value ? 'selected' : ''}>${esc(ctx.t(labelKey))}</option>`)
     .join('');
 
-  const holidaysSettings = `
-    <p class="muted small">${esc(ctx.t('settings.disclaimer'))}</p>
-    <p class="muted small">${esc(ctx.t('settings.holidayOverrideHelp'))}</p>
-    <ul class="holiday-list">${holidayRows}</ul>
+  // The Liberation Day policy is specific to the Netherlands; hide it for
+  // other countries to keep the interface focused (the stored value is kept).
+  const liberationSettings = settings.country === 'NL' ? `
     <div class="form-grid">
       <label>${esc(ctx.t('settings.liberationPolicy'))}
         <select data-change="settings-liberation-policy">${liberationPolicyOptions}</select>
@@ -193,12 +213,18 @@ export function render(ctx) {
         <label>${esc(ctx.t('settings.specifiedYears'))}
           <input type="text" value="${esc((policy.years || []).join(', '))}" placeholder="${esc(ctx.t('settings.specifiedYearsHelp'))}" data-change="settings-liberation-years" />
         </label>` : ''}
-    </div>
-    ${settings.region && CARNIVAL_REGION_CODES.includes(settings.region) ? `
-      <label class="checkbox-label">
-        <input type="checkbox" data-change="settings-regional" data-id="nl-carnavalsdinsdag" ${settings.regionalHolidays['nl-carnavalsdinsdag'] === true ? 'checked' : ''} />
-        ${esc(ctx.t('settings.carnival'))}
-      </label>` : ''}`;
+    </div>` : '';
+
+  const holidaysSettings = `
+    <p class="muted small">${esc(ctx.t('settings.disclaimer'))}</p>
+    <p class="muted small">${esc(ctx.t('settings.holidayOverrideHelp'))}</p>
+    <input type="search" class="holiday-search" data-input="settings-holiday-search"
+      value="${esc(ui.holidaySearch)}" placeholder="${esc(ctx.t('settings.searchHolidays'))}"
+      aria-label="${esc(ctx.t('settings.searchHolidays'))}" />
+    <ul class="holiday-list">${holidayRows}</ul>
+    ${regionalSection}
+    <p class="muted small" id="holiday-search-empty" hidden>${esc(ctx.t('settings.noSearchResults'))}</p>
+    ${liberationSettings}`;
 
   const customHolidays = `
     ${state.customHolidays.length > 0 ? `<ul class="holiday-list">
@@ -483,9 +509,6 @@ export const changes = {
   'settings-country'(ctx, dataset, event, element) {
     ctx.updateState((state) => updateSettings(state, { country: element.value, region: '' }));
   },
-  'settings-region'(ctx, dataset, event, element) {
-    ctx.updateState((state) => updateSettings(state, { region: element.value }));
-  },
   'settings-year'(ctx, dataset, event, element) {
     const ui = ensureUi(ctx);
     const year = Number(element.value);
@@ -631,3 +654,29 @@ export const changes = {
     reader.readAsText(file);
   },
 };
+
+/** Live search handlers for [data-input] elements (no rerender, keeps focus). */
+export const inputs = {
+  'settings-holiday-search'(ctx, dataset, event, element) {
+    const ui = ensureUi(ctx);
+    ui.holidaySearch = element.value;
+    const query = element.value.trim().toLowerCase();
+    let visible = 0;
+    for (const row of document.querySelectorAll('#page [data-search]')) {
+      const match = !query || row.dataset.search.includes(query);
+      row.hidden = !match;
+      if (match) visible += 1;
+    }
+    const empty = document.getElementById('holiday-search-empty');
+    if (empty) empty.hidden = visible > 0;
+  },
+};
+
+/** Reapply the stored holiday search after a rerender. */
+export function mount(ctx) {
+  const ui = ensureUi(ctx);
+  const input = document.querySelector('[data-input="settings-holiday-search"]');
+  if (input && ui.holidaySearch) {
+    inputs['settings-holiday-search'](ctx, {}, null, input);
+  }
+}

@@ -284,7 +284,12 @@
     "sharePlanExport": "Deelplan exporteren (JSON)",
     "sharePlanImport": "Deelplan importeren (JSON)",
     "sharePlanConfirm": "Wil je {count} boekingen uit het deelplan importeren? Bestaande boekingen worden niet overschreven.",
-    "sharePlanSuccess": "{added} boekingen geïmporteerd, {skipped} overgeslagen vanwege overlap."
+    "sharePlanSuccess": "{added} boekingen geïmporteerd, {skipped} overgeslagen vanwege overlap.",
+    "regionalBadge": "Regionaal",
+    "extraHolidays": "Extra feestdagen (regio of provincie)",
+    "extraHolidaysHelp": "Selecteer hier individuele regionale feestdagen, zoals provincie- of gemeenschapsdagen. Je hoeft geen regio te kiezen.",
+    "searchHolidays": "Zoek op feestdag of regio",
+    "noSearchResults": "Geen feestdagen gevonden."
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",

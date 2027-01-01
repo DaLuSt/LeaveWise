@@ -151,35 +151,51 @@ export function getBritishHolidaysForYear(year, settings = {}) {
 
   const region = settings.region;
   const isValidRegion = gbRegions.some((entry) => entry.code === region);
-  let regional = [];
-
-  if (isValidRegion && region !== 'SCT') {
-    // England, Wales and Northern Ireland: Easter Monday and a Summer bank
-    // holiday on the LAST Monday of August.
-    regional = [
-      holiday('gb-paasmaandag', 'holidays.be-paasmaandag', getEasterMonday(year), [region]),
-      holiday('gb-zomer', 'holidays.gb-zomer', lastWeekdayOfMonth(year, 8, MONDAY), [region]),
-    ];
-  }
-
-  if (region === 'SCT') {
-    // Scotland: 2 January, St Andrew's Day and a Summer bank holiday on the
-    // FIRST Monday of August; no Easter Monday.
-    regional = [
-      holiday('gb-2-januari', 'holidays.gb-2-januari', `${year}-01-02`, ['SCT']),
-      holiday('gb-zomer', 'holidays.gb-zomer', firstWeekdayOfMonth(year, 8, MONDAY), ['SCT']),
-      holiday('gb-sint-andreas', 'holidays.gb-sint-andreas', `${year}-11-30`, ['SCT']),
-    ];
-  }
-
-  if (region === 'NIR') {
-    // Northern Ireland: St Patrick's Day and the Battle of the Boyne
-    // (Orangemen's Day) in addition to the England/Wales rules above.
-    regional.push(
-      holiday('gb-sint-patrick', 'holidays.gb-sint-patrick', `${year}-03-17`, ['NIR']),
-      holiday('gb-boyne', 'holidays.gb-boyne', `${year}-07-12`, ['NIR']),
-    );
-  }
+  const regional = isValidRegion
+    ? britishRegionalRaw(year)
+        .filter((entry) => entry.regions.includes(region))
+        .map((entry) => ({
+          ...entry,
+          id: entry.id === 'gb-zomer-sct' ? 'gb-zomer' : entry.id,
+          regions: [region],
+        }))
+    : [];
 
   return applySubstituteDays([...nationwide, ...regional]);
+}
+
+/**
+ * Raw nation-specific bank holidays for a year, across all UK nations.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+function britishRegionalRaw(year) {
+  return [
+    // England, Wales and Northern Ireland: Easter Monday and a Summer bank
+    // holiday on the LAST Monday of August.
+    holiday('gb-paasmaandag', 'holidays.be-paasmaandag', getEasterMonday(year), ['ENG', 'WAL', 'NIR']),
+    holiday('gb-zomer', 'holidays.gb-zomer', lastWeekdayOfMonth(year, 8, MONDAY), ['ENG', 'WAL', 'NIR']),
+    // Scotland: 2 January, St Andrew's Day and a Summer bank holiday on the
+    // FIRST Monday of August; no Easter Monday.
+    holiday('gb-2-januari', 'holidays.gb-2-januari', `${year}-01-02`, ['SCT']),
+    holiday('gb-zomer-sct', 'holidays.gb-zomer', firstWeekdayOfMonth(year, 8, MONDAY), ['SCT']),
+    holiday('gb-sint-andreas', 'holidays.gb-sint-andreas', `${year}-11-30`, ['SCT']),
+    // Northern Ireland additionally: St Patrick's Day and the Battle of the
+    // Boyne (Orangemen's Day).
+    holiday('gb-sint-patrick', 'holidays.gb-sint-patrick', `${year}-03-17`, ['NIR']),
+    holiday('gb-boyne', 'holidays.gb-boyne', `${year}-07-12`, ['NIR']),
+  ];
+}
+
+/**
+ * All nation-specific bank holidays for a year, including substitute
+ * weekdays. The settings UI uses this list to let users enable individual
+ * regional days without selecting a nation first. The Scotland summer bank
+ * holiday uses the id `gb-zomer-sct` to stay distinct from the
+ * England/Wales/Northern Ireland summer bank holiday.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getBritishRegionalHolidays(year) {
+  return applySubstituteDays(britishRegionalRaw(year));
 }

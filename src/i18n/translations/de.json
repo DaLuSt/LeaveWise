@@ -284,7 +284,12 @@
     "sharePlanExport": "Teilplan exportieren (JSON)",
     "sharePlanImport": "Teilplan importieren (JSON)",
     "sharePlanConfirm": "{count} Buchungen aus diesem geteilten Plan importieren? Bestehende Buchungen werden nicht überschrieben.",
-    "sharePlanSuccess": "{added} Buchungen importiert, {skipped} wegen Überschneidung übersprungen."
+    "sharePlanSuccess": "{added} Buchungen importiert, {skipped} wegen Überschneidung übersprungen.",
+    "regionalBadge": "Regional",
+    "extraHolidays": "Zusätzliche Feiertage (Region oder Bundesland)",
+    "extraHolidaysHelp": "Wähle hier einzelne regionale Feiertage aus, zum Beispiel Provinzs- oder Gemeindetage. Du musst kein Bundesland auswählen.",
+    "searchHolidays": "Feiertag oder Region suchen",
+    "noSearchResults": "Keine Feiertage gefunden."
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",

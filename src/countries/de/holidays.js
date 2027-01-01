@@ -75,7 +75,6 @@ function holiday(id, nameKey, date, year, regions = ['*']) {
  * @returns {import('../shared/holiday-schema.js').Holiday[]}
  */
 export function getGermanHolidays(year, settings = {}) {
-  const easter = getEasterSunday(year);
   const nationwide = [
     holiday('de-neujahr', 'holidays.nieuwjaarsdag', `${year}-01-01`, year),
     holiday('de-karfreitag', 'holidays.goede-vrijdag', getGoodFriday(year), year),
@@ -91,21 +90,33 @@ export function getGermanHolidays(year, settings = {}) {
   const region = settings.region;
   const isValidRegion = deRegions.some((entry) => entry.code === region);
   const regional = isValidRegion
-    ? [
-        { id: 'de-driekoningen', nameKey: 'holidays.de-driekoningen', date: `${year}-01-06`, regions: ['BW', 'BY', 'ST'] },
-        { id: 'de-fronleichnam', nameKey: 'holidays.de-fronleichnam', date: addDays(easter, 60), regions: ['HE', 'NW', 'RP', 'SL', 'BY', 'SN', 'TH'] },
-        { id: 'de-maria-hemelvaart', nameKey: 'holidays.de-maria-hemelvaart', date: `${year}-08-15`, regions: ['SL', 'BY'] },
-        { id: 'de-reformatiedag', nameKey: 'holidays.de-reformatiedag', date: `${year}-10-31`, regions: ['BB', 'MV', 'SN', 'ST', 'TH'] },
-        { id: 'de-allerheiligen', nameKey: 'holidays.be-allerheiligen', date: `${year}-11-01`, regions: ['BW', 'BY', 'NW', 'RP', 'SL'] },
-        { id: 'de-buss-und-bettag', nameKey: 'holidays.de-buss-und-bettag', date: getBussUndBettag(year), regions: ['SN'] },
-      ]
-        .filter((entry) => entry.regions.includes(region))
-        .map((entry) => holiday(entry.id, entry.nameKey, entry.date, year, entry.regions))
+    ? getGermanRegionalHolidays(year).filter((entry) => entry.regions.includes(region))
     : [];
 
-  const oneOff = region === 'BE' && BERLIN_ONE_OFF_YEARS.includes(year)
-    ? [holiday('de-bevrijdingsdag-berlin', 'holidays.de-bevrijdingsdag-berlin', `${year}-05-08`, year, ['BE'])]
-    : [];
+  return [...nationwide, ...regional];
+}
 
-  return [...nationwide, ...regional, ...oneOff];
+/**
+ * All state-specific holidays for a year, across all Bundesländer, including
+ * the one-off Berlin Liberation Day in the years it applied. The settings UI
+ * uses this list to let users enable individual regional days without
+ * selecting a Bundesland first.
+ * @param {number} year
+ * @returns {import('../shared/holiday-schema.js').Holiday[]}
+ */
+export function getGermanRegionalHolidays(year) {
+  const easter = getEasterSunday(year);
+  const regional = [
+    { id: 'de-driekoningen', nameKey: 'holidays.de-driekoningen', date: `${year}-01-06`, regions: ['BW', 'BY', 'ST'] },
+    { id: 'de-fronleichnam', nameKey: 'holidays.de-fronleichnam', date: addDays(easter, 60), regions: ['HE', 'NW', 'RP', 'SL', 'BY', 'SN', 'TH'] },
+    { id: 'de-maria-hemelvaart', nameKey: 'holidays.de-maria-hemelvaart', date: `${year}-08-15`, regions: ['SL', 'BY'] },
+    { id: 'de-reformatiedag', nameKey: 'holidays.de-reformatiedag', date: `${year}-10-31`, regions: ['BB', 'MV', 'SN', 'ST', 'TH'] },
+    { id: 'de-allerheiligen', nameKey: 'holidays.be-allerheiligen', date: `${year}-11-01`, regions: ['BW', 'BY', 'NW', 'RP', 'SL'] },
+    { id: 'de-buss-und-bettag', nameKey: 'holidays.de-buss-und-bettag', date: getBussUndBettag(year), regions: ['SN'] },
+  ].map((entry) => holiday(entry.id, entry.nameKey, entry.date, year, entry.regions));
+
+  if (BERLIN_ONE_OFF_YEARS.includes(year)) {
+    regional.push(holiday('de-bevrijdingsdag-berlin', 'holidays.de-bevrijdingsdag-berlin', `${year}-05-08`, year, ['BE']));
+  }
+  return regional;
 }

@@ -12,7 +12,7 @@
  * contains country-specific rules itself.
  */
 
-import { getHolidaysForYear, getRegionHolidaysForYear } from '../countries/registry.js';
+import { getHolidaysForYear, getRegionalHolidaysForYear } from '../countries/registry.js';
 import { getYear, eachDayInRange } from './date-utils.js';
 
 /**
@@ -43,13 +43,15 @@ export function resolveHolidaysForYear(countryCode, year, settings = {}) {
     isNonWorking: resolveNonWorking(holiday, settings),
   }));
 
+  // Regional holidays can be enabled individually (settings.regionalHolidays),
+  // independent of a selected region. Ones already present in the base list
+  // (via settings.region) are deduplicated by id and by date + name.
   const regionalEnabled = settings.regionalHolidays || {};
-  const regionCode = settings.region;
-  const regional = regionCode && regionalEnabled[regionCode] !== false
-    ? getRegionHolidaysForYear(countryCode, regionCode, year)
-    : [];
-  const regionalResolved = regional
+  const baseKeys = new Set(base.map((holiday) => holiday.id));
+  const baseDateNames = new Set(base.map((holiday) => `${holiday.date}|${holiday.nameKey}`));
+  const regionalResolved = getRegionalHolidaysForYear(countryCode, year)
     .filter((holiday) => regionalEnabled[holiday.id] === true)
+    .filter((holiday) => !baseKeys.has(holiday.id) && !baseDateNames.has(`${holiday.date}|${holiday.nameKey}`))
     .map((holiday) => ({
       ...holiday,
       isNonWorking: resolveNonWorking(holiday, settings),

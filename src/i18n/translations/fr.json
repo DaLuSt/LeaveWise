@@ -284,7 +284,12 @@
     "sharePlanExport": "Exporter le plan de partage (JSON)",
     "sharePlanImport": "Importer un plan de partage (JSON)",
     "sharePlanConfirm": "Importer {count} réservations de ce plan partagé ? Les réservations existantes ne sont pas écrases.",
-    "sharePlanSuccess": "{added} réservations importées, {skipped} ignorées en raison d'un chevauchement."
+    "sharePlanSuccess": "{added} réservations importées, {skipped} ignorées en raison d'un chevauchement.",
+    "regionalBadge": "Régional",
+    "extraHolidays": "Jours fériés supplémentaires (région ou province)",
+    "extraHolidaysHelp": "Sélectionnez ici des jours fériés régionaux individuels, comme des jours de province ou de collectivité. Vous n'avez pas besoin de choisir une région.",
+    "searchHolidays": "Rechercher un jour férié ou une région",
+    "noSearchResults": "Aucun jour férié trouvé."
   },
   "holidays": {
     "nieuwjaarsdag": "Jour de l'An",

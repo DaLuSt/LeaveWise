@@ -2,6 +2,10 @@
 
 > Een officiële feestdag is niet automatisch een vrije dag: de cao, arbeidsovereenkomst of het werkgeverbeleid bepaalt dit. Alle defaults zijn planassumpties die je in de instellingen kunt aanpassen.
 
+## Regionale feestdagen selecteren
+
+In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, DE, FR, GB, ES) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio of provincie. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
+
 ## Nederland (NL)
 
 Geïmplementeerd: Nieuwjaarsdag, Goede Vrijdag, Eerste/Tweede Paasdag, Koningsdag, Bevrijdingsdag, Hemelvaartsdag, Eerste/Tweede Pinksterdag en Eerste/Tweede Kerstdag. Mobiele dagen via een gevalideerd paasalgoritme.
@@ -24,7 +28,7 @@ Bron: [Rijksoverheid – officiële feestdagen](https://www.rijksoverheid.nl/the
 
 ## Duitsland (DE)
 
-Duitsland kent **geen uniforme landelijke lijst**: feestdagen worden per Bundesland geregeld. De module bevat 9 feestdagen die in álle 16 deelstaten gelden (o.a. Nieuwjaarsdag, **Goede Vrijdag**, Paasmaandag, 1 mei, Hemelvaart, Pinkstermaandag, 3 oktober en Kerstmis), plus deelstaat-specifieke dagen die automatisch worden toegevoegd zodra je een Bundesland selecteert in de instellingen:
+Duitsland kent **geen uniforme landelijke lijst**: feestdagen worden per Bundesland geregeld. De module bevat 9 feestdagen die in álle 16 deelstaten gelden (o.a. Nieuwjaarsdag, **Goede Vrijdag**, Paasmaandag, 1 mei, Hemelvaart, Pinkstermaandag, 3 oktober en Kerstmis), plus deelstaat-specifieke dagen die je individueel aanvinkt via het zoekveld in de instellingen:
 
 - Dreikönigsfest (6 jan) — BW, BY, ST
 - Fronleichnam (Paaszondag + 60) — o.a. HE, NW, RP, SL en delen van BY/SN/TH

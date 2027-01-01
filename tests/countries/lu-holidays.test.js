@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getLuxembourgishHolidaysForYear } from '../../src/countries/lu/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -43,8 +41,6 @@ describe('Luxembourg holidays (LU)', () => {
     const config = getCountryConfig('LU');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('lb-LU');
-    expect(isCountrySupported('LU')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('LU');
     expect(getHolidaysForYear('LU', 2026)).toHaveLength(11);
   });
 });

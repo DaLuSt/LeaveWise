@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getIrishHolidaysForYear } from '../../src/countries/ie/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -51,8 +49,6 @@ describe('Ireland holidays (IE)', () => {
     const config = getCountryConfig('IE');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('en-IE');
-    expect(isCountrySupported('IE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('IE');
     expect(getHolidaysForYear('IE', 2026)).toHaveLength(10);
   });
 });

@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getCzechHolidaysForYear } from '../../src/countries/cz/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -47,8 +45,6 @@ describe('Czechia holidays (CZ)', () => {
     const config = getCountryConfig('CZ');
     expect(config.currency).toBe('CZK');
     expect(config.defaultLocale).toBe('cs-CZ');
-    expect(isCountrySupported('CZ')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('CZ');
     expect(getHolidaysForYear('CZ', 2026)).toHaveLength(13);
   });
 });

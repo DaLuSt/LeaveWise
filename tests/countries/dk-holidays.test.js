@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getDanishHolidaysForYear } from '../../src/countries/dk/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -46,8 +44,6 @@ describe('Denmark holidays (DK)', () => {
     const config = getCountryConfig('DK');
     expect(config.currency).toBe('DKK');
     expect(config.defaultLocale).toBe('da-DK');
-    expect(isCountrySupported('DK')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('DK');
     expect(getHolidaysForYear('DK', 2026)).toHaveLength(10);
   });
 });

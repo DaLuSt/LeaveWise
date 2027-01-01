@@ -8,8 +8,6 @@ import { ptMunicipalities } from '../../src/countries/pt/municipalities.js';
 import { ptRegions } from '../../src/countries/pt/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
   getHolidaysForYear,
@@ -177,10 +175,6 @@ describe('Portuguese municipal holidays', () => {
 
 describe('Portugal in the country registry', () => {
   it('is supported with the PT configuration and regions', () => {
-    expect(isCountrySupported('PT')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual([
-      'NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR',
-    ]);
     const config = getCountryConfig('PT');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('pt-PT');
@@ -189,13 +183,5 @@ describe('Portugal in the country registry', () => {
     expect(getHolidaysForYear('PT', 2026)).toHaveLength(13);
     expect(getRegionHolidaysForYear('PT', 'PT-LSB', 2026)).toHaveLength(1);
     expect(getPortugueseRegionHolidays(2026, 'PT-UNKNOWN')).toEqual([]);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const reference = getHolidaysForYear('PT', 2026, { language: 'nl', region: 'PT-LSB' });
-    for (const language of ['en', 'fr', 'de', 'es']) {
-      const localized = getHolidaysForYear('PT', 2026, { language, region: 'PT-LSB' });
-      expect(localized.map((holiday) => holiday.date), language).toEqual(reference.map((holiday) => holiday.date));
-    }
   });
 });

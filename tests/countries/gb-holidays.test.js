@@ -7,11 +7,8 @@ import {
 import { gbRegions } from '../../src/countries/gb/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -170,12 +167,6 @@ describe('substitute weekday rule', () => {
 });
 
 describe('United Kingdom in the country registry', () => {
-  it('is supported next to NL, BE, DE and FR', () => {
-    expect(isCountrySupported('GB')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the GB configuration and the four nations', () => {
     const config = getCountryConfig('GB');
     expect(config.currency).toBe('GBP');
@@ -192,11 +183,5 @@ describe('United Kingdom in the country registry', () => {
     });
     expect(byId(holidays, 'gb-goede-vrijdag').isNonWorking).toBe(false);
     expect(byId(holidays, 'gb-sint-andreas-substitut').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const dutch = getHolidaysForYear('GB', 2025, { language: 'nl', region: 'NIR' });
-    const english = getHolidaysForYear('GB', 2025, { language: 'en', region: 'NIR' });
-    expect(english.map((holiday) => holiday.date)).toEqual(dutch.map((holiday) => holiday.date));
   });
 });

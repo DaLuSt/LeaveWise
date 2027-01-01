@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getLatvianHolidaysForYear } from '../../src/countries/lv/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -56,8 +54,6 @@ describe('Latvia holidays (LV)', () => {
     const config = getCountryConfig('LV');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('lv-LV');
-    expect(isCountrySupported('LV')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('LV');
     expect(getHolidaysForYear('LV', 2026)).toHaveLength(15);
   });
 });

@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getEstonianHolidaysForYear } from '../../src/countries/ee/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -49,8 +47,6 @@ describe('Estonia holidays (EE)', () => {
     const config = getCountryConfig('EE');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('et-EE');
-    expect(isCountrySupported('EE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('EE');
     expect(getHolidaysForYear('EE', 2026)).toHaveLength(12);
   });
 });

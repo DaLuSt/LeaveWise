@@ -43,6 +43,7 @@ describe('vacation calculator - mode 1 (desired days off)', () => {
     expect(result.minLeaveDaysRequired).toBe(1);
     expect(result.best.leaveDays).toBe(1);
     expect(result.best.totalDays).toBeGreaterThanOrEqual(4);
+    expect(result.best.startDate.startsWith('2025-05')).toBe(true);
   });
 
   it('finds 5 days off for 1 leave day around Christmas 2025', () => {
@@ -77,14 +78,6 @@ describe('vacation calculator - mode 1 (desired days off)', () => {
     expect(result.found).toBe(false);
     expect(result.minLeaveDaysRequired).toBe(1);
     expect(result.best).toBeNull();
-  });
-
-  it('respects a preferred month', () => {
-    const context = nlContext();
-    const result = calculateDesiredDaysOff(4, context, { ...YEAR, preferredMonth: 5 });
-    expect(result.best).not.toBeNull();
-    expect(result.best.startDate.startsWith('2025-05')).toBe(true);
-    expect(result.best.leaveDays).toBe(1); // Hemelvaartsdag week
   });
 
   it('respects a preferred start date', () => {

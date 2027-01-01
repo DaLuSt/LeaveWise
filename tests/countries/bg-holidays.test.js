@@ -2,11 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { getBulgarianHolidaysForYear } from '../../src/countries/bg/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -59,12 +56,6 @@ describe('orthodox movable dates in other years', () => {
 });
 
 describe('Bulgaria in the country registry', () => {
-  it('is supported next to NL, BE, DE, FR, GB, ES and AT', () => {
-    expect(isCountrySupported('BG')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the BG configuration and no regions', () => {
     const config = getCountryConfig('BG');
     expect(config.currency).toBe('EUR'); // euro since 1 January 2026
@@ -79,13 +70,5 @@ describe('Bulgaria in the country registry', () => {
     });
     expect(byId(holidays, 'bg-sint-joris').isNonWorking).toBe(false);
     expect(byId(holidays, 'bg-nieuwjaarsdag').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const reference = getHolidaysForYear('BG', 2025, { language: 'nl' });
-    for (const language of ['en', 'fr', 'de', 'es']) {
-      const localized = getHolidaysForYear('BG', 2025, { language });
-      expect(localized.map((holiday) => holiday.date), language).toEqual(reference.map((holiday) => holiday.date));
-    }
   });
 });

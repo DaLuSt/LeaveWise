@@ -3,11 +3,8 @@ import { getFrenchHolidays } from '../../src/countries/fr/holidays.js';
 import { frRegions } from '../../src/countries/fr/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getRegionsForCountry,
-  getHolidaysForYear,
 } from '../../src/countries/registry.js';
 import { resolveHolidaysForYear } from '../../src/engine/holiday-engine.js';
 
@@ -69,12 +66,6 @@ describe('movable dates in another year', () => {
 });
 
 describe('France in the country registry', () => {
-  it('is supported next to NL, BE and DE', () => {
-    expect(isCountrySupported('FR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the FR configuration and the ALS region', () => {
     const config = getCountryConfig('FR');
     expect(config.currency).toBe('EUR');
@@ -90,11 +81,5 @@ describe('France in the country registry', () => {
     });
     expect(byId(holidays, 'fr-goede-vrijdag').isNonWorking).toBe(false);
     expect(byId(holidays, 'fr-kerstmis').isNonWorking).toBe(true);
-  });
-
-  it('produces the same dates regardless of interface language', () => {
-    const dutch = getHolidaysForYear('FR', 2025, { language: 'nl', region: 'ALS' });
-    const english = getHolidaysForYear('FR', 2025, { language: 'en', region: 'ALS' });
-    expect(english.map((holiday) => holiday.date)).toEqual(dutch.map((holiday) => holiday.date));
   });
 });

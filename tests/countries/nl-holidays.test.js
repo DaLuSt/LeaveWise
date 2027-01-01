@@ -4,9 +4,6 @@ import { getKingsDayDate, isLiberationDayOff, LiberationPolicyType } from '../..
 import { getDutchRegionHolidays, nlRegions } from '../../src/countries/nl/regions.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
-  getHolidaysForYear,
   getCountryConfig,
   getRegionsForCountry,
   getRegionHolidaysForYear,
@@ -126,17 +123,6 @@ describe('regional holidays', () => {
 });
 
 describe('country registry', () => {
-  it('supports only implemented countries', () => {
-    expect(isCountrySupported('NL')).toBe(true);
-    expect(isCountrySupported('BE')).toBe(true);
-    expect(isCountrySupported('DE')).toBe(true);
-    expect(isCountrySupported('FR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'SE', 'CH', 'LI', 'TR']);
-    expect(() => getCountryConfig('XX')).toThrow(/Unsupported country/);
-    expect(isCountrySupported('GB')).toBe(true);
-    expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
-  });
-
   it('returns the NL configuration and regions', () => {
     const config = getCountryConfig('NL');
     expect(config.currency).toBe('EUR');

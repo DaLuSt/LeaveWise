@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getGreekHolidaysForYear } from '../../src/countries/gr/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -47,8 +45,6 @@ describe('Greece holidays (GR)', () => {
     const config = getCountryConfig('GR');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('el-GR');
-    expect(isCountrySupported('GR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('GR');
     expect(getHolidaysForYear('GR', 2026)).toHaveLength(13);
   });
 });

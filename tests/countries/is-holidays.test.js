@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getIcelandicHolidaysForYear } from '../../src/countries/is/holidays.js';
 import { validateHoliday } from '../../src/countries/shared/holiday-schema.js';
 import {
-  isCountrySupported,
-  listSupportedCountries,
   getCountryConfig,
   getHolidaysForYear,
 } from '../../src/countries/registry.js';
@@ -45,8 +43,6 @@ describe('Iceland holidays (IS)', () => {
     const config = getCountryConfig('IS');
     expect(config.currency).toBe('ISK');
     expect(config.defaultLocale).toBe('is-IS');
-    expect(isCountrySupported('IS')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toContain('IS');
     expect(getHolidaysForYear('IS', 2026)).toHaveLength(16);
   });
 });

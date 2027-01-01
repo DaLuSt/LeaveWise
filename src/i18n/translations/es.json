@@ -797,7 +797,22 @@
     "sk-olv-zeven-smarten": "Nuestra Señora de los Siete Dolores (15 de septiembre)",
     "sk-tsjecho-slowakije": "Día del Estado Checoslovaco Independiente (28 de octubre)",
     "sk-vrijheid-democratie": "Día de la Lucha por la Libertad y la Democracia (17 de noviembre)",
-    "sk-kerstavond": "Nochebuena (24 de diciembre)"
+    "sk-kerstavond": "Nochebuena (24 de diciembre)",
+    "si-tweede-januari": "2 de enero",
+    "si-preseren": "Día de Prešeren (8 de febrero)",
+    "si-opstand": "Día de la Sublevación contra el Ocupante (27 de abril)",
+    "si-tweede-mei": "Segundo Día del Trabajo (2 de mayo)",
+    "si-trubar": "Día de Primož Trubar (8 de junio)",
+    "si-staatsheid": "Día de la Estatalidad (25 de junio)",
+    "si-triglav": "Día del Monte Triglav (7 de agosto)",
+    "si-prekmurje": "Unión de los Eslovenos de Prekmurje con la Nación Madre (17 de agosto)",
+    "si-primorska": "Retorno de la Primorska a la Nación Madre (15 de septiembre)",
+    "si-sport": "Día del Deporte Esloveno (23 de septiembre)",
+    "si-soevereiniteit": "Día de la Soberanía (25 de octubre)",
+    "si-reformatiedag": "Día de la Reforma (31 de octubre)",
+    "si-wetenschap": "Día de la Ciencia (10 de noviembre)",
+    "si-maister": "Día de Rudolf Maister (23 de noviembre)",
+    "si-onafhankelijkheid": "Día de la Independencia y la Unidad (26 de diciembre)"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -827,7 +842,8 @@
     "PL": "Polonia",
     "PT": "Portugal",
     "RO": "Rumanía",
-    "SK": "Eslovaquia"
+    "SK": "Eslovaquia",
+    "SI": "Eslovenia"
   },
   "regions": {
     "DR": "Drente",

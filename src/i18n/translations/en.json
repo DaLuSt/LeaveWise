@@ -797,7 +797,22 @@
     "sk-olv-zeven-smarten": "Our Lady of the Seven Sorrows (15 September)",
     "sk-tsjecho-slowakije": "Independent Czecho-Slovak State Day (28 October)",
     "sk-vrijheid-democratie": "Struggle for Freedom and Democracy Day (17 November)",
-    "sk-kerstavond": "Christmas Eve (24 December)"
+    "sk-kerstavond": "Christmas Eve (24 December)",
+    "si-tweede-januari": "2 January",
+    "si-preseren": "Prešeren Day (8 February)",
+    "si-opstand": "Day of Uprising Against the Occupation (27 April)",
+    "si-tweede-mei": "Second Day of Labour (2 May)",
+    "si-trubar": "Primož Trubar Day (8 June)",
+    "si-staatsheid": "Statehood Day (25 June)",
+    "si-triglav": "Mount Triglav Day (7 August)",
+    "si-prekmurje": "Unification of the Prekmurje Slovenes with the Mother Nation (17 August)",
+    "si-primorska": "Return of Primorska to the Motherland (15 September)",
+    "si-sport": "Day of Slovenian Sport (23 September)",
+    "si-soevereiniteit": "Sovereignty Day (25 October)",
+    "si-reformatiedag": "Reformation Day (31 October)",
+    "si-wetenschap": "Science Day (10 November)",
+    "si-maister": "Rudolf Maister Day (23 November)",
+    "si-onafhankelijkheid": "Independence and Unity Day (26 December)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -827,7 +842,8 @@
     "PL": "Poland",
     "PT": "Portugal",
     "RO": "Romania",
-    "SK": "Slovakia"
+    "SK": "Slovakia",
+    "SI": "Slovenia"
   },
   "regions": {
     "DR": "Drenthe",

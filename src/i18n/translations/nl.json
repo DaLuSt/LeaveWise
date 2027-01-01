@@ -797,7 +797,22 @@
     "sk-olv-zeven-smarten": "O.L.V. van de Zeven Smarten (15 september)",
     "sk-tsjecho-slowakije": "Dag van de Onafhankelijke Tsjecho-Slowaakse Staat (28 oktober)",
     "sk-vrijheid-democratie": "Dag van de Strijd voor Vrijheid en Democratie (17 november)",
-    "sk-kerstavond": "Kerstavond (24 december)"
+    "sk-kerstavond": "Kerstavond (24 december)",
+    "si-tweede-januari": "2 januari",
+    "si-preseren": "Dag van Prešeren (8 februari)",
+    "si-opstand": "Dag van de Opstand tegen de Bezetter (27 april)",
+    "si-tweede-mei": "Tweede Meidag (2 mei)",
+    "si-trubar": "Dag van Primož Trubar (8 juni)",
+    "si-staatsheid": "Dag van de Staatsheid (25 juni)",
+    "si-triglav": "Dag van de Triglav (7 augustus)",
+    "si-prekmurje": "Vereniging van de Prekmurje-Slovaken met het Moederland (17 augustus)",
+    "si-primorska": "Terugkeer van Primorska naar het Moederland (15 september)",
+    "si-sport": "Dag van de Sloveense Sport (23 september)",
+    "si-soevereiniteit": "Dag van de Soevereiniteit (25 oktober)",
+    "si-reformatiedag": "Reformatiedag (31 oktober)",
+    "si-wetenschap": "Dag van de Wetenschap (10 november)",
+    "si-maister": "Dag van Rudolf Maister (23 november)",
+    "si-onafhankelijkheid": "Dag van Onafhankelijkheid en Eenheid (26 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -827,7 +842,8 @@
     "PL": "Polen",
     "PT": "Portugal",
     "RO": "Roemenië",
-    "SK": "Slowakije"
+    "SK": "Slowakije",
+    "SI": "Slovenië"
   },
   "regions": {
     "DR": "Drenthe",

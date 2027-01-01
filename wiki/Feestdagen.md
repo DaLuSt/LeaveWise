@@ -36,6 +36,10 @@ Duitsland kent **geen uniforme landelijke lijst**: feestdagen worden per Bundesl
 
 Gemeente-feestdagen (zoals Augsburg) worden niet ondersteund. Definitieve bronnen zijn de wetten van de deelstaten.
 
+## Frankrijk (FR)
+
+11 nationale feestdagen (bron: [service-public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F2405)): 1 jan, Paasmaandag, 1 mei, 8 mei (Victoire 1945), Hemelvaart, Pinkstermaandag, 14 juli, 15 aug, 1 nov, 11 nov en 25 dec. In **Elzas-Lotharingen (ALS)** komen daar Goede Vrijdag en Sint-Stefanus (26 dec) bij. Een feestdag in het weekend wordt in Frankrijk in beginsel **niet** vervangen.
+
 ## Andere landen
 
 Issues met onderzocht startpunt voor alle EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#8 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

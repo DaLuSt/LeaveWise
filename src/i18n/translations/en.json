@@ -294,12 +294,16 @@
     "de-maria-hemelvaart": "Assumption of Mary",
     "de-reformatiedag": "Reformation Day",
     "de-buss-und-bettag": "Day of Repentance and Prayer",
-    "de-bevrijdingsdag-berlin": "Liberation Day (Berlin, one-off)"
+    "de-bevrijdingsdag-berlin": "Liberation Day (Berlin, one-off)",
+    "fr-victoire-1945": "Victory 1945 Day",
+    "fr-nationale-feestdag": "Bastille Day",
+    "fr-saint-etienne": "Saint-Étienne (Alsace-Moselle)"
   },
   "countries": {
     "NL": "Netherlands",
     "BE": "Belgium",
-    "DE": "Germany"
+    "DE": "Germany",
+    "FR": "France"
   },
   "regions": {
     "DR": "Drenthe",
@@ -329,7 +333,8 @@
     "SN": "Saxony",
     "ST": "Saxony-Anhalt",
     "SH": "Schleswig-Holstein",
-    "TH": "Thuringia"
+    "TH": "Thuringia",
+    "ALS": "Alsace-Moselle"
   },
   "statistics": {
     "title": "Statistics",

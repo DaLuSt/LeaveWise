@@ -16,6 +16,9 @@ import { getBelgianHolidays } from './be/holidays.js';
 import { deConfig } from './de/config.js';
 import { deRegions } from './de/regions.js';
 import { getGermanHolidays } from './de/holidays.js';
+import { frConfig } from './fr/config.js';
+import { frRegions } from './fr/regions.js';
+import { getFrenchHolidays } from './fr/holidays.js';
 
 const registry = {
   NL: {
@@ -51,11 +54,24 @@ const registry = {
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
   },
+  FR: {
+    config: frConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getFrenchHolidays(year, settings);
+      validateCountryHolidays(holidays, 'FR');
+      return holidays;
+    },
+    getRegions: () => frRegions,
+    // France resolves the Alsace-Moselle holidays in getHolidays based on
+    // settings.region, so getRegionHolidays stays empty to avoid duplicates.
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
 validateCountryConfig(beConfig);
 validateCountryConfig(deConfig);
+validateCountryConfig(frConfig);
 
 /**
  * @param {string} countryCode

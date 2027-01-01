@@ -294,12 +294,16 @@
     "de-maria-hemelvaart": "Maria Hemelvaart",
     "de-reformatiedag": "Reformatiedag",
     "de-buss-und-bettag": "Buß- und Bettag",
-    "de-bevrijdingsdag-berlin": "Bevrijdingsdag (Berlijn, eenmalig)"
+    "de-bevrijdingsdag-berlin": "Bevrijdingsdag (Berlijn, eenmalig)",
+    "fr-victoire-1945": "Overwinningsdag 1945",
+    "fr-nationale-feestdag": "Nationale feestdag (14 juli)",
+    "fr-saint-etienne": "Sint-Stefanus (Elzas-Lotharingen)"
   },
   "countries": {
     "NL": "Nederland",
     "BE": "België",
-    "DE": "Duitsland"
+    "DE": "Duitsland",
+    "FR": "Frankrijk"
   },
   "regions": {
     "DR": "Drenthe",
@@ -329,7 +333,8 @@
     "SN": "Saksen",
     "ST": "Saksen-Anhalt",
     "SH": "Sleeswijk-Holstein",
-    "TH": "Thüringen"
+    "TH": "Thüringen",
+    "ALS": "Elzas-Lotharingen"
   },
   "statistics": {
     "title": "Statistieken",

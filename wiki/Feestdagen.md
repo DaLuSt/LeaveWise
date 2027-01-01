@@ -115,6 +115,18 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 10 feestdagen: 1 jan, **Sint-Brigiddag (eerste maandag in februari, of 1 feb zelf als dat een vrijdag is — sinds 2023)**, 17 mrt (Sint-Patrick), Paasmaandag (westers Pasen), **Mei (eerste maandag in mei)**, **Juni-bankholiday (eerste maandag in juni)**, **Augustus-bankholiday (eerste maandag in augustus)**, **Oktober-bankholiday (laatste maandag in oktober)**, 25 en 26 dec. **Goede Vrijdag is géén feestdag in Ierland.** Valuta: euro. Bron: Citizens Information.
 
+## IJsland (IS)
+
+16 officiële data volgens de IJslandse wet 88/1971: 1 jan, Witte Donderdag, Goede Vrijdag, Paaszondag en Paasmaandag, de eerste dag van de zomer (donderdag tussen 19 en 25 april), 1 mei, Hemelvaart, Pinksteren en Pinkstermaandag, 17 juni, de eerste maandag in augustus (Verslunarmannahelgi), 24, 25, 26 en 31 dec. **24 en 31 december zijn pas vanaf 13.00 uur vrij**; het date-only model markeert deze twee datums daarom als officiële feestdag maar niet standaard als volledige vrije dag. Je kunt ze in de instellingen wel als volledige vrije dag instellen. Geen weekend-substitutiedagen of regionale feestdagen. Valuta: IJslandse krona (ISK). Bron: [Alþingi – wet 88/1971](https://www.althingi.is/lagas/nuna/1971088.html).
+
+## Italië (IT)
+
+12 nationale feestdagen vanaf 2026: 1 jan, 6 jan, Paasmaandag (westers Pasen), 25 apr, 1 mei, 2 jun, 15 aug, **4 okt (Sint-Franciscus van Assisi, wet 151/2025)**, 1 nov, 8 dec, 25 en 26 dec. Vóór 2026 zijn het er 11; 4 oktober is dan nog geen nationale feestdag. Gemeente- en patroonsdagen, inclusief de speciale regel voor Zuid-Tirol, zijn niet hardcoded en kunnen als custom feestdag worden toegevoegd. Geen weekend-substitutiedagen. Valuta: euro. Bronnen: [wet 260/1949](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260) en [wet 151/2025](https://www.gazzettaufficiale.it/eli/id/2025/10/08/25G00151/sg).
+
+## Letland (LV)
+
+15 terugkerende officiële data: 1 jan, Goede Vrijdag, Paaszondag en Paasmaandag (westers Pasen), 1 mei (ook de Constitiente-dag), 4 mei, de tweede zondag in mei (Moedersdag), Pinksteren, 23 en 24 jun, 18 nov, 24, 25, 26 en 31 dec. **4 mei en 18 nov krijgen een vervangingsdag op de eerstvolgende werkdag als ze in het weekend vallen.** De afsluitdag van het nationale Lied- en Dansfestival is ook een officiële feestdag, maar de datum verschilt per editie en wordt niet hardcoded; voeg die toe als custom feestdag. Eenmalige feestdagen uit 2018 en 2023 zijn niet opgenomen. Geen regionale feestdagen. Valuta: euro. Bron: [Likumi.lv – Par svētku, atceres un atzīmējamām dienām](https://likumi.lv/ta/id/72608-par-svetku-atceres-un-atzimejamam-dienam).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#22 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#25 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

@@ -790,7 +790,14 @@
     "ro-unie": "Jour de l’Union des Principautés roumaines (24 janvier)",
     "ro-kinderdag": "Fête de l’enfance (1er juin)",
     "ro-sint-andreas": "Saint André (30 novembre)",
-    "ro-nationale-dag": "Fête nationale de la Roumanie (1er décembre)"
+    "ro-nationale-dag": "Fête nationale de la Roumanie (1er décembre)",
+    "sk-overwinning": "Victoire sur le fascisme (8 mai)",
+    "sk-snp": "Anniversaire de l’Insurrection nationale slovaque (29 août)",
+    "sk-grondwet": "Fête de la Constitution de la république slovaque (1er septembre)",
+    "sk-olv-zeven-smarten": "Notre-Dame des Sept Douleurs (15 septembre)",
+    "sk-tsjecho-slowakije": "Fête de l’État tchécoslovaque indépendant (28 octobre)",
+    "sk-vrijheid-democratie": "Lutte pour la liberté et la démocratie (17 novembre)",
+    "sk-kerstavond": "Veille de Noël (24 décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -819,7 +826,8 @@
     "NO": "Norvège",
     "PL": "Pologne",
     "PT": "Portugal",
-    "RO": "Roumanie"
+    "RO": "Roumanie",
+    "SK": "Slovaquie"
   },
   "regions": {
     "DR": "Drinthe",

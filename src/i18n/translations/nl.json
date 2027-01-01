@@ -64,7 +64,8 @@
     "previous": "Vorige",
     "next": "Volgende",
     "yes": "Ja",
-    "no": "Nee"
+    "no": "Nee",
+    "hours": "Uren"
   },
   "weekdays": {
     "monday": "maandag",
@@ -139,7 +140,9 @@
     "daysOff": "Vrije dagen",
     "requiredLeave": "Benodigde vakantiedagen",
     "existingBooking": "Bestaande boeking",
-    "rangePreview": "Periodevoorbeeld"
+    "rangePreview": "Periodevoorbeeld",
+    "bookMorning": "Ochtend vrij boeken",
+    "bookAfternoon": "Middag vrij boeken"
   },
   "calculator": {
     "title": "Vakantiecalculator",
@@ -269,7 +272,11 @@
     "importError": "Importeren mislukt: {message}",
     "settingsSaved": "Instellingen opgeslagen.",
     "disclaimer": "Een officiële feestdag is niet automatisch een vrije dag. De cao, arbeidsovereenkomst of het werkgeverbeleid bepaalt of je vrij bent. Deze planner geeft geen juridisch advies.",
-    "holidayOverrideHelp": "Bepaal per feestdag of het een vrije dag is voor jouw situatie."
+    "holidayOverrideHelp": "Bepaal per feestdag of het een vrije dag is voor jouw situatie.",
+    "workHours": "Werkuren",
+    "employerDays": "Employer-dagen",
+    "addEmployerDay": "Employer-dag toevoegen",
+    "employerDayHelp": "Vrije dagen die je werkgever heeft ingesteld (categorie employer)."
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",
@@ -424,7 +431,9 @@
     "desiredDaysPositive": "Het gewenste aantal dagen moet minimaal 1 zijn.",
     "budgetNegative": "Het tegoed kan niet negatief zijn.",
     "yearInvalid": "Voer een geldig jaar in.",
-    "holidayNameRequired": "Voer een naam in."
+    "holidayNameRequired": "Voer een naam in.",
+    "hoursPositive": "Voer een positief aantal uren in.",
+    "hoursSingleDay": "Uurbasis-verlof geldt per dag: kies één datum."
   },
   "privacy": {
     "link": "Privacy & security",

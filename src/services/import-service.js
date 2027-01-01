@@ -30,5 +30,14 @@ export function validateBookingInput(input) {
   } else if (compareDates(input.startDate, input.endDate) > 0) {
     errors.push('validation.endBeforeStart');
   }
+  if (input.hours !== undefined && input.hours !== null) {
+    if (!Number.isFinite(input.hours) || input.hours <= 0) {
+      errors.push('validation.hoursPositive');
+    } else if (input.startDate !== input.endDate) {
+      // Hour-based leave applies to a single day; multi-day ranges use the
+      // full/half-day model instead.
+      errors.push('validation.hoursSingleDay');
+    }
+  }
   return errors;
 }

@@ -134,3 +134,21 @@ describe('planning service - dashboard and recommendations', () => {
     expect(getDayInfo('2025-05-29', context).isNonWorkingHoliday).toBe(true);
   });
 });
+
+describe('planning service - hour-based leave and work hours', () => {
+  it('uses contracted work hours in the day context', () => {
+    const state = stateWith([]);
+    state.settings.workHours = { 5: 4 };
+    const context = buildContext(state, '2025-01-01', '2025-12-31');
+    expect(getDayInfo('2025-01-10', context).workHours).toBe(4); // Friday
+    expect(getDayInfo('2025-01-06', context).workHours).toBe(8); // Monday default
+  });
+
+  it('counts hour-based bookings as fractional planned leave', () => {
+    const state = stateWith([{ id: 'b1', startDate: '2025-01-06', endDate: '2025-01-06', hours: 3 }]);
+    expect(getPlannedLeaveDays(state)).toBe(0.375);
+    const balance = getLeaveBalance(state);
+    expect(balance.planned).toBe(0.375);
+    expect(balance.remaining).toBe(19.625);
+  });
+});

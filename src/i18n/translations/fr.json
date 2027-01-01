@@ -64,7 +64,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "hours": "Heures"
   },
   "weekdays": {
     "monday": "lundi",
@@ -139,7 +140,9 @@
     "daysOff": "Jours de congé",
     "requiredLeave": "Jours de congé requis",
     "existingBooking": "Réservation existante",
-    "rangePreview": "Aperçu de la période"
+    "rangePreview": "Aperçu de la période",
+    "bookMorning": "Réserver le matin",
+    "bookAfternoon": "Réserver l'après-midi"
   },
   "calculator": {
     "title": "Calculateur de congés",
@@ -269,7 +272,11 @@
     "resetDone": "Toutes les données ont été réinitialisées.",
     "settingsSaved": "Paramètres enregistrés.",
     "disclaimer": "Un jour férié officiel n'est pas automatiquement un jour de repos. La convention collective (CCT), le contrat de travail ou la politique de l'employeur détermine si vous êtes absent. Ce planificateur ne fournit pas de conseil juridique.",
-    "holidayOverrideHelp": "Choisissez pour chaque jour férié s'il est un jour de repos dans votre situation."
+    "holidayOverrideHelp": "Choisissez pour chaque jour férié s'il est un jour de repos dans votre situation.",
+    "workHours": "Heures de travail",
+    "employerDays": "Jours employeur",
+    "addEmployerDay": "Ajouter un jour employeur",
+    "employerDayHelp": "Jours de repos définis par votre employeur (catégorie EMPLOYER)."
   },
   "holidays": {
     "nieuwjaarsdag": "Jour de l'An",
@@ -424,7 +431,9 @@
     "desiredDaysPositive": "Le nombre de jours souhaité doit être au moins 1.",
     "budgetNegative": "Le budget ne peut pas être négatif.",
     "yearInvalid": "Saisissez une année valide.",
-    "holidayNameRequired": "Saisissez un nom."
+    "holidayNameRequired": "Saisissez un nom.",
+    "hoursPositive": "Saisissez un nombre d'heures positif.",
+    "hoursSingleDay": "Le congé à l'heure est par jour : choisissez une seule date."
   },
   "privacy": {
     "link": "Confidentialité et sécurité",

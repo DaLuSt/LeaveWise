@@ -67,7 +67,21 @@ export function resolveHolidaysForYear(countryCode, year, settings = {}) {
       isNonWorking: Boolean(holiday.isNonWorking),
     }));
 
-  return [...base, ...regionalResolved, ...custom];
+  // Employer-specific days off use the EMPLOYER category from the shared
+  // holiday schema; they behave like other configured non-working days.
+  const employer = (settings.employerHolidays || [])
+    .filter((holiday) => getYear(holiday.date) === year)
+    .map((holiday) => ({
+      countryCode,
+      category: 'EMPLOYER',
+      official: false,
+      regions: ['*'],
+      defaultNonWorking: Boolean(holiday.isNonWorking),
+      ...holiday,
+      isNonWorking: Boolean(holiday.isNonWorking),
+    }));
+
+  return [...base, ...regionalResolved, ...custom, ...employer];
 }
 
 /**
@@ -117,6 +131,7 @@ export function buildHolidaysByDate(countryCode, startISO, endISO, state) {
   const settings = {
     ...state.settings,
     customHolidays: state.customHolidays || [],
+    employerHolidays: state.employerHolidays || [],
   };
   const holidays = resolveHolidaysForRange(countryCode, startISO, endISO, settings);
   return indexHolidaysByDate(holidays);

@@ -41,6 +41,7 @@ export function syntheticContext({
   startDate = '2025-01-06',
   endDate = '2025-01-19',
   workingDays = [1, 2, 3, 4, 5],
+  workHoursByWeekday = null,
   holidays = [],
   bookings = [],
   customNonWorkingDays = [],
@@ -48,9 +49,10 @@ export function syntheticContext({
 } = {}) {
   return createDayContext({
     workingDays,
+    workHoursByWeekday,
     holidaysByDate: indexHolidaysByDate(holidays),
     customNonWorkingDays: new Set(customNonWorkingDays),
-    bookingsByDate: expandBookings(bookings),
+    bookingsByDate: expandBookings(bookings, { workHoursByWeekday }),
     recommendedDays: new Set(recommendedDays),
   });
 }

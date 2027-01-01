@@ -46,9 +46,13 @@ export function bookingPortion(type) {
  *
  * @typedef {Object} DayContext
  * @property {number[]} workingDays ISO weekdays the user works (1 = Monday).
+ * @property {Object<string, number>} [workHoursByWeekday] contracted hours per
+ *   ISO weekday; missing weekdays default to 8 hours on scheduled working days.
  * @property {Map<string, Object[]>} holidaysByDate resolved holidays per ISO date.
  * @property {Set<string>} customNonWorkingDays ISO dates marked as non-working.
- * @property {Map<string, {type: string}>} bookingsByDate booking portion per ISO date.
+ * @property {Map<string, {type: string, portion?: number, hours?: number|null}>} bookingsByDate
+ *   booking portion per ISO date (portion is in day units; hour-based bookings
+ *   are converted with the weekday's work hours).
  * @property {Set<string>} [recommendedDays] ISO dates recommended as leave.
  */
 
@@ -58,12 +62,27 @@ export function bookingPortion(type) {
  */
 export function createDayContext({
   workingDays = [1, 2, 3, 4, 5],
+  workHoursByWeekday = null,
   holidaysByDate = new Map(),
   customNonWorkingDays = new Set(),
   bookingsByDate = new Map(),
   recommendedDays = new Set(),
 } = {}) {
-  return { workingDays, holidaysByDate, customNonWorkingDays, bookingsByDate, recommendedDays };
+  return { workingDays, workHoursByWeekday, holidaysByDate, customNonWorkingDays, bookingsByDate, recommendedDays };
+}
+
+/**
+ * Contracted work hours for a date. Without an explicit schedule every
+ * scheduled working day defaults to 8 hours; non-working days have 0 hours
+ * (handled by getDayInfo).
+ * @param {string} iso
+ * @param {Object<string, number>|null} workHoursByWeekday
+ * @returns {number}
+ */
+export function workHoursForDate(iso, workHoursByWeekday) {
+  if (!workHoursByWeekday) return 8;
+  const value = workHoursByWeekday[getISOWeekday(iso)];
+  return value === undefined ? 8 : value;
 }
 
 /**
@@ -79,20 +98,44 @@ function mergeBookingTypes(existing, incoming) {
 
 /**
  * Expand bookings into a per-date map. Each date in a booking range receives
- * the booking's leave portion; overlapping bookings are merged.
- * @param {Array<{id?: string, startDate: string, endDate: string, type?: string}>} bookings
- * @returns {Map<string, {type: string, bookingId?: string}>}
+ * the booking's leave portion (in day units); overlapping bookings are merged.
+ * Bookings with an explicit `hours` value use hour-based leave: the hours are
+ * converted to a day portion with the weekday's contracted work hours and
+ * added up on the same date (capped at a full day). Type-based bookings keep
+ * the legacy merge rules (identical halves do not add leave, complementary
+ * halves combine into a full day, a full day always wins).
+ * @param {Array<{id?: string, startDate: string, endDate: string, type?: string, hours?: number|null}>} bookings
+ * @param {Object} [options] {workHoursByWeekday?: Object<string, number>}
+ * @returns {Map<string, {type: string, portion: number, hours: number|null, bookingId?: string}>}
  */
-export function expandBookings(bookings) {
+export function expandBookings(bookings, { workHoursByWeekday = null } = {}) {
   const map = new Map();
   for (const booking of bookings) {
     const type = booking.type || BookingType.FULL;
+    const hasHours = booking.hours !== undefined && booking.hours !== null;
     for (const date of eachDayInRange(booking.startDate, booking.endDate)) {
+      const workHours = workHoursForDate(date, workHoursByWeekday);
+      const hours = hasHours ? booking.hours : bookingPortion(type) * workHours;
+      const portion = workHours > 0 ? Math.min(1, hours / workHours) : 0;
       const existing = map.get(date);
-      map.set(date, {
-        type: existing ? mergeBookingTypes(existing.type, type) : type,
-        bookingId: booking.id || existing?.bookingId,
-      });
+      if (!existing) {
+        map.set(date, { type, portion, hours: hasHours ? hours : null, bookingId: booking.id });
+      } else if (!hasHours && existing.hours === null) {
+        const mergedType = mergeBookingTypes(existing.type, type);
+        map.set(date, {
+          type: mergedType,
+          portion: bookingPortion(mergedType),
+          hours: null,
+          bookingId: booking.id || existing.bookingId,
+        });
+      } else {
+        map.set(date, {
+          type: BookingType.FULL,
+          portion: Math.min(1, existing.portion + portion),
+          hours: null,
+          bookingId: booking.id || existing.bookingId,
+        });
+      }
     }
   }
   return map;
@@ -113,7 +156,9 @@ export function getDayInfo(iso, context) {
   const holidayNonWorking = holidays.some((h) => h.isNonWorking);
   const custom = context.customNonWorkingDays.has(iso);
   const booking = context.bookingsByDate.get(iso) || null;
-  const bookedPortion = booking ? bookingPortion(booking.type) : 0;
+  const bookedPortion = booking ? (booking.portion ?? bookingPortion(booking.type)) : 0;
+  const workHours = isScheduledWorkingDay ? workHoursForDate(iso, context.workHoursByWeekday) : 0;
+  const bookedHours = bookedPortion * workHours;
   const recommended = context.recommendedDays.has(iso);
 
   // A day is free when it is not a scheduled working day for this user, or
@@ -121,9 +166,11 @@ export function getDayInfo(iso, context) {
   const isFree = !isScheduledWorkingDay || holidayNonWorking || custom || bookedPortion >= 1;
 
   // Leave required to make this date fully free. Only scheduled working days
-  // can consume leave; holidays/weekends/custom days never do.
+  // can consume leave; holidays/weekends/custom days never do. Hour-based
+  // leave is computed in hours and expressed in day units as a fraction.
   const leaveBase = isScheduledWorkingDay && !holidayNonWorking && !custom ? 1 : 0;
-  const leaveRequired = Math.max(0, leaveBase - bookedPortion);
+  const leaveRequiredHours = leaveBase ? Math.max(0, workHours - bookedHours) : 0;
+  const leaveRequired = workHours > 0 ? leaveRequiredHours / workHours : 0;
   // Leave actually consumed by the existing booking on this date.
   const bookedLeaveUsed = Math.min(bookedPortion, leaveBase);
 
@@ -157,6 +204,9 @@ export function getDayInfo(iso, context) {
     booking,
     bookedPortion,
     bookedLeaveUsed,
+    workHours,
+    bookedHours,
+    leaveRequiredHours,
     isRecommended: recommended,
     isFree,
     leaveRequired,
@@ -198,8 +248,10 @@ export function analyzePeriod(startISO, endISO, context) {
   let customNonWorkingDays = 0;
   let bookedDays = 0;
   let bookedLeaveValue = 0;
+  let bookedLeaveHours = 0;
   let scheduledWorkingDays = 0;
   let additionalLeaveDays = 0;
+  let additionalLeaveHours = 0;
   const holidaysInPeriod = [];
 
   for (const date of dates) {
@@ -213,8 +265,10 @@ export function analyzePeriod(startISO, endISO, context) {
       bookedDays += 1;
     }
     bookedLeaveValue += info.bookedLeaveUsed;
+    bookedLeaveHours += info.bookedLeaveUsed * info.workHours;
     if (info.isScheduledWorkingDay) scheduledWorkingDays += 1;
     additionalLeaveDays += info.leaveRequired;
+    additionalLeaveHours += info.leaveRequiredHours;
   }
 
   const totalDays = dates.length;
@@ -228,8 +282,10 @@ export function analyzePeriod(startISO, endISO, context) {
     customNonWorkingDays,
     bookedDays,
     bookedLeaveValue,
+    bookedLeaveHours,
     scheduledWorkingDays,
     additionalLeaveDays,
+    additionalLeaveHours,
     holidaysInPeriod,
     // Once the additional leave is booked, every day in the period is free.
     daysOffAfterBooking: totalDays,

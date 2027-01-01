@@ -14,7 +14,8 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 - Interactieve jaarkalender met boekingen en filters
 - Vakantiecalculator (gewenste dagen of beschikbaar tegoed)
 - Aanbevelingen: langste periodes, efficiëntier en jaarplanning — altijd met uitleg
-- Instellingen voor werkweek, feestdagbeleid en databeheer (JSON/CSV/iCalendar)
+- Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, employer-vrije dagen en databeheer (JSON/CSV/iCalendar)
+- Halve-dag- en uurbasis-verlofboekingen direct vanuit de kalender
 
 ## Toegankelijkheid
 

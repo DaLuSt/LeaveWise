@@ -179,3 +179,80 @@ describe('settings interactions', () => {
     expect(ctx.state.settings.liberationDayPolicy.type).toBe('NEVER');
   });
 });
+
+describe('issue #4: half-day quick actions and hour/employer settings', () => {
+  it('creates half-day bookings from the calendar quick actions', () => {
+    calendar.render(ctx);
+    calendar.actions['calendar-select-day'](ctx, { date: '2025-05-29' });
+    calendar.actions['calendar-book-half'](ctx, { type: 'HALF_AM' });
+    expect(ctx.state.bookings).toHaveLength(1);
+    expect(ctx.state.bookings[0].type).toBe('HALF_AM');
+    expect(ctx.state.bookings[0].startDate).toBe('2025-05-29');
+    expect(ctx.state.bookings[0].endDate).toBe('2025-05-29');
+  });
+
+  it('combines complementary half days, edits and removes bookings', async () => {
+    const { expandBookings } = await import('../../src/engine/working-day-engine.js');
+    calendar.render(ctx);
+    calendar.actions['calendar-select-day'](ctx, { date: '2025-05-29' });
+    calendar.actions['calendar-book-half'](ctx, { type: 'HALF_AM' });
+    calendar.actions['calendar-book-half'](ctx, { type: 'HALF_PM' });
+    expect(ctx.state.bookings).toHaveLength(2);
+    expect(expandBookings(ctx.state.bookings).get('2025-05-29').portion).toBe(1);
+
+    const id = ctx.state.bookings[0].id;
+    calendar.actions['calendar-edit-booking'](ctx, { id });
+    expect(ctx.ui.calendar.bookingDraft.type).toBe('HALF_AM');
+    calendar.actions['calendar-remove-booking'](ctx, { id });
+    expect(ctx.state.bookings).toHaveLength(1);
+  });
+
+  it('renders half-day quick actions only when no booking exists', () => {
+    calendar.render(ctx);
+    ctx.ui.calendar.selectedDate = '2025-05-29';
+    expect(calendar.render(ctx)).toContain('calendar-book-half');
+    ctx.state = {
+      ...ctx.state,
+      bookings: [{ id: 'b1', startDate: '2025-05-29', endDate: '2025-05-29', type: 'FULL' }],
+    };
+    expect(calendar.render(ctx)).not.toContain('calendar-book-half');
+  });
+
+  it('renders the booking form with an hours field', () => {
+    calendar.render(ctx);
+    calendar.actions['calendar-select-day'](ctx, { date: '2025-05-29' });
+    calendar.actions['calendar-add-booking'](ctx);
+    expect(calendar.render(ctx)).toContain('name="hours"');
+  });
+
+  it('updates work hours per weekday in settings', () => {
+    settings.render(ctx);
+    settings.changes['settings-work-hours'](ctx, { day: '5' }, null, { value: '6' });
+    expect(ctx.state.settings.workHours[5]).toBe(6);
+  });
+
+  it('rejects negative work hours with a linked error field', () => {
+    settings.render(ctx);
+    settings.changes['settings-work-hours'](ctx, { day: '5' }, null, { value: '-2' });
+    expect(ctx.ui.settings.error).toBe('validation.negativeNumber');
+    expect(ctx.ui.settings.errorField).toBe('settings-work-hours');
+    const html = settings.render(ctx);
+    expect(html).toContain('id="settings-error"');
+    expect(html).toMatch(/data-change="settings-work-hours"[^>]*aria-describedby="settings-error"/);
+  });
+
+  it('renders the employer days section and work hour inputs', () => {
+    const html = settings.render(ctx);
+    expect(html).toContain('data-form="employer-holiday"');
+    expect(html).toContain('data-change="settings-work-hours"');
+  });
+
+  it('removes employer days from the settings UI', async () => {
+    const { addEmployerHoliday } = await import('../../src/app/state.js');
+    ctx.updateState((state) => addEmployerHoliday(state, { id: 'emp1', date: '2025-03-14', name: 'Bedags' }));
+    expect(ctx.state.employerHolidays).toHaveLength(1);
+    settings.render(ctx);
+    settings.actions['settings-remove-employer-day'](ctx, { id: 'emp1' });
+    expect(ctx.state.employerHolidays).toHaveLength(0);
+  });
+});

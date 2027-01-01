@@ -90,3 +90,31 @@ describe('holiday-engine', () => {
     expect(() => resolveHolidaysForYear('PT', 2025, {})).toThrow(/Unsupported country/);
   });
 });
+
+describe('employer-specific days (issue #4)', () => {
+  it('resolves employer days with the EMPLOYER category', () => {
+    const holidays = resolveHolidaysForYear('NL', 2025, {
+      employerHolidays: [{ id: 'emp1', date: '2025-03-14', name: 'Bedags', isNonWorking: true }],
+    });
+    const employer = holidays.find((holiday) => holiday.id === 'emp1');
+    expect(employer).toBeDefined();
+    expect(employer.category).toBe('EMPLOYER');
+    expect(employer.isNonWorking).toBe(true);
+    expect(employer.official).toBe(false);
+  });
+
+  it('ignores employer days outside the requested year', () => {
+    const holidays = resolveHolidaysForYear('NL', 2025, {
+      employerHolidays: [{ id: 'emp1', date: '2026-03-14', name: 'Bedags', isNonWorking: true }],
+    });
+    expect(holidays.some((holiday) => holiday.id === 'emp1')).toBe(false);
+  });
+
+  it('marks employer days as non-working in the date index', () => {
+    const holidays = resolveHolidaysForYear('NL', 2025, {
+      employerHolidays: [{ id: 'emp1', date: '2025-03-14', name: 'Bedags', isNonWorking: true }],
+    });
+    const byDate = indexHolidaysByDate(holidays);
+    expect(isNonWorkingHoliday('2025-03-14', byDate)).toBe(true);
+  });
+});

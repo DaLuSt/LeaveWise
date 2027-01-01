@@ -11,7 +11,7 @@
  * This file is served from the repository root (also on GitHub Pages) so the
  * worker scope covers the whole app, including repository subpaths.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE_NAME = 'vakantieplanner-' + VERSION;
 const SCOPE = self.registration.scope;
 

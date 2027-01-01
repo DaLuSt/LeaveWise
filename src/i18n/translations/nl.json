@@ -299,7 +299,8 @@
     "themeMountain": "Berg",
     "themeRandom": "Verrassing (willekeurig)",
     "searchCountries": "Zoek land of landcode",
-    "noCountryResults": "Geen landen gevonden."
+    "noCountryResults": "Geen landen gevonden.",
+    "themeSeasonal": "Seizoen (automatisch)"
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",

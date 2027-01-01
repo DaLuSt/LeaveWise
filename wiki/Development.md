@@ -27,7 +27,7 @@ De interface-taal en het land kunnen met de site-link mee (`?lang=…&country=�
 
 ## Thema's
 
-Naast Licht, Donker en Systeem zijn er vier vakantie-thema's (`src/app/theme-palettes.js`): **Sneeuw**, **Strand**, **Berg** en **Verrassing** (willekeurig gekozen uit drie handgekozen palettes: zonsondergang, tropen en lavendel-dusk). Een palette overschrijft een subset van de design tokens; het overige erft het lichte thema. Alle palettes worden op WCAG 2.2 AA contrast getest (`tests/app/contrast.test.js`), en de willekeurige palette wordt gememoïseerd zodat re-renders niet flikkeren.
+Naast Licht, Donker en Systeem zijn er vier vakantie-thema's (`src/app/theme-palettes.js`): **Sneeuw**, **Strand**, **Berg** en **Verrassing** (willekeurig gekozen uit drie handgekozen palettes: zonsondergang, tropen en lavendel-dusk). **Seizoen** is het standaardthema voor nieuwe states en wisselt automatisch: winter = sneeuw, lente = licht, zomer = strand en herfst = berg. Bestaande opgeslagen thema-keuzes worden niet overschreven; kies zelf Seizoen als je die automatische mapping wilt gebruiken. De seizoenbepalingen gebruiken de ISO-kalenderdatum en worden bij initialisatie en renderen toegepast. Een palette overschrijft een subset van de design tokens; het overige erft het lichte thema. Alle palettes worden op WCAG 2.2 AA contrast getest (`tests/app/contrast.test.js`), en de willekeurige palette wordt gememoïseerd zodat re-renders niet flikkeren.
 
 ## Export
 

@@ -6,7 +6,7 @@
 export const APPLICATION_CONFIG = Object.freeze({
   defaultCountryCode: 'NL',
   defaultLanguage: 'nl',
-  defaultTheme: 'system',
+  defaultTheme: 'seasonal',
   // Planning assumption: statutory minimum for a full-time 5-day week (4x
   // weekly working days = 20 days). Users should enter their own allowance.
   defaultAnnualLeaveAllowance: 20,

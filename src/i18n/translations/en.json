@@ -299,7 +299,8 @@
     "themeMountain": "Mountain",
     "themeRandom": "Surprise (random)",
     "searchCountries": "Search for a country or country code",
-    "noCountryResults": "No countries found."
+    "noCountryResults": "No countries found.",
+    "themeSeasonal": "Season (automatic)"
   },
   "holidays": {
     "nieuwjaarsdag": "New Year's Day",

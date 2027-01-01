@@ -183,6 +183,14 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 Bronnen: [BJ – gesetzliche Feiertage](https://www.bj.admin.ch/dam/de/sd-web/MW4dthCLc4Nv/kant-feiertage.pdf), [SECO – Feiertage Schweiz (12.12.2024)](https://www.seco.admin.ch/dam/de/sd-web/x5LtHPJdNis5/Anhang-Feiertage-Schweiz-Auszug-ArG-ArGV2-p0-db-2-2000), [ch.ch – Feiertage](https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/) en de kantonale pagina’s van [Genève](https://www.ge.ch/vacances-scolaires-jours-feries/jours-feries-officiels), [Vaud](https://www.vd.ch/formation/jours-feries-et-vacances-scolaires/jours-feries-et-vacances-scolaires-2026), [Glarus](https://www.gl.ch/portrait/naefelser-fahrt.html/207) en [Neuchâtel](https://www.ne.ch/themes/economie-et-emploi/jours-feries-officiels).
 
+## Liechtenstein (LI)
+
+13 wettelijke feestdagen volgens de [LLV](https://www.llv.li/de/landesverwaltung/amt-fuer-volkswirtschaft/arbeitssicherheit/arbeits-und-ruhezeiten): 1 jan, 6 jan, Paasmaandag, 1 mei, Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 8 sep, 1 nov, 8 dec, 25 en 26 dec. Mobiele dagen volgen het westerse paasalgoritme; Pasen en Pinksteren vallen op een zondag en worden niet apart toegevoegd.
+
+- **Vijf bankfeiertage** zijn opgenomen maar staan standaard op “werkdag”: 2 jan (Berchtoldstag), Fasnachtsdienstag (Paaszondag − 47 dagen), Goede Vrijdag, 24 dec en 31 dec. Schakel ze alleen in als ze voor jouw organisatie gelden.
+- **Twee cao-afhankelijke dagen** zijn ook opgenomen als officiële maar niet-standaard vrije dagen: 2 feb (Maria Lichtmess) en 19 mrt (Josefstag). Ze worden alleen als vrije dag geteld nadat je ze in de instellingen hebt aangevinkt.
+- Geen regionale feestdagen of automatische substitutedagen. Valuta: Zwitserse frank (CHF). Bankdata: [LLB – Holidays and bank holidays](https://llb.li/en/contact/bank-holidays).
+
 ## Andere landen
 
-Het resterende land-issue met een onderzocht startpunt is [Liechtenstein (#37)](https://github.com/DaLuSt/LeaveWise/issues/37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Alle land-issues uit de roadmap zijn geïmplementeerd.

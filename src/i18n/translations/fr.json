@@ -827,7 +827,13 @@
     "ch-plebiscite": "Commemoration du plébiscite jurassien (23 juin)",
     "ch-sint-pieter-paul": "Saint-Pierre et Saint-Paul (29 juin)",
     "ch-mauritius": "Saint-Maurice (22 septembre; uniquement Appenzell Rhodes-Intérieures)",
-    "ch-2-augustus": "2 août (jour de remplacement à Genève si le 1er août tombe un dimanche)"
+    "ch-2-augustus": "2 août (jour de remplacement à Genève si le 1er août tombe un dimanche)",
+    "li-berchtoldstag": "Saint-Berchtold (2 janvier ; jour férié bancaire)",
+    "li-lichtmess": "Chandeleur (2 février ; selon convention collective)",
+    "li-fasnachtsdienstag": "Mardi gras (47 jours avant Pâques ; jour férié bancaire)",
+    "li-maria-geburt": "Nativité de Notre-Dame (8 septembre)",
+    "li-kerstavond": "Veille de Noël (24 décembre ; jour férié bancaire)",
+    "li-silvester": "Saint-Sylvestre (31 décembre ; jour férié bancaire)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -860,7 +866,8 @@
     "SK": "Slovaquie",
     "SI": "Slovénie",
     "SE": "Suède",
-    "CH": "Suisse"
+    "CH": "Suisse",
+    "LI": "Liechtenstein"
   },
   "regions": {
     "DR": "Drinthe",

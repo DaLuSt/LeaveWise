@@ -827,7 +827,13 @@
     "ch-plebiscite": "Conmemoración del plebiscito de Jura (23 de junio)",
     "ch-sint-pieter-paul": "San Pedro y San Pablo (29 de junio)",
     "ch-mauritius": "Día de San Mauricio (22 de septiembre; solo Appenzell Rodas Internas)",
-    "ch-2-augustus": "2 de agosto (día sustitutivo en Ginebra si el 1 de agosto cae en domingo)"
+    "ch-2-augustus": "2 de agosto (día sustitutivo en Ginebra si el 1 de agosto cae en domingo)",
+    "li-berchtoldstag": "Día de Berchtold (2 de enero; festivo bancario)",
+    "li-lichtmess": "Candelaria (2 de febrero; según convenio colectivo)",
+    "li-fasnachtsdienstag": "Martes de carnaval (47 días antes de Pascua; festivo bancario)",
+    "li-maria-geburt": "Natividad de Nuestra Señora (8 de septiembre)",
+    "li-kerstavond": "Nochebuena (24 de diciembre; festivo bancario)",
+    "li-silvester": "Fin de año (31 de diciembre; festivo bancario)"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -860,7 +866,8 @@
     "SK": "Eslovaquia",
     "SI": "Eslovenia",
     "SE": "Suecia",
-    "CH": "Suiza"
+    "CH": "Suiza",
+    "LI": "Liechtenstein"
   },
   "regions": {
     "DR": "Drente",

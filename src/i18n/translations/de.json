@@ -827,7 +827,13 @@
     "ch-plebiscite": "Gedenktag des Jurassischen Plebiszits (23. Juni)",
     "ch-sint-pieter-paul": "Peter und Paul (29. Juni)",
     "ch-mauritius": "Mauritiustag (22. September; nur Innerrhoden)",
-    "ch-2-augustus": "2. August (Ersatztag in Genf, wenn der 1. August auf einen Sonntag fällt)"
+    "ch-2-augustus": "2. August (Ersatztag in Genf, wenn der 1. August auf einen Sonntag fällt)",
+    "li-berchtoldstag": "Berchtoldstag (2. Januar; Bankfeiertag)",
+    "li-lichtmess": "Maria Lichtmess (2. Februar; Gesamtarbeitsvertrag)",
+    "li-fasnachtsdienstag": "Fasnachtsdienstag (47 Tage vor Ostern; Bankfeiertag)",
+    "li-maria-geburt": "Maria Geburt (8. September)",
+    "li-kerstavond": "Heiliger Abend (24. Dezember; Bankfeiertag)",
+    "li-silvester": "Silvester (31. Dezember; Bankfeiertag)"
   },
   "countries": {
     "NL": "Niederlande",
@@ -860,7 +866,8 @@
     "SK": "Slowakei",
     "SI": "Slowenien",
     "SE": "Schweden",
-    "CH": "Schweiz"
+    "CH": "Schweiz",
+    "LI": "Liechtenstein"
   },
   "regions": {
     "DR": "Drenthe",

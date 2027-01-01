@@ -393,7 +393,15 @@
     "cz-staatlikheid": "Día de la Estatalidad Checa",
     "cz-onafhankelijkheid": "Día de la Independencia",
     "cz-vrijheid-democratie": "Día de la Lucha por la Libertad y la Democracia",
-    "cz-kerstavond": "Nochebuena"
+    "cz-kerstavond": "Nochebuena",
+    "dk-skaertorsdag": "Jueves Santo",
+    "ee-iseseisvuspaev": "Día de la Independencia de Estonia",
+    "ee-overwinning": "Día de la Victoria",
+    "ee-midsommar": "Día del solsticio de verano (Jaanipäev)",
+    "ee-onafhankelijkheid": "Día de la Restauración de la Independencia",
+    "ee-kerstavond": "Nochebuena",
+    "fi-midsommar": "Día del solsticio de verano",
+    "fi-onafhankelijkheid": "Día de la Independencia de Finlandia"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -406,7 +414,10 @@
     "BG": "Bulgaria",
     "HR": "Croacia",
     "CY": "Chipre",
-    "CZ": "Chequia"
+    "CZ": "Chequia",
+    "DK": "Dinamarca",
+    "EE": "Estonia",
+    "FI": "Finlandia"
   },
   "regions": {
     "DR": "Drente",

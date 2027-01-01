@@ -91,6 +91,18 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 13 landelijke vrije dagen volgens wet 245/2000 Sb. (státní svátky en ostatní svátky): 1 jan, Goede Vrijdag en Paasmaandag (westers Pasen), 1 mei, 8 mei (Overwinningsdag), 5 jul (Cyrillus en Methodius), 6 jul (Jan Hus), 28 sep (Tsjechische Staatelijkheid), 28 okt (Onafhankelijkheid), 17 nov (Vrijheid en Democratie), 24, 25 en 26 dec. **Významné dny** (gedenkdagen) zijn géén vrije dagen. Valuta: Tsjechische kroon (CZK).
 
+## Denemarken (DK)
+
+10 wettelijke feestdagen (helligdage): 1 jan, Witte Donderdag, Goede Vrijdag, Pasen en Paasmaandag (westers Pasen), Hemelvaart, Pinksteren en Pinkstermaandag, 25 en 26 dec. **Store Bededag is afgeschaft sinds 2024**; 1 mei en 5 juni (Grondwetdag) zijn vlagdagen, geen helligdage. Valuta: Deense kroon (DKK). Bron: [danmarkshelligdage.dk](https://danmarkshelligdage.dk/en/) / retsinformation.
+
+## Estland (EE)
+
+12 wettelijke vrije dagen (riigipühad) volgens de Pühade ja tähtpäevade seadus: 1 jan, 24 feb (Onafhankelijkheidsdag), Goede Vrijdag, Pasen (zondag), 1 mei, Pinksteren (zondag), 23 jun (Overwinningsdag), 24 jun (Midsommar), 20 aug (Herstel van de Onafhankelijkheid), 24, 25 en 26 dec. **Geen Paasmaandag of Pinkstermaandag.** De werkdag voor Nieuwjaar, Onafhankelijkheidsdag, Overwinningsdag en Kerstavond is 3 uur korter (niet gemodelleerd). Valuta: euro. Bron: [riigikantselei.ee](https://riigikantselei.ee/riiklikud-sumbolid-preemiad-ja-tahtpaevad/puhad-ja-tahtpaevad/riigipuhad).
+
+## Finland (FI)
+
+13 officiële feestdagen: 1 jan, 6 jan (Driekoningen), Goede Vrijdag, Pasen en Paasmaandag, 1 mei, Hemelvaart, Pinksteren (zondag), **Midsommar (zaterdag tussen 20 en 26 juni)**, **Allerheiligen (zaterdag tussen 31 okt en 6 nov)**, 6 dec (Onafhankelijkheid), 25 en 26 dec. **Kerstavond en Midsommeraand zijn de facto vrije dagen, geen officiële feestdagen.** Valuta: euro.
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#16 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#19 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

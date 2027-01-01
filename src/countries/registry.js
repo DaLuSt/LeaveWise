@@ -37,6 +37,12 @@ import { cyConfig } from './cy/config.js';
 import { getCypriotHolidaysForYear } from './cy/holidays.js';
 import { czConfig } from './cz/config.js';
 import { getCzechHolidaysForYear } from './cz/holidays.js';
+import { dkConfig } from './dk/config.js';
+import { getDanishHolidaysForYear } from './dk/holidays.js';
+import { eeConfig } from './ee/config.js';
+import { getEstonianHolidaysForYear } from './ee/holidays.js';
+import { fiConfig } from './fi/config.js';
+import { getFinnishHolidaysForYear } from './fi/holidays.js';
 
 const registry = {
   NL: {
@@ -188,6 +194,42 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  DK: {
+    config: dkConfig,
+    getHolidays: (year) => {
+      const holidays = getDanishHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'DK');
+      return holidays;
+    },
+    // Denmark has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  EE: {
+    config: eeConfig,
+    getHolidays: (year) => {
+      const holidays = getEstonianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'EE');
+      return holidays;
+    },
+    // Estonia has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  FI: {
+    config: fiConfig,
+    getHolidays: (year) => {
+      const holidays = getFinnishHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'FI');
+      return holidays;
+    },
+    // Finland has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -201,6 +243,9 @@ validateCountryConfig(bgConfig);
 validateCountryConfig(hrConfig);
 validateCountryConfig(cyConfig);
 validateCountryConfig(czConfig);
+validateCountryConfig(dkConfig);
+validateCountryConfig(eeConfig);
+validateCountryConfig(fiConfig);
 
 /**
  * @param {string} countryCode

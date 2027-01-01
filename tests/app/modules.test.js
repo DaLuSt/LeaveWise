@@ -75,6 +75,7 @@ describe('application modules', () => {
       await import('../../src/components/vacation-calculator.js'),
       await import('../../src/components/recommendations.js'),
       await import('../../src/components/settings.js'),
+      await import('../../src/components/privacy.js'),
     ];
     for (const code of Object.keys(translations)) {
       translator.setLanguage(code);

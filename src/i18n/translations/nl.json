@@ -419,5 +419,18 @@
     "budgetNegative": "Het tegoed kan niet negatief zijn.",
     "yearInvalid": "Voer een geldig jaar in.",
     "holidayNameRequired": "Voer een naam in."
+  },
+  "privacy": {
+    "link": "Privacy & security",
+    "title": "Privacy en security",
+    "intro": "De Vakantieplanner is een statische webapp zonder backend, accounts, analytics of tracking. Je gegevens worden alleen in je eigen browser opgeslagen.",
+    "storedTitle": "Wat wordt lokaal opgeslagen?",
+    "storedText": "In de LocalStorage van je browser staan je instellingen (taal, land, jaar, thema, vakantietegoed en werkweek), je vakantieboekingen (datums, type en een optionele notitie), custom feestdagen en vrije dagen, en afgewezen aanbevelingen.",
+    "persistenceTitle": "Bewaren tussen bezoeken",
+    "persistenceText": "Je gegevens blijven bewaard als je de site later weer opent in dezelfde browser. Er is geen synchronisatie tussen apparaten: een andere browser of het wissen van browsergegevens betekent dat je gegevens daar niet beschikbaar zijn. Maak via Instellingen een JSON-backup om je gegevens te exporteren of naar een ander apparaat over te zetten.",
+    "personalDataTitle": "Persoonsgegevens",
+    "personalDataText": "Er worden geen persoonsgegevens naar servers of derde partijen verzonden. Wat je zelf invoert — inclusief een optionele notitie bij een boeking — blijft uitsluitend lokaal in jouw browser. De app gebruikt geen cookies, analytics of trackingpixels.",
+    "securityTitle": "Security",
+    "securityText": "De app laadt alleen zijn eigen statische bestanden van de hosting (GitHub Pages) en rekent daarna volledig offline in je browser. Er zijn geen API-sleutels of externe diensten bij betrokken. Bestanden download je alleen via de ingebouwde exportfunctie in Instellingen."
   }
 }

@@ -419,5 +419,18 @@
     "budgetNegative": "Das Budget darf nicht negativ sein.",
     "yearInvalid": "Geben Sie ein gültiges Jahr ein.",
     "holidayNameRequired": "Geben Sie einen Namen ein."
+  },
+  "privacy": {
+    "link": "Datenschutz und Sicherheit",
+    "title": "Datenschutz und Sicherheit",
+    "intro": "Der Urlaubsplaner ist eine statische Web-App ohne Backend, Konten, Analytics oder Tracking. Ihre Daten werden nur in Ihrem eigenen Browser gespeichert.",
+    "storedTitle": "Was wird lokal gespeichert?",
+    "storedText": "Der LocalStorage Ihres Browsers enthält Ihre Einstellungen (Sprache, Land, Jahr, Design, Urlaubsanspruch und Arbeitswoche), Ihre Urlaubsbuchungen (Datum, Art und optionale Notiz), individuelle Feiertage und freie Tage sowie abgelehnte Empfehlungen.",
+    "persistenceTitle": "Speicherung zwischen Besuchen",
+    "persistenceText": "Ihre Daten bleiben erhalten, wenn Sie die Seite später im selben Browser wieder öffnen. Es gibt keine Synchronisation zwischen Geräten: ein anderer Browser oder gelöschte Browserdaten bedeutet, dass Ihre Daten dort nicht verfügbar sind. Erstellen Sie in den Einstellungen eine JSON-Sicherung, um Ihre Daten zu exportieren oder auf ein anderes Gerät zu übertragen.",
+    "personalDataTitle": "Personenbezogene Daten",
+    "personalDataText": "Es werden keine personenbezogenen Daten an Server oder Dritte übertragen. Was Sie selbst eingeben — einschließlich einer optionalen Buchungsnotiz — bleibt ausschließlich lokal in Ihrem Browser. Die App verwendet keine Cookies, Analytics oder Tracking-Pixel.",
+    "securityTitle": "Sicherheit",
+    "securityText": "Die App lädt nur ihre eigenen statischen Dateien vom Hosting (GitHub Pages) und rechnet danach vollständig offline in Ihrem Browser. Es werden keine API-Schlüssel oder externen Dienste verwendet. Dateien werden nur über die integrierte Exportfunktion in den Einstellungen heruntergeladen."
   }
 }

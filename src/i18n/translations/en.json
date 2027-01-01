@@ -419,5 +419,18 @@
     "budgetNegative": "The budget cannot be negative.",
     "yearInvalid": "Enter a valid year.",
     "holidayNameRequired": "Enter a name."
+  },
+  "privacy": {
+    "link": "Privacy & security",
+    "title": "Privacy and security",
+    "intro": "The Vacation Planner is a static web app with no backend, accounts, analytics or tracking. Your data is stored only in your own browser.",
+    "storedTitle": "What is stored locally?",
+    "storedText": "Your browser's LocalStorage contains your settings (language, country, year, theme, leave allowance and working week), your vacation bookings (dates, type and an optional note), custom holidays and days off, and rejected recommendations.",
+    "persistenceTitle": "Kept between visits",
+    "persistenceText": "Your data is kept when you reopen the site in the same browser. There is no synchronisation between devices: a different browser or cleared browser data means your data is not available there. Create a JSON backup in Settings to export your data or move it to another device.",
+    "personalDataTitle": "Personal data",
+    "personalDataText": "No personal data is sent to servers or third parties. What you enter yourself — including an optional booking note — stays exclusively local in your browser. The app uses no cookies, analytics or tracking pixels.",
+    "securityTitle": "Security",
+    "securityText": "The app only loads its own static files from the hosting (GitHub Pages) and then calculates entirely offline in your browser. No API keys or external services are involved. Files are only downloaded through the built-in export function in Settings."
   }
 }

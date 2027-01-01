@@ -419,5 +419,18 @@
     "budgetNegative": "Le budget ne peut pas être négatif.",
     "yearInvalid": "Saisissez une année valide.",
     "holidayNameRequired": "Saisissez un nom."
+  },
+  "privacy": {
+    "link": "Confidentialité et sécurité",
+    "title": "Confidentialité et sécurité",
+    "intro": "Le planificateur de congés est une application web statique sans backend, comptes, analytics ni tracking. Vos données sont stockées uniquement dans votre propre navigateur.",
+    "storedTitle": "Que stocke-t-on localement ?",
+    "storedText": "Le LocalStorage de votre navigateur contient vos paramètres (langue, pays, année, thème, quota de congés et semaine de travail), vos réservations de congés (dates, type et note facultative), les jours fériés et jours de repos personnalisés, et les recommandations rejetées.",
+    "persistenceTitle": "Conservation entre les visites",
+    "persistenceText": "Vos données sont conservées si vous rouvrez le site dans le même navigateur. Il n'y a pas de synchronisation entre appareils : un autre navigateur ou l'effacement des données du navigateur signifie que vos données n'y sont pas disponibles. Créez une sauvegarde JSON dans les Paramètres pour exporter vos données ou les transférer.",
+    "personalDataTitle": "Données personnelles",
+    "personalDataText": "Aucune donnée personnelle n'est envoyée à des serveurs ou à des tiers. Ce que vous saisissez vous-même — y compris une note facultative de réservation — reste exclusivement local dans votre navigateur. L'application n'utilise ni cookies, ni analytics, ni pixels de tracking.",
+    "securityTitle": "Sécurité",
+    "securityText": "L'application ne charge que ses propres fichiers statiques depuis l'hébergeur (GitHub Pages), puis calcule entièrement hors ligne dans votre navigateur. Aucune clé API ni service externe n'est impliqué. Les fichiers ne sont téléchargés que via la fonction d'export intégrée des Paramètres."
   }
 }

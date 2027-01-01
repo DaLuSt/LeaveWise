@@ -8,6 +8,7 @@ export const ROUTES = Object.freeze({
   calculator: '#/calculator',
   recommendations: '#/recommendations',
   settings: '#/settings',
+  privacy: '#/privacy',
 });
 
 export const DEFAULT_ROUTE = 'dashboard';

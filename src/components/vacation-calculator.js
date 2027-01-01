@@ -13,9 +13,17 @@ function ensureUi(ctx) {
       mode: 'mode1',
       result: null,
       error: null,
+      errorField: null,
     };
   }
   return ctx.ui.calculator;
+}
+
+/** ARIA attributes that link a field to the form error message. */
+function errorAttrs(ui, field) {
+  return ui.error && ui.errorField === field
+    ? ' aria-describedby="calculator-error" aria-invalid="true"'
+    : '';
 }
 
 function monthOptions(ctx, selected) {
@@ -114,7 +122,7 @@ export function render(ctx) {
         <form data-form="calc-mode1">
           <div class="form-grid">
             <label>${esc(ctx.t('calculator.desiredDays'))}
-              <input type="number" name="desiredDays" min="1" step="1" required value="${esc(ui.desiredDays ?? 4)}" />
+              <input type="number" name="desiredDays" min="1" step="1" required value="${esc(ui.desiredDays ?? 4)}"${errorAttrs(ui, 'desiredDays')} />
             </label>
             <label>${esc(ctx.t('calculator.preferredMonth'))}
               <select name="preferredMonth">${monthOptions(ctx, ui.preferredMonth)}</select>
@@ -134,7 +142,7 @@ export function render(ctx) {
         <form data-form="calc-mode2">
           <div class="form-grid">
             <label>${esc(ctx.t('calculator.availableDays'))}
-              <input type="number" name="availableDays" min="0" step="0.5" required value="${esc(ui.availableDays ?? balance.remaining)}" />
+              <input type="number" name="availableDays" min="0" step="0.5" required value="${esc(ui.availableDays ?? balance.remaining)}"${errorAttrs(ui, 'availableDays')} />
             </label>
             <label>${esc(ctx.t('calculator.preferredMonth'))}
               <select name="preferredMonth">${monthOptions(ctx, ui.preferredMonth)}</select>
@@ -143,7 +151,7 @@ export function render(ctx) {
           <p class="muted small">${esc(ctx.t('common.year'))}: ${year} · ${esc(ctx.t('calculator.useRemainingBalance'))}: ${esc(ctx.fmtNum(balance.remaining))}</p>
           <button type="submit" class="button button-primary">${esc(ctx.t('calculator.calculate'))}</button>
         </form>`}
-      ${ui.error ? `<div class="alert alert-error" role="alert">${esc(ctx.t(ui.error))}</div>` : ''}
+      ${ui.error ? `<div class="alert alert-error" role="alert" id="calculator-error">${esc(ctx.t(ui.error))}</div>` : ''}
     </div>
     <div aria-live="polite">${resultSection(ctx, ui.result)}</div>`;
 }
@@ -165,6 +173,7 @@ export const forms = {
     const desiredDays = Number(data.get('desiredDays'));
     if (!Number.isInteger(desiredDays) || desiredDays < 1) {
       ui.error = 'validation.desiredDaysPositive';
+      ui.errorField = 'desiredDays';
       ctx.rerender();
       return;
     }
@@ -186,6 +195,7 @@ export const forms = {
     const availableDays = Number(data.get('availableDays'));
     if (!Number.isFinite(availableDays) || availableDays < 0) {
       ui.error = 'validation.budgetNegative';
+      ui.errorField = 'availableDays';
       ctx.rerender();
       return;
     }

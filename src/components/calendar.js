@@ -232,16 +232,17 @@ function renderBookingForm(ctx, ui) {
   ]
     .map(([value, labelKey]) => `<option value="${value}" ${draft.type === value ? 'selected' : ''}>${esc(ctx.t(labelKey))}</option>`)
     .join('');
+  const errorAttrs = ui.error ? ' aria-describedby="booking-error" aria-invalid="true"' : '';
   return `<form class="card form-card" data-form="booking" aria-label="${esc(ctx.t('calendar.addBooking'))}">
     <h3>${draft.id ? esc(ctx.t('calendar.editBooking')) : esc(ctx.t('calendar.addBooking'))}</h3>
-    ${ui.error ? `<div class="alert alert-error" role="alert">${esc(ctx.t(ui.error))}</div>` : ''}
+    ${ui.error ? `<div class="alert alert-error" role="alert" id="booking-error">${esc(ctx.t(ui.error))}</div>` : ''}
     <input type="hidden" name="bookingId" value="${esc(draft.id || '')}" />
     <div class="form-grid">
       <label>${esc(ctx.t('common.startDate'))}
-        <input type="date" name="startDate" required value="${esc(draft.startDate)}" />
+        <input type="date" name="startDate" required value="${esc(draft.startDate)}"${errorAttrs} />
       </label>
       <label>${esc(ctx.t('common.endDate'))}
-        <input type="date" name="endDate" required value="${esc(draft.endDate)}" />
+        <input type="date" name="endDate" required value="${esc(draft.endDate)}"${errorAttrs} />
       </label>
       <label>${esc(ctx.t('calendar.bookingType'))}
         <select name="type">${typeOptions}</select>

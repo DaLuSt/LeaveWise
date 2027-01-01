@@ -36,10 +36,18 @@ function ensureUi(ctx) {
   if (!ctx.ui.settings) {
     ctx.ui.settings = {
       error: null,
+      errorField: null,
       export: { bookings: true, holidays: true, custom: true },
     };
   }
   return ctx.ui.settings;
+}
+
+/** ARIA attributes that link a field to the settings error message. */
+function errorAttrs(ui, field) {
+  return ui.error && ui.errorField === field
+    ? ' aria-describedby="settings-error" aria-invalid="true"'
+    : '';
 }
 
 function holidayName(ctx, holiday) {
@@ -96,7 +104,7 @@ export function render(ctx) {
         </select>
       </label>
       <label>${esc(ctx.t('settings.calendarYear'))}
-        <input type="number" min="1900" max="2200" step="1" value="${settings.year}" data-change="settings-year" />
+        <input type="number" min="1900" max="2200" step="1" value="${settings.year}" data-change="settings-year"${errorAttrs(ui, 'settings-year')} />
       </label>
       <label>${esc(ctx.t('settings.theme'))}
         <select data-change="settings-theme">
@@ -113,10 +121,10 @@ export function render(ctx) {
   const annualLeave = `
     <div class="form-grid">
       <label>${esc(ctx.t('settings.allowance'))}
-        <input type="number" min="0" step="0.5" value="${settings.annualLeaveAllowance}" data-change="settings-allowance" />
+        <input type="number" min="0" step="0.5" value="${settings.annualLeaveAllowance}" data-change="settings-allowance"${errorAttrs(ui, 'settings-allowance')} />
       </label>
       <label>${esc(ctx.t('settings.alreadyUsed'))}
-        <input type="number" min="0" step="0.5" value="${settings.alreadyUsedDays}" data-change="settings-used" />
+        <input type="number" min="0" step="0.5" value="${settings.alreadyUsedDays}" data-change="settings-used"${errorAttrs(ui, 'settings-used')} />
       </label>
     </div>
     <dl class="definition-list">
@@ -131,7 +139,7 @@ export function render(ctx) {
       ${weekdayNames
         .map(
           (name, index) => `<label class="checkbox-label">
-            <input type="checkbox" data-change="settings-working-day" data-day="${index + 1}" ${settings.workingDays.includes(index + 1) ? 'checked' : ''} />
+            <input type="checkbox" data-change="settings-working-day" data-day="${index + 1}" ${settings.workingDays.includes(index + 1) ? 'checked' : ''}${errorAttrs(ui, 'settings-working-day')} />
             ${esc(name)}
           </label>`,
         )
@@ -198,10 +206,10 @@ export function render(ctx) {
     </ul>` : ''}
     <form data-form="custom-holiday" class="form-grid">
       <label>${esc(ctx.t('common.date'))}
-        <input type="date" name="date" required />
+        <input type="date" name="date" required${errorAttrs(ui, 'custom-holiday-date')} />
       </label>
       <label>${esc(ctx.t('settings.holidayName'))}
-        <input type="text" name="name" required />
+        <input type="text" name="name" required${errorAttrs(ui, 'custom-holiday-name')} />
       </label>
       <label class="checkbox-label">
         <input type="checkbox" name="isNonWorking" checked />
@@ -224,7 +232,7 @@ export function render(ctx) {
     </ul>` : ''}
     <form data-form="custom-non-working-day" class="form-grid">
       <label>${esc(ctx.t('common.date'))}
-        <input type="date" name="date" required />
+        <input type="date" name="date" required${errorAttrs(ui, 'custom-day-date')} />
       </label>
       <button type="submit" class="button button-primary">${esc(ctx.t('settings.addCustomNonWorkingDay'))}</button>
     </form>`;
@@ -282,7 +290,7 @@ export function render(ctx) {
       <h1>${esc(ctx.t('settings.title'))}</h1>
     </div>
     ${renderMessage(ctx)}
-    ${ui.error ? `<div class="alert alert-error" role="alert">${esc(ctx.t(ui.error))}</div>` : ''}
+    ${ui.error ? `<div class="alert alert-error" role="alert" id="settings-error">${esc(ctx.t(ui.error))}</div>` : ''}
     <div class="settings-grid">
       ${section(ctx.t('settings.general'), general)}
       ${section(ctx.t('settings.annualLeave'), annualLeave)}
@@ -362,11 +370,13 @@ export const forms = {
     const name = (data.get('name') || '').trim();
     if (!isValidISODate(date)) {
       ui.error = 'errors.invalidDate';
+      ui.errorField = 'custom-holiday-date';
       ctx.rerender();
       return;
     }
     if (!name) {
       ui.error = 'validation.holidayNameRequired';
+      ui.errorField = 'custom-holiday-name';
       ctx.rerender();
       return;
     }
@@ -381,6 +391,7 @@ export const forms = {
     const date = data.get('date');
     if (!isValidISODate(date)) {
       ui.error = 'errors.invalidDate';
+      ui.errorField = 'custom-day-date';
       ctx.rerender();
       return;
     }
@@ -404,6 +415,7 @@ export const changes = {
     const year = Number(element.value);
     if (!Number.isInteger(year) || year < 1900 || year > 2200) {
       ui.error = 'validation.yearInvalid';
+      ui.errorField = 'settings-year';
       ctx.rerender();
       return;
     }
@@ -416,7 +428,9 @@ export const changes = {
   'settings-allowance'(ctx, dataset, event, element) {
     const value = parseNonNegative(element.value);
     if (value === null) {
-      ensureUi(ctx).error = 'validation.negativeNumber';
+      const ui = ensureUi(ctx);
+      ui.error = 'validation.negativeNumber';
+      ui.errorField = 'settings-allowance';
       ctx.rerender();
       return;
     }
@@ -426,7 +440,9 @@ export const changes = {
   'settings-used'(ctx, dataset, event, element) {
     const value = parseNonNegative(element.value);
     if (value === null) {
-      ensureUi(ctx).error = 'validation.negativeNumber';
+      const ui = ensureUi(ctx);
+      ui.error = 'validation.negativeNumber';
+      ui.errorField = 'settings-used';
       ctx.rerender();
       return;
     }
@@ -440,6 +456,7 @@ export const changes = {
     const next = element.checked ? [...new Set([...current, day])].sort() : current.filter((entry) => entry !== day);
     if (next.length === 0) {
       ui.error = 'validation.required';
+      ui.errorField = 'settings-working-day';
       ctx.rerender();
       return;
     }

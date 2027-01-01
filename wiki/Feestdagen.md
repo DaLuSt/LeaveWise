@@ -61,6 +61,10 @@ Eenmalige bank holidays (jubilea, rouwdagen) worden niet automatisch opgenomen; 
 
 13 landelijke feestdagen (bron: [RIS – Arbeitsruhegesetz § 7](https://www.ris.bka.gv.at/)): 1 jan, 6 jan (Driekoningen), Paasmaandag, 1 mei (Staatsfeiertag), Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 26 okt (Nationalfeiertag), 1 nov, 8 dec (Onbevlekte Ontvangenis), 25 en 26 dec (Kerst/Stefanusdag). Mobiele dagen via het paasalgoritme. De Oostenrijkse Bundesländer kennen geen aanvullende algemene feestdagen; **bij een weekendval is er geen substitutedag** en Goede Vrijdag is géén feestdag.
 
+## Bulgarije (BG)
+
+12 landelijke feestdagen (bron: [Council of Ministers of Bulgaria](https://www.gov.bg/en/About-Bulgaria/BULGARIAN-PUBLIC-HOLIDAYS)): 1 jan, 3 mrt (Bevrijdingsdag), Goede Vrijdag en Paasmaandag volgens het **orthodoxe paasalgoritme** (Juliaanse kalender, apart geïmplementeerd in de easter-calculator), 1 mei, 6 mei (Sint-Joris), 24 mei (Cyrillus en Methodius), 6 sep (Vereniging), 22 sep (Onafhankelijkheid) en 24, 25, 26 dec (Kerst). Geen regionale feestdagen. Valuta: euro sinds 1 januari 2026.
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#12 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#13 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

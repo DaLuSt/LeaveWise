@@ -339,7 +339,13 @@
     "es-melilla": "Day of Melilla",
     "at-drei-koenige": "Epiphany",
     "at-nationalfeiertag": "National Day (26 October)",
-    "at-stefanitag": "St Stephen's Day"
+    "at-stefanitag": "St Stephen's Day",
+    "bg-bevrijdingsdag": "Liberation Day (3 March)",
+    "bg-sint-joris": "St George's Day (6 May)",
+    "bg-cyrillus": "Saints Cyril and Methodius (24 May)",
+    "bg-vereniging": "Unification Day (6 September)",
+    "bg-onafhankelijkheid": "Independence Day (22 September)",
+    "bg-kerstavond": "Christmas Eve (24 December)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -348,7 +354,8 @@
     "FR": "France",
     "GB": "United Kingdom",
     "ES": "Spain",
-    "AT": "Austria"
+    "AT": "Austria",
+    "BG": "Bulgaria"
   },
   "regions": {
     "DR": "Drenthe",

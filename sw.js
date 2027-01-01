@@ -40,6 +40,8 @@ const APP_SHELL_PATHS = [
   "src/countries/at/holidays.js",
   "src/countries/be/config.js",
   "src/countries/be/holidays.js",
+  "src/countries/bg/config.js",
+  "src/countries/bg/holidays.js",
   "src/countries/country-interface.js",
   "src/countries/de/config.js",
   "src/countries/de/holidays.js",

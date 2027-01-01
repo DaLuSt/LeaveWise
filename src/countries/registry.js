@@ -27,6 +27,8 @@ import { esRegions } from './es/regions.js';
 import { getSpanishHolidaysForYear } from './es/holidays.js';
 import { atConfig } from './at/config.js';
 import { getAustrianHolidaysForYear } from './at/holidays.js';
+import { bgConfig } from './bg/config.js';
+import { getBulgarianHolidaysForYear } from './bg/holidays.js';
 
 const registry = {
   NL: {
@@ -109,6 +111,17 @@ const registry = {
     getRegions: () => [],
     getRegionHolidays: () => [],
   },
+  BG: {
+    config: bgConfig,
+    getHolidays: (year) => {
+      const holidays = getBulgarianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'BG');
+      return holidays;
+    },
+    // Bulgaria has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -118,6 +131,7 @@ validateCountryConfig(frConfig);
 validateCountryConfig(gbConfig);
 validateCountryConfig(esConfig);
 validateCountryConfig(atConfig);
+validateCountryConfig(bgConfig);
 
 /**
  * @param {string} countryCode

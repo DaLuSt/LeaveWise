@@ -73,3 +73,37 @@ export function getWhitMonday(year) {
 export function getCarnivalTuesday(year) {
   return addDays(getEasterSunday(year), -47);
 }
+
+/**
+ * Orthodox Easter Sunday: computed with the Julian computus and converted to
+ * the Gregorian calendar. The calendar offset is 13 days in 1900-2099, 14 in
+ * 2100-2199, and so on; for Easter dates (March-May) this formula is valid
+ * for the years supported by the app (1900-2200).
+ * @param {number} year Gregorian calendar year
+ * @returns {string} ISO date of Orthodox Easter Sunday
+ */
+export function getOrthodoxEasterSunday(year) {
+  if (!Number.isInteger(year) || year < 1900 || year > 2200) {
+    throw new Error(`Orthodox Easter calculation requires a year between 1900 and 2200, got ${year}`);
+  }
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const julianMonth = Math.floor((d + e + 114) / 31); // 3 = March, 4 = April (Julian)
+  const julianDay = ((d + e + 114) % 31) + 1;
+  const offset = Math.floor(year / 100) - Math.floor(year / 400) - 2;
+  const provisional = `${year}-${String(julianMonth).padStart(2, '0')}-${String(julianDay).padStart(2, '0')}`;
+  return addDays(provisional, offset);
+}
+
+/** @param {number} year @returns {string} ISO date of Orthodox Good Friday */
+export function getOrthodoxGoodFriday(year) {
+  return addDays(getOrthodoxEasterSunday(year), -2);
+}
+
+/** @param {number} year @returns {string} ISO date of Orthodox Easter Monday */
+export function getOrthodoxEasterMonday(year) {
+  return addDays(getOrthodoxEasterSunday(year), 1);
+}

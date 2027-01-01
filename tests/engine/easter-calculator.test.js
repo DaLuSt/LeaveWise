@@ -7,6 +7,9 @@ import {
   getWhitSunday,
   getWhitMonday,
   getCarnivalTuesday,
+  getOrthodoxEasterSunday,
+  getOrthodoxGoodFriday,
+  getOrthodoxEasterMonday,
 } from '../../src/engine/easter-calculator.js';
 
 describe('easter-calculator', () => {
@@ -40,5 +43,27 @@ describe('easter-calculator', () => {
     expect(getEasterMonday(2024)).toBe('2024-04-01');
     expect(getAscensionDay(2024)).toBe('2024-05-09');
     expect(getWhitMonday(2024)).toBe('2024-05-20');
+  });
+});
+
+describe('orthodox Easter (Julian computus, Bulgaria)', () => {
+  it('computes orthodox Easter Sunday for 2024-2026', () => {
+    expect(getOrthodoxEasterSunday(2024)).toBe('2024-05-05');
+    expect(getOrthodoxEasterSunday(2025)).toBe('2025-04-20');
+    expect(getOrthodoxEasterSunday(2026)).toBe('2026-04-12');
+  });
+
+  it('differs from the western Easter in 2024 and 2026', () => {
+    expect(getOrthodoxEasterSunday(2024)).not.toBe(getEasterSunday(2024));
+    expect(getOrthodoxEasterSunday(2026)).not.toBe(getEasterSunday(2026));
+    // In 2025 both calendars coincide.
+    expect(getOrthodoxEasterSunday(2025)).toBe(getEasterSunday(2025));
+  });
+
+  it('derives orthodox good friday and easter monday', () => {
+    expect(getOrthodoxGoodFriday(2024)).toBe('2024-05-03');
+    expect(getOrthodoxEasterMonday(2024)).toBe('2024-05-06');
+    expect(getOrthodoxGoodFriday(2026)).toBe('2026-04-10');
+    expect(getOrthodoxEasterMonday(2026)).toBe('2026-04-13');
   });
 });

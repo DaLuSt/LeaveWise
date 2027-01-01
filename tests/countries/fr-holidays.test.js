@@ -71,7 +71,7 @@ describe('movable dates in another year', () => {
 describe('France in the country registry', () => {
   it('is supported next to NL, BE and DE', () => {
     expect(isCountrySupported('FR')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT']);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG']);
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 

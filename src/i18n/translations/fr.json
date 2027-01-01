@@ -339,7 +339,13 @@
     "es-melilla": "Jour de Melilla",
     "at-drei-koenige": "Épiphanie",
     "at-nationalfeiertag": "Fête nationale (26 octobre)",
-    "at-stefanitag": "Saint-Étienne"
+    "at-stefanitag": "Saint-Étienne",
+    "bg-bevrijdingsdag": "Jour de la Libération (3 mars)",
+    "bg-sint-joris": "Saint Georges (6 mai)",
+    "bg-cyrillus": "Saints Cyrille et Méthode (24 mai)",
+    "bg-vereniging": "Jour de l'Unification (6 septembre)",
+    "bg-onafhankelijkheid": "Jour de l'Indépendance (22 septembre)",
+    "bg-kerstavond": "Veille de Noël (24 décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -348,7 +354,8 @@
     "FR": "France",
     "GB": "Royaume-Uni",
     "ES": "Espagne",
-    "AT": "Autriche"
+    "AT": "Autriche",
+    "BG": "Bulgarie"
   },
   "regions": {
     "DR": "Drinthe",

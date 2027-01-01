@@ -13,8 +13,8 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 - Dashboard met saldi, beste periodes en jaaroverzicht
 - Interactieve jaarkalender met boekingen en filters
 - Vakantiecalculator (gewenste dagen of beschikbaar tegoed)
-- Aanbevelingen: langste periodes, efficiëntier en jaarplanning — altijd met uitleg
-- Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, employer-vrije dagen en databeheer (JSON/CSV/iCalendar)
+- Aanbevelingen: langste periodes, efficiëntie en jaarplanning (ook over meerdere kalenderjaren) — altijd met uitleg
+- Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, employer-vrije dagen en databeheer (JSON-back-up, CSV/iCalendar en deelbare JSON-plannen)
 - Halve-dag- en uurbasis-verlofboekingen direct vanuit de kalender
 - Werkt **offline** na het eerste bezoek en is **installeerbaar als PWA**
 

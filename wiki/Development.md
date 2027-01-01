@@ -19,10 +19,11 @@ De suite dekt datum-utilities (schrikkeljaren, DST), paasberekening, NL/BE-feest
 
 ## Opslag en back-up
 
-Data wordt versie 1 opgeslagen in LocalStorage onder `holiday-optimizer:data`. Bij beschadigde of ongeldige data wordt een raw-back-up bewaard onder `holiday-optimizer:corrupted-backup` en start de app met defaults. Gebruik **Instellingen → Gegevensbeheer** voor JSON-back-up, gevalideerde import, CSV- of iCalendar-export, of een bevestigde reset.
+Data wordt versie 1 opgeslagen in LocalStorage onder `holiday-optimizer:data`. Bij beschadigde of ongeldige data wordt een raw-back-up bewaard onder `holiday-optimizer:corrupted-backup` en start de app met defaults. Gebruik **Instellingen → Gegevensbeheer** voor JSON-back-up, gevalideerde import, CSV- of iCalendar-export, het exporteren/importeren van een **deelplan**, of een bevestigde reset.
 
 ## Export
 
 - **JSON**: volledige back-up met validatie en migraties bij import.
 - **CSV**: boekingen plus totaal-verlofsomregel, met escaping van komma's en aanhalingstekens.
 - **iCalendar (ICS)**: all-day events volgens RFC 5545 met exclusieve `DTEND`; categories (boekingen/feestdagen/aangepaste dagen) zijn apart aan/uit te zetten.
+- **Deelplan (JSON)**: draagbaar plan met boekingen plus planningscontext (land, regio, werkdagen, werkuren). Import valideert het bestand, vraagt om bevestiging en merge zonder bestaande boekingen of instellingen te overschrijven; overlappende boekingen worden overgeslagen en gerapporteerd. Implementatie: `src/services/plan-share-service.js`.

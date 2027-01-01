@@ -128,8 +128,8 @@ describe('regional holidays', () => {
 describe('country registry', () => {
   it('supports only implemented countries', () => {
     expect(isCountrySupported('NL')).toBe(true);
-    expect(isCountrySupported('BE')).toBe(false);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL']);
+    expect(isCountrySupported('BE')).toBe(true);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE']);
     expect(() => getCountryConfig('DE')).toThrow(/Unsupported country/);
     expect(() => getHolidaysForYear('FR', 2025)).toThrow(/Unsupported country/);
   });

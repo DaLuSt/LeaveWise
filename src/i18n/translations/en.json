@@ -280,10 +280,18 @@
     "tweede-pinksterdag": "Whit Monday",
     "eerste-kerstdag": "Christmas Day",
     "tweede-kerstdag": "Boxing Day",
-    "carnavalsdinsdag": "Carnival Tuesday"
+    "carnavalsdinsdag": "Carnival Tuesday",
+    "be-paasmaandag": "Easter Monday",
+    "be-arbeid": "Labour Day",
+    "be-nationale-feestdag": "National Day",
+    "be-olv-hemelvaart": "Assumption of Mary",
+    "be-allerheiligen": "All Saints' Day",
+    "be-wapenstilstand": "Armistice Day",
+    "be-kerstmis": "Christmas Day"
   },
   "countries": {
-    "NL": "Netherlands"
+    "NL": "Netherlands",
+    "BE": "Belgium"
   },
   "regions": {
     "DR": "Drenthe",

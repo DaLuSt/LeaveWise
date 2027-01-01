@@ -280,10 +280,18 @@
     "tweede-pinksterdag": "Tweede Pinksterdag",
     "eerste-kerstdag": "Eerste Kerstdag",
     "tweede-kerstdag": "Tweede Kerstdag",
-    "carnavalsdinsdag": "Carnavalsdinsdag"
+    "carnavalsdinsdag": "Carnavalsdinsdag",
+    "be-paasmaandag": "Paasmaandag",
+    "be-arbeid": "Dag van de Arbeid",
+    "be-nationale-feestdag": "Nationale feestdag",
+    "be-olv-hemelvaart": "O.L.V. Hemelvaart",
+    "be-allerheiligen": "Allerheiligen",
+    "be-wapenstilstand": "Wapenstilstand",
+    "be-kerstmis": "Kerstmis"
   },
   "countries": {
-    "NL": "Nederland"
+    "NL": "Nederland",
+    "BE": "België"
   },
   "regions": {
     "DR": "Drenthe",

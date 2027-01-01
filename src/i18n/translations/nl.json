@@ -783,7 +783,14 @@
     "pt-municipal-agueda": "Municipale feestdag: Pentecostes (Festa de São Geraldo)",
     "pt-municipal-evora": "Municipale feestdag: São Pedro",
     "pt-municipal-ilhavo": "Municipale feestdag: Segunda-feira de Páscoa",
-    "pt-municipal-obidos": "Municipale feestdag: Tomada de Óbidos aos mouros"
+    "pt-municipal-obidos": "Municipale feestdag: Tomada de Óbidos aos mouros",
+    "ro-tweede-januari": "2 januari",
+    "ro-boboteaza": "Driekoningen (Boboteaza)",
+    "ro-sint-johannes-de-doper": "Sint-Jan de Doper",
+    "ro-unie": "Dag van de Unie der Prinsipalen (24 januari)",
+    "ro-kinderdag": "Kinderdag (1 juni)",
+    "ro-sint-andreas": "Sint-Andreasdag (30 november)",
+    "ro-nationale-dag": "Nationale Dag van Roemenië (1 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -811,7 +818,8 @@
     "MT": "Malta",
     "NO": "Noorwegen",
     "PL": "Polen",
-    "PT": "Portugal"
+    "PT": "Portugal",
+    "RO": "Roemenië"
   },
   "regions": {
     "DR": "Drenthe",

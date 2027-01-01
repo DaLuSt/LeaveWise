@@ -401,7 +401,16 @@
     "ee-onafhankelijkheid": "Day of the Restoration of Independence",
     "ee-kerstavond": "Christmas Eve",
     "fi-midsommar": "Midsummer Day",
-    "fi-onafhankelijkheid": "Finnish Independence Day"
+    "fi-onafhankelijkheid": "Finnish Independence Day",
+    "gr-onafhankelijkheid": "Independence and Annunciation Day",
+    "hu-15-maart": "1848 Revolution Day",
+    "hu-20-augustus": "State Foundation Day (St Stephen's Day)",
+    "hu-23-oktober": "1956 Revolution Day",
+    "ie-sint-brigid": "St Brigid's Day",
+    "ie-sint-patrick": "St Patrick's Day",
+    "ie-juni-bankholiday": "June Bank Holiday",
+    "ie-augustus-bankholiday": "August Bank Holiday",
+    "ie-oktober-bankholiday": "October Bank Holiday"
   },
   "countries": {
     "NL": "Netherlands",
@@ -417,7 +426,10 @@
     "CZ": "Czechia",
     "DK": "Denmark",
     "EE": "Estonia",
-    "FI": "Finland"
+    "FI": "Finland",
+    "GR": "Greece",
+    "HU": "Hungary",
+    "IE": "Ireland"
   },
   "regions": {
     "DR": "Drenthe",

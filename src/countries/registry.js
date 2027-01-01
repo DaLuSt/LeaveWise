@@ -43,6 +43,12 @@ import { eeConfig } from './ee/config.js';
 import { getEstonianHolidaysForYear } from './ee/holidays.js';
 import { fiConfig } from './fi/config.js';
 import { getFinnishHolidaysForYear } from './fi/holidays.js';
+import { grConfig } from './gr/config.js';
+import { getGreekHolidaysForYear } from './gr/holidays.js';
+import { huConfig } from './hu/config.js';
+import { getHungarianHolidaysForYear } from './hu/holidays.js';
+import { ieConfig } from './ie/config.js';
+import { getIrishHolidaysForYear } from './ie/holidays.js';
 
 const registry = {
   NL: {
@@ -230,6 +236,42 @@ const registry = {
     getRegionHolidays: () => [],
     getRegionalHolidays: () => [],
   },
+  GR: {
+    config: grConfig,
+    getHolidays: (year) => {
+      const holidays = getGreekHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'GR');
+      return holidays;
+    },
+    // Greece has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  HU: {
+    config: huConfig,
+    getHolidays: (year) => {
+      const holidays = getHungarianHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'HU');
+      return holidays;
+    },
+    // Hungary has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
+  IE: {
+    config: ieConfig,
+    getHolidays: (year) => {
+      const holidays = getIrishHolidaysForYear(year);
+      validateCountryHolidays(holidays, 'IE');
+      return holidays;
+    },
+    // Ireland has no regional public holidays in this module.
+    getRegions: () => [],
+    getRegionHolidays: () => [],
+    getRegionalHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
@@ -246,6 +288,9 @@ validateCountryConfig(czConfig);
 validateCountryConfig(dkConfig);
 validateCountryConfig(eeConfig);
 validateCountryConfig(fiConfig);
+validateCountryConfig(grConfig);
+validateCountryConfig(huConfig);
+validateCountryConfig(ieConfig);
 
 /**
  * @param {string} countryCode

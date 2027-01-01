@@ -6,8 +6,8 @@
 import { getDashboardData, getRecommendations } from '../services/planning-service.js';
 import { ROUTES } from '../app/router.js';
 import { SUPPORTED_LANGUAGES } from '../i18n/locale-config.js';
-import { listSupportedCountries } from '../countries/registry.js';
 import { esc, renderMessage } from './dom.js';
+import { renderCountrySelect } from './country-select.js';
 import { renderStatistics } from './statistics.js';
 
 function summaryCard(label, value, modifier = '') {
@@ -90,15 +90,7 @@ export function render(ctx) {
             ).join('')}
           </select>
         </label>
-        <label>${esc(ctx.t('settings.country'))}
-          <select data-change="settings-country">
-            ${listSupportedCountries()
-              .map(
-                (country) => `<option value="${country.countryCode}" ${state.settings.country === country.countryCode ? 'selected' : ''}>${esc(ctx.t(country.nameKey))}</option>`,
-              )
-              .join('')}
-          </select>
-        </label>
+        ${renderCountrySelect(ctx, 'dashboard-country', state.settings.country)}
       </div>
     </section>
     ${renderMessage(ctx)}

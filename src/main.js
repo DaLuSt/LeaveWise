@@ -17,6 +17,7 @@ import * as calculator from './components/vacation-calculator.js';
 import * as recommendations from './components/recommendations.js';
 import * as settings from './components/settings.js';
 import * as privacy from './components/privacy.js';
+import { inputs as countrySelectInputs } from './components/country-select.js';
 
 const PAGES = { dashboard, calendar, calculator, recommendations, settings, privacy };
 
@@ -30,6 +31,7 @@ for (const component of Object.values(PAGES)) {
   Object.assign(changeHandlers, component.changes || {});
   Object.assign(inputHandlers, component.inputs || {});
 }
+Object.assign(inputHandlers, countrySelectInputs);
 
 async function main() {
   const app = document.getElementById('app');

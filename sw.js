@@ -30,6 +30,7 @@ const APP_SHELL_PATHS = [
   "src/app/state.js",
   "src/app/theme-palettes.js",
   "src/components/calendar.js",
+  "src/components/country-select.js",
   "src/components/dashboard.js",
   "src/components/dom.js",
   "src/components/navigation.js",

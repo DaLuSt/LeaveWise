@@ -393,7 +393,15 @@
     "cz-vrijheid-democratie": "Tag des Kampfes für Freiheit und Demokratie",
     "cz-kerstavond": "Heiligabend",
     "cz-onafhankelijkheid": "Tag der Unabhängigkeit",
-    "cz-staatlikheid": "Tag der Tschechischen Staatlichkeit"
+    "cz-staatlikheid": "Tag der Tschechischen Staatlichkeit",
+    "dk-skaertorsdag": "Gründonnerstag",
+    "ee-iseseisvuspaev": "Estnischer Unabhängigkeitstag",
+    "ee-overwinning": "Tag des Sieges",
+    "ee-midsommar": "Mittsommer (Jaanipäev)",
+    "ee-onafhankelijkheid": "Tag der Wiederherstellung der Unabhängigkeit",
+    "ee-kerstavond": "Heiligabend",
+    "fi-midsommar": "Mittsommerfest",
+    "fi-onafhankelijkheid": "Finnischer Unabhängigkeitstag"
   },
   "countries": {
     "NL": "Niederlande",
@@ -406,7 +414,10 @@
     "BG": "Bulgarien",
     "HR": "Kroatien",
     "CY": "Zypern",
-    "CZ": "Tschechien"
+    "CZ": "Tschechien",
+    "DK": "Dänemark",
+    "EE": "Estland",
+    "FI": "Finnland"
   },
   "regions": {
     "DR": "Drenthe",

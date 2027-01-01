@@ -453,7 +453,11 @@
     "mt-onbevlekte-ontvangenis": "Immaculée Conception (8 décembre)",
     "mt-republiekdag": "Jour de la République (13 décembre)",
     "no-skjaertorsdag": "Jeudi saint",
-    "no-grondwet": "Fête de la Constitution (17 mai)"
+    "no-grondwet": "Fête de la Constitution (17 mai)",
+    "pl-3-mei": "Fête de la Constitution (3 mai)",
+    "pl-boze-cialo": "Fête-Dieu (Pâques + 60)",
+    "pl-onafhankelijkheid": "Jour de l’indépendance (11 novembre)",
+    "pl-kerstavond": "Veille de Noël (24 décembre)"
   },
   "countries": {
     "NL": "Pays-Bas",
@@ -479,7 +483,8 @@
     "LT": "Lituanie",
     "LU": "Luxembourg",
     "MT": "Malte",
-    "NO": "Norvège"
+    "NO": "Norvège",
+    "PL": "Pologne"
   },
   "regions": {
     "DR": "Drinthe",

@@ -84,7 +84,7 @@ describe('no substitute days at weekend', () => {
 describe('Austria in the country registry', () => {
   it('is supported next to NL, BE, DE, FR, GB and ES', () => {
     expect(isCountrySupported('AT')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO']);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL']);
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 

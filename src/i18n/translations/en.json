@@ -453,7 +453,11 @@
     "mt-onbevlekte-ontvangenis": "Immaculate Conception (8 December)",
     "mt-republiekdag": "Republic Day (13 December)",
     "no-skjaertorsdag": "Maundy Thursday",
-    "no-grondwet": "Constitution Day (17 May)"
+    "no-grondwet": "Constitution Day (17 May)",
+    "pl-3-mei": "Constitution Day (3 May)",
+    "pl-boze-cialo": "Corpus Christi (Easter Sunday + 60)",
+    "pl-onafhankelijkheid": "Independence Day (11 November)",
+    "pl-kerstavond": "Christmas Eve (24 December)"
   },
   "countries": {
     "NL": "Netherlands",
@@ -479,7 +483,8 @@
     "LT": "Lithuania",
     "LU": "Luxembourg",
     "MT": "Malta",
-    "NO": "Norway"
+    "NO": "Norway",
+    "PL": "Poland"
   },
   "regions": {
     "DR": "Drenthe",

@@ -453,7 +453,11 @@
     "mt-onbevlekte-ontvangenis": "Inmaculada Concepción (8 de diciembre)",
     "mt-republiekdag": "Día de la República (13 de diciembre)",
     "no-skjaertorsdag": "Jueves Santo",
-    "no-grondwet": "Día de la Constitución (17 de mayo)"
+    "no-grondwet": "Día de la Constitución (17 de mayo)",
+    "pl-3-mei": "Día de la Constitución (3 de mayo)",
+    "pl-boze-cialo": "Corpus Christi (Domingo de Pascua + 60)",
+    "pl-onafhankelijkheid": "Día de la Independencia (11 de noviembre)",
+    "pl-kerstavond": "Nochebuena (24 de diciembre)"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -479,7 +483,8 @@
     "LT": "Lituania",
     "LU": "Luxemburgo",
     "MT": "Malta",
-    "NO": "Noruega"
+    "NO": "Noruega",
+    "PL": "Polonia"
   },
   "regions": {
     "DR": "Drente",

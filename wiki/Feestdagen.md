@@ -22,6 +22,20 @@ Bron: [Rijksoverheid – officiële feestdagen](https://www.rijksoverheid.nl/the
 - 15 november (Koningsfeest) geldt alleen voor federale overheidsdiensten.
 - Goede Vrijdag is **geen** officiële feestdag in België.
 
+## Duitsland (DE)
+
+Duitsland kent **geen uniforme landelijke lijst**: feestdagen worden per Bundesland geregeld. De module bevat 9 feestdagen die in álle 16 deelstaten gelden (o.a. Nieuwjaarsdag, **Goede Vrijdag**, Paasmaandag, 1 mei, Hemelvaart, Pinkstermaandag, 3 oktober en Kerstmis), plus deelstaat-specifieke dagen die automatisch worden toegevoegd zodra je een Bundesland selecteert in de instellingen:
+
+- Dreikönigsfest (6 jan) — BW, BY, ST
+- Fronleichnam (Paaszondag + 60) — o.a. HE, NW, RP, SL en delen van BY/SN/TH
+- Mariä Himmelfahrt (15 aug) — SL en delen van BY
+- Reformatiedag (31 okt) — BB, MV, SN, ST, TH
+- Allerheiligen (1 nov) — BW, BY, NW, RP, SL
+- Buß- und Bettag — alleen SN (woensdag op of vóór 22 november)
+- **Eenmalig:** 8 mei in Berlijn (2020 en 2025)
+
+Gemeente-feestdagen (zoals Augsburg) worden niet ondersteund. Definitieve bronnen zijn de wetten van de deelstaten.
+
 ## Andere landen
 
 Issues met onderzocht startpunt voor alle EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#8 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

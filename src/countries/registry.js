@@ -13,6 +13,9 @@ import { getDutchHolidays } from './nl/holidays.js';
 import { nlRegions, getDutchRegionHolidays } from './nl/regions.js';
 import { beConfig } from './be/config.js';
 import { getBelgianHolidays } from './be/holidays.js';
+import { deConfig } from './de/config.js';
+import { deRegions } from './de/regions.js';
+import { getGermanHolidays } from './de/holidays.js';
 
 const registry = {
   NL: {
@@ -36,10 +39,23 @@ const registry = {
     getRegions: () => [],
     getRegionHolidays: () => [],
   },
+  DE: {
+    config: deConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getGermanHolidays(year, settings);
+      validateCountryHolidays(holidays, 'DE');
+      return holidays;
+    },
+    getRegions: () => deRegions,
+    // Germany resolves state-specific holidays in getHolidays based on
+    // settings.region, so getRegionHolidays stays empty to avoid duplicates.
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
 validateCountryConfig(beConfig);
+validateCountryConfig(deConfig);
 
 /**
  * @param {string} countryCode

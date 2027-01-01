@@ -6,6 +6,8 @@
 
 Statische webapp om je vakantiedagen optimaal te plannen door feestdagen, weekenden, werkweek en tegoed te combineren. Nederlands als standaard; taal en land zijn onafhankelijk.
 
+Geïmplementeerde landen: **Nederland (NL), België (BE) en Duitsland (DE)** — Duitsland inclusief alle 16 Bundesländer als regio's.
+
 ## Functionaliteit
 
 - Dashboard met saldi, beste periodes en jaaroverzicht

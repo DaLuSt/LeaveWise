@@ -129,8 +129,9 @@ describe('country registry', () => {
   it('supports only implemented countries', () => {
     expect(isCountrySupported('NL')).toBe(true);
     expect(isCountrySupported('BE')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE']);
-    expect(() => getCountryConfig('DE')).toThrow(/Unsupported country/);
+    expect(isCountrySupported('DE')).toBe(true);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE']);
+    expect(() => getCountryConfig('FR')).toThrow(/Unsupported country/);
     expect(() => getHolidaysForYear('FR', 2025)).toThrow(/Unsupported country/);
   });
 

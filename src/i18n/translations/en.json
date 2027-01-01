@@ -287,11 +287,19 @@
     "be-olv-hemelvaart": "Assumption of Mary",
     "be-allerheiligen": "All Saints' Day",
     "be-wapenstilstand": "Armistice Day",
-    "be-kerstmis": "Christmas Day"
+    "be-kerstmis": "Christmas Day",
+    "de-eenheid": "Day of German Unity",
+    "de-driekoningen": "Epiphany",
+    "de-fronleichnam": "Corpus Christi",
+    "de-maria-hemelvaart": "Assumption of Mary",
+    "de-reformatiedag": "Reformation Day",
+    "de-buss-und-bettag": "Day of Repentance and Prayer",
+    "de-bevrijdingsdag-berlin": "Liberation Day (Berlin, one-off)"
   },
   "countries": {
     "NL": "Netherlands",
-    "BE": "Belgium"
+    "BE": "Belgium",
+    "DE": "Germany"
   },
   "regions": {
     "DR": "Drenthe",
@@ -305,7 +313,23 @@
     "OV": "Overijssel",
     "UT": "Utrecht",
     "ZE": "Zeeland",
-    "ZH": "South Holland"
+    "ZH": "South Holland",
+    "BW": "Baden-Württemberg",
+    "BY": "Bavaria",
+    "BE": "Berlin",
+    "BB": "Brandenburg",
+    "HB": "Bremen",
+    "HH": "Hamburg",
+    "HE": "Hesse",
+    "MV": "Mecklenburg-Vorpommern",
+    "NI": "Lower Saxony",
+    "NW": "North Rhine-Westphalia",
+    "RP": "Rhineland-Palatinate",
+    "SL": "Saarland",
+    "SN": "Saxony",
+    "ST": "Saxony-Anhalt",
+    "SH": "Schleswig-Holstein",
+    "TH": "Thuringia"
   },
   "statistics": {
     "title": "Statistics",

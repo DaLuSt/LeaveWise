@@ -30,9 +30,10 @@ describe('application modules', () => {
     expect(modules).toHaveLength(17);
   });
 
-  it('exposes the sponsor link configuration', async () => {
+  it('exposes the external sponsorship link configurations', async () => {
     const { APPLICATION_CONFIG } = await import('../../src/app/application-config.js');
     expect(APPLICATION_CONFIG.sponsorUrl).toBe('https://github.com/sponsors/DaLuSt');
+    expect(APPLICATION_CONFIG.coffeeUrl).toBe('https://buymeacoffee.com/dalust');
   });
 
   it('every page component exposes render plus action/form/change maps', async () => {

@@ -87,6 +87,7 @@ async function main() {
         <small>${ctx.t('settings.disclaimer')}</small>
         <small><a href="${ROUTES.privacy}">${esc(ctx.t('privacy.link'))}</a></small>
         <small><a class="sponsor-link" href="${APPLICATION_CONFIG.sponsorUrl}"><span aria-hidden="true">♥</span> ${esc(ctx.t('app.sponsor'))}</a></small>
+        <small><a class="coffee-link" href="${APPLICATION_CONFIG.coffeeUrl}"><span aria-hidden="true">☕</span> ${esc(ctx.t('app.buyMeACoffee'))}</a></small>
       </footer>`;
     if (page.mount) page.mount(ctx);
   }

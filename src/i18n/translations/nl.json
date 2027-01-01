@@ -297,13 +297,21 @@
     "de-bevrijdingsdag-berlin": "Bevrijdingsdag (Berlijn, eenmalig)",
     "fr-victoire-1945": "Overwinningsdag 1945",
     "fr-nationale-feestdag": "Nationale feestdag (14 juli)",
-    "fr-saint-etienne": "Sint-Stefanus (Elzas-Lotharingen)"
+    "fr-saint-etienne": "Sint-Stefanus (Elzas-Lotharingen)",
+    "gb-vroege-mei": "Vroege mei bank holiday",
+    "gb-lente": "Lente bank holiday",
+    "gb-zomer": "Zomer bank holiday",
+    "gb-2-januari": "2 januari",
+    "gb-sint-andreas": "Sint-Andreasdag",
+    "gb-sint-patrick": "Sint-Patricciusdag",
+    "gb-boyne": "Slag bij de Boyne (Orangemen's Day)"
   },
   "countries": {
     "NL": "Nederland",
     "BE": "België",
     "DE": "Duitsland",
-    "FR": "Frankrijk"
+    "FR": "Frankrijk",
+    "GB": "Verenigd Koninkrijk"
   },
   "regions": {
     "DR": "Drenthe",
@@ -334,7 +342,11 @@
     "ST": "Saksen-Anhalt",
     "SH": "Sleeswijk-Holstein",
     "TH": "Thüringen",
-    "ALS": "Elzas-Lotharingen"
+    "ALS": "Elzas-Lotharingen",
+    "ENG": "Engeland",
+    "WAL": "Wales",
+    "SCT": "Schotland",
+    "NIR": "Noord-Ierland"
   },
   "statistics": {
     "title": "Statistieken",

@@ -19,6 +19,9 @@ import { getGermanHolidays } from './de/holidays.js';
 import { frConfig } from './fr/config.js';
 import { frRegions } from './fr/regions.js';
 import { getFrenchHolidays } from './fr/holidays.js';
+import { gbConfig } from './gb/config.js';
+import { gbRegions } from './gb/regions.js';
+import { getBritishHolidaysForYear } from './gb/holidays.js';
 
 const registry = {
   NL: {
@@ -66,12 +69,25 @@ const registry = {
     // settings.region, so getRegionHolidays stays empty to avoid duplicates.
     getRegionHolidays: () => [],
   },
+  GB: {
+    config: gbConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getBritishHolidaysForYear(year, settings);
+      validateCountryHolidays(holidays, 'GB');
+      return holidays;
+    },
+    getRegions: () => gbRegions,
+    // The UK resolves nation-specific holidays in getHolidays based on
+    // settings.region, so getRegionHolidays stays empty to avoid duplicates.
+    getRegionHolidays: () => [],
+  },
 };
 
 validateCountryConfig(nlConfig);
 validateCountryConfig(beConfig);
 validateCountryConfig(deConfig);
 validateCountryConfig(frConfig);
+validateCountryConfig(gbConfig);
 
 /**
  * @param {string} countryCode

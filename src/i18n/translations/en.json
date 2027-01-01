@@ -297,13 +297,21 @@
     "de-bevrijdingsdag-berlin": "Liberation Day (Berlin, one-off)",
     "fr-victoire-1945": "Victory 1945 Day",
     "fr-nationale-feestdag": "Bastille Day",
-    "fr-saint-etienne": "Saint-Étienne (Alsace-Moselle)"
+    "fr-saint-etienne": "Saint-Étienne (Alsace-Moselle)",
+    "gb-vroege-mei": "Early May bank holiday",
+    "gb-lente": "Spring bank holiday",
+    "gb-zomer": "Summer bank holiday",
+    "gb-2-januari": "2 January",
+    "gb-sint-andreas": "St Andrew's Day",
+    "gb-sint-patrick": "St Patrick's Day",
+    "gb-boyne": "Battle of the Boyne (Orangemen's Day)"
   },
   "countries": {
     "NL": "Netherlands",
     "BE": "Belgium",
     "DE": "Germany",
-    "FR": "France"
+    "FR": "France",
+    "GB": "United Kingdom"
   },
   "regions": {
     "DR": "Drenthe",
@@ -334,7 +342,11 @@
     "ST": "Saxony-Anhalt",
     "SH": "Schleswig-Holstein",
     "TH": "Thuringia",
-    "ALS": "Alsace-Moselle"
+    "ALS": "Alsace-Moselle",
+    "ENG": "England",
+    "WAL": "Wales",
+    "SCT": "Scotland",
+    "NIR": "Northern Ireland"
   },
   "statistics": {
     "title": "Statistics",

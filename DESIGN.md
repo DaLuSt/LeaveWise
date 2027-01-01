@@ -16,6 +16,9 @@ Inspired by “anti AI-slop” principles: recognisable tells are gradients,
 - Surfaces, borders, radii and shadows come from `src/styles/variables.css`;
   never hardcode colors in components.
 - Light and dark themes must both be supported and tested for contrast.
+- Vacation themes **snow**, **beach** and **mountain** plus a **random**
+  vacation palette live in `src/app/theme-palettes.js`; every palette must
+  pass the same contrast pairs (tests/app/contrast.test.js).
 
 ## Layout
 

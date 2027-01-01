@@ -293,7 +293,11 @@
     "extraHolidays": "Días festivos adicionales (región o provincia)",
     "extraHolidaysHelp": "Selecciona aquí días festivos regionales individuales, como días de provincia o comunidad. No necesitas elegir una región.",
     "searchHolidays": "Buscar día festivo o región",
-    "noSearchResults": "No se encontraron días festivos."
+    "noSearchResults": "No se encontraron días festivos.",
+    "themeSnow": "Nieve",
+    "themeBeach": "Playa",
+    "themeMountain": "Montaña",
+    "themeRandom": "Sorpresa (aleatoria)"
   },
   "holidays": {
     "nieuwjaarsdag": "Año Nuevo",

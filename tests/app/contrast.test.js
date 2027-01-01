@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { VACATION_THEMES, RANDOM_PALETTES } from '../../src/app/theme-palettes.js';
 
 const css = readFileSync(
   fileURLToPath(new URL('../../src/styles/variables.css', import.meta.url)),
@@ -72,9 +73,15 @@ const MARKER_PAIRS = [
   ['marker custom', 'color-marker-custom', 'color-day-custom'],
 ];
 
+const light = parseTheme(':root');
+
+// Vacation palettes override a subset of the light tokens; everything else
+// inherits the light theme, so merge them the same way the browser does.
 const themes = {
-  light: parseTheme(':root'),
+  light,
   dark: parseTheme("[data-theme='dark']"),
+  ...Object.fromEntries(Object.entries(VACATION_THEMES).map(([name, palette]) => [name, { ...light, ...palette }])),
+  ...Object.fromEntries(RANDOM_PALETTES.map((palette, index) => [`random-${index + 1}`, { ...light, ...palette }])),
 };
 
 describe.each(Object.entries(themes))('%s theme contrast (WCAG 2.2 AA)', (theme, tokens) => {

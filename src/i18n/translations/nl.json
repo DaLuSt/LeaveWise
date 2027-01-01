@@ -293,7 +293,11 @@
     "extraHolidays": "Extra feestdagen (regio of provincie)",
     "extraHolidaysHelp": "Selecteer hier individuele regionale feestdagen, zoals provincie- of gemeenschapsdagen. Je hoeft geen regio te kiezen.",
     "searchHolidays": "Zoek op feestdag of regio",
-    "noSearchResults": "Geen feestdagen gevonden."
+    "noSearchResults": "Geen feestdagen gevonden.",
+    "themeSnow": "Sneeuw",
+    "themeBeach": "Strand",
+    "themeMountain": "Berg",
+    "themeRandom": "Verrassing (willekeurig)"
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",

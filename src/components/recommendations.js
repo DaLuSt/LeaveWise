@@ -191,10 +191,10 @@ export function render(ctx) {
       <p class="muted">${esc(ctx.t('recommendations.subtitle'))}</p>
     </div>
     ${renderMessage(ctx)}
-    <div class="tabs" role="tablist" aria-label="${esc(ctx.t('recommendations.title'))}">
+    <div class="tabs" aria-label="${esc(ctx.t('recommendations.title'))}">
       ${tabs
         .map(
-          ([value, labelKey]) => `<button type="button" role="tab" aria-selected="${ui.tab === value}" class="tab ${ui.tab === value ? 'active' : ''}" data-action="rec-tab" data-tab="${value}">${esc(ctx.t(labelKey))}</button>`,
+          ([value, labelKey]) => `<button type="button" aria-pressed="${ui.tab === value}" class="tab ${ui.tab === value ? 'active' : ''}" data-action="rec-tab" data-tab="${value}">${esc(ctx.t(labelKey))}</button>`,
         )
         .join('')}
     </div>

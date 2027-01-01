@@ -103,9 +103,9 @@ export function render(ctx) {
       <p class="muted">${esc(ctx.t('calculator.subtitle'))}</p>
     </div>
     ${renderMessage(ctx)}
-    <div class="tabs" role="tablist" aria-label="${esc(ctx.t('calculator.mode'))}">
-      <button type="button" role="tab" aria-selected="${mode1}" class="tab ${mode1 ? 'active' : ''}" data-action="calc-mode" data-mode="mode1">${esc(ctx.t('calculator.mode1'))}</button>
-      <button type="button" role="tab" aria-selected="${!mode1}" class="tab ${!mode1 ? 'active' : ''}" data-action="calc-mode" data-mode="mode2">${esc(ctx.t('calculator.mode2'))}</button>
+    <div class="tabs" aria-label="${esc(ctx.t('calculator.mode'))}">
+      <button type="button" aria-pressed="${mode1}" class="tab ${mode1 ? 'active' : ''}" data-action="calc-mode" data-mode="mode1">${esc(ctx.t('calculator.mode1'))}</button>
+      <button type="button" aria-pressed="${!mode1}" class="tab ${!mode1 ? 'active' : ''}" data-action="calc-mode" data-mode="mode2">${esc(ctx.t('calculator.mode2'))}</button>
     </div>
     <div class="card form-card">
       ${mode1 ? `
@@ -145,7 +145,7 @@ export function render(ctx) {
         </form>`}
       ${ui.error ? `<div class="alert alert-error" role="alert">${esc(ctx.t(ui.error))}</div>` : ''}
     </div>
-    ${resultSection(ctx, ui.result)}`;
+    <div aria-live="polite">${resultSection(ctx, ui.result)}</div>`;
 }
 
 export const actions = {

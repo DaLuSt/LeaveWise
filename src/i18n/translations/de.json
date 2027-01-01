@@ -293,7 +293,11 @@
     "extraHolidays": "Zusätzliche Feiertage (Region oder Bundesland)",
     "extraHolidaysHelp": "Wähle hier einzelne regionale Feiertage aus, zum Beispiel Provinzs- oder Gemeindetage. Du musst kein Bundesland auswählen.",
     "searchHolidays": "Feiertag oder Region suchen",
-    "noSearchResults": "Keine Feiertage gefunden."
+    "noSearchResults": "Keine Feiertage gefunden.",
+    "themeSnow": "Schnee",
+    "themeBeach": "Strand",
+    "themeMountain": "Berge",
+    "themeRandom": "Überraschung (zufällig)"
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",

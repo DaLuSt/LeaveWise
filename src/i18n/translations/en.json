@@ -293,7 +293,11 @@
     "extraHolidays": "Extra holidays (region or province)",
     "extraHolidaysHelp": "Select individual regional holidays here, such as province or community days. You do not need to pick a region.",
     "searchHolidays": "Search for a holiday or region",
-    "noSearchResults": "No holidays found."
+    "noSearchResults": "No holidays found.",
+    "themeSnow": "Snow",
+    "themeBeach": "Beach",
+    "themeMountain": "Mountain",
+    "themeRandom": "Surprise (random)"
   },
   "holidays": {
     "nieuwjaarsdag": "New Year's Day",

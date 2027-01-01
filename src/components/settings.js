@@ -35,6 +35,7 @@ import { bookingsToCSV, buildICS, collectCalendarEvents } from '../services/expo
 import { downloadFile, esc, renderMessage, setMessage } from './dom.js';
 import { PlanningPriority } from '../engine/portfolio-optimizer.js';
 import { syncUrlWithState } from '../app/link-preferences.js';
+import { THEME_OPTIONS } from '../app/theme-palettes.js';
 
 function ensureUi(ctx) {
   if (!ctx.ui.settings) {
@@ -108,11 +109,10 @@ export function render(ctx) {
       </label>
       <label>${esc(ctx.t('settings.theme'))}
         <select data-change="settings-theme">
-          ${['light', 'dark', 'system']
-            .map(
-              (theme) => `<option value="${theme}" ${settings.theme === theme ? 'selected' : ''}>${esc(ctx.t(`settings.theme${theme === 'light' ? 'Light' : theme === 'dark' ? 'Dark' : 'System'}`))}</option>`,
-            )
-            .join('')}
+          ${THEME_OPTIONS.map(
+            (theme) =>
+              `<option value="${theme}" ${settings.theme === theme ? 'selected' : ''}>${esc(ctx.t(`settings.theme${theme.charAt(0).toUpperCase()}${theme.slice(1)}`))}</option>`,
+          ).join('')}
         </select>
       </label>
     </div>

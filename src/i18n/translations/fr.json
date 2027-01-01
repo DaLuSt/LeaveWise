@@ -293,7 +293,11 @@
     "extraHolidays": "Jours fériés supplémentaires (région ou province)",
     "extraHolidaysHelp": "Sélectionnez ici des jours fériés régionaux individuels, comme des jours de province ou de collectivité. Vous n'avez pas besoin de choisir une région.",
     "searchHolidays": "Rechercher un jour férié ou une région",
-    "noSearchResults": "Aucun jour férié trouvé."
+    "noSearchResults": "Aucun jour férié trouvé.",
+    "themeSnow": "Neige",
+    "themeBeach": "Plage",
+    "themeMountain": "Montagne",
+    "themeRandom": "Surprise (aléatoire)"
   },
   "holidays": {
     "nieuwjaarsdag": "Jour de l'An",

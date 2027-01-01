@@ -5,17 +5,38 @@
 
 import { loadState } from '../services/storage-service.js';
 import { initializeI18n } from '../i18n/index.js';
+import { VACATION_THEMES, RANDOM_PALETTES, clearThemeVariables, applyPalette } from './theme-palettes.js';
+
+let activeRandomPalette = null;
+let randomThemeActive = false;
 
 /**
- * Apply the theme setting to the document root.
- * @param {string} theme 'light' | 'dark' | 'system'
+ * Apply the theme setting to the document root. Light/dark/system are handled
+ * by variables.css; snow/beach/mountain and random palettes are applied as
+ * inline variables. The random palette is memoized so re-renders stay stable.
+ * @param {string} theme theme option from THEME_OPTIONS
  */
 export function applyTheme(theme) {
+  const root = document.documentElement;
+  clearThemeVariables(root);
   if (theme === 'system') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', theme);
+    root.removeAttribute('data-theme');
+    randomThemeActive = false;
+    return;
   }
+  if (theme === 'random') {
+    if (!randomThemeActive || !activeRandomPalette) {
+      activeRandomPalette = RANDOM_PALETTES[Math.floor(Math.random() * RANDOM_PALETTES.length)];
+      randomThemeActive = true;
+    }
+    applyPalette(root, activeRandomPalette);
+    root.setAttribute('data-theme', 'random');
+    return;
+  }
+  randomThemeActive = false;
+  const palette = VACATION_THEMES[theme];
+  if (palette) applyPalette(root, palette);
+  root.setAttribute('data-theme', theme);
 }
 
 /**

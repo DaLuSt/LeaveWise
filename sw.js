@@ -28,6 +28,7 @@ const APP_SHELL_PATHS = [
   "src/app/link-preferences.js",
   "src/app/router.js",
   "src/app/state.js",
+  "src/app/theme-palettes.js",
   "src/components/calendar.js",
   "src/components/dashboard.js",
   "src/components/dom.js",

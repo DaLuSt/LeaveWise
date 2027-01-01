@@ -40,6 +40,17 @@ Gemeente-feestdagen (zoals Augsburg) worden niet ondersteund. Definitieve bronne
 
 11 nationale feestdagen (bron: [service-public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F2405)): 1 jan, Paasmaandag, 1 mei, 8 mei (Victoire 1945), Hemelvaart, Pinkstermaandag, 14 juli, 15 aug, 1 nov, 11 nov en 25 dec. In **Elzas-Lotharingen (ALS)** komen daar Goede Vrijdag en Sint-Stefanus (26 dec) bij. Een feestdag in het weekend wordt in Frankrijk in beginsel **niet** vervangen.
 
+## Verenigd Koninkrijk (GB)
+
+Bank holidays worden per natie geregeld, niet voor het VK als geheel. Zes dagen gelden in álle naties: 1 jan, Goede Vrijdag, Early May bank holiday (eerste maandag van mei), Spring bank holiday (laatste maandag van mei), 25 dec en 26 dec. Selecteer een natie in de instellingen voor de volledige lijst:
+
+- **Engeland (ENG) en Wales (WAL)**: 8 bank holidays — met Paasmaandag en Summer bank holiday (laatste maandag van augustus).
+- **Schotland (SCT)**: 9 bank holidays — 2 jan, St Andrew's Day (30 nov), Summer bank holiday op de **eerste** maandag van augustus; **geen Paasmaandag**.
+- **Noord-Ierland (NIR)**: 10 bank holidays — zoals Engeland/Wales, plus St Patrick's Day (17 mrt) en de Slag bij de Boyne / Orangemen's Day (12 jul).
+- **Substitute-dagen**: valt een bank holiday in het weekend, dan wordt een substitute weekday bank holiday, normaal de volgende maandag. Is die dag al bezet (door een andere feestdag of substitute), dan wordt de eerstvolgende vrije weekday gebruikt — bijvoorbeeld kerstmis op zaterdag en Boxing Day op zondag in 2027 → substitute op ma 27 en di 28 december.
+
+Eenmalige bank holidays (jubilea, rouwdagen) worden niet automatisch opgenomen; voeg die toe als custom feestdag. Bron: [GOV.UK bank holidays](https://www.gov.uk/bank-holidays).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor alle EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#8 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#11 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

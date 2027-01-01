@@ -2,7 +2,7 @@
 
 ## Bekende beperkingen
 
-- Geïmplementeerde landen: **NL, BE, DE en FR** (DE incl. Bundesländer, FR incl. Elzas-Lotharingen). Niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen.
+- Geïmplementeerde landen: **NL, BE, DE, FR en GB** (DE incl. Bundesländer, FR incl. Elzas-Lotharingen, GB per natie incl. substitute-dagen). Niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen.
 - Beschikbare talen: `nl` en `en`.
 - De jaarplannings-DP ondersteunt budgetten tot 50 verlofdagen en een begrensd aantal kandidaten per kosten-niveau (bounded search).
 - Halve dagen worden ondersteund als data-type en in de calculatie (0,5 dag); de UI boekt vooral hele dagen met complementaire aanvulling.
@@ -11,7 +11,7 @@
 
 ## Toekomstige mogelijkheden (issues)
 
-- **Landen**: BE (#7), DE (#8) en FR (#10) zijn geïmplementeerd. Resterende land-issues: #9 en #11 t/m #37 (GB en de overige EER-landen plus Zwitserland) met onderzocht startpunt.
+- **Landen**: BE (#7), DE (#8), FR (#10) en GB (#9) zijn geïmplementeerd. Resterende land-issues: #11 t/m #37 (overige EER-landen plus Zwitserland) met onderzocht startpunt.
 - **Werkuren en uurbasis-verlof**, employer-specifieke vrije dagen en halve-dagboekingen in de UI (#4).
 - **Service worker / installeerbare PWA** voor volledig offline gebruik (#5).
 - **Meer-jaarkplanning en plannen delen** via export/import (#6).

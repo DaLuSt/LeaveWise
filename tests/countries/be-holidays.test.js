@@ -62,13 +62,15 @@ describe('Belgium in the country registry', () => {
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 
-  it('returns the BE configuration and no regions', () => {
+  it('returns the BE configuration and its community regions', () => {
     const config = getCountryConfig('BE');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('nl-BE');
     expect(config.firstDayOfWeek).toBe(1);
     expect(config.defaultWorkingDays).toEqual([1, 2, 3, 4, 5]);
-    expect(getRegionsForCountry('BE')).toEqual([]);
+    const regions = getRegionsForCountry('BE');
+    expect(regions).toHaveLength(4);
+    expect(regions.map((region) => region.code)).toEqual(['BRU', 'VLG', 'FRG', 'DIG']);
     expect(getRegionHolidaysForYear('BE', 'NB', 2025)).toEqual([]);
   });
 

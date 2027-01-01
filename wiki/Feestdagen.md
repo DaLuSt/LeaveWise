@@ -4,7 +4,7 @@
 
 ## Regionale feestdagen selecteren
 
-In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, DE, FR, GB, ES) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio of provincie. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
+In **Instellingen → Feestdagen** staat een zoekveld. Bij landen met regionale dagen (NL, BE, DE, FR, GB, ES, AT) staat daaronder een lijst met álle regionale feestdagen voor het gekozen jaar, inclusief regio of provincie. Vink de dagen aan die voor jou vrij moeten zijn — je hoeft geen regio of provincie te kiezen. De selectie wordt per feestdag opgeslagen. Een eerder opgeslagen regio blijft ook werken voor bestaande instellingen.
 
 ## Nederland (NL)
 
@@ -25,6 +25,7 @@ Bron: [Rijksoverheid – officiële feestdagen](https://www.rijksoverheid.nl/the
 - Vervangingsdag bij weekendval is sector-/bedrijf-specifiek en wordt **niet** automatisch berekend.
 - 15 november (Koningsfeest) geldt alleen voor federale overheidsdiensten.
 - Goede Vrijdag is **geen** officiële feestdag in België.
+- **Gemeenschaps-/gewestdagen** zijn **geen wettelijke feestdagen voor de privésector**; ze gelden alleen voor overheidsdiensten en scholen van die gemeenschap: Irisfeest (Brussels Hoofdstedelijk Gewest, 8 mei), Feest van de Vlaamse Gemeenschap (11 jul), Feest van de Franse Gemeenschap (27 sep) en Feest van de Duitstalige Gemeenschap (15 nov). Ze staan standaard op “werkdag” en kun je individueel aanvinken via het zoekveld.
 
 ## Duitsland (DE)
 
@@ -46,7 +47,7 @@ Gemeente-feestdagen (zoals Augsburg) worden niet ondersteund. Definitieve bronne
 
 ## Verenigd Koninkrijk (GB)
 
-Bank holidays worden per natie geregeld, niet voor het VK als geheel. Zes dagen gelden in álle naties: 1 jan, Goede Vrijdag, Early May bank holiday (eerste maandag van mei), Spring bank holiday (laatste maandag van mei), 25 dec en 26 dec. Selecteer een natie in de instellingen voor de volledige lijst:
+Bank holidays worden per natie geregeld, niet voor het VK als geheel. Zes dagen gelden in álle naties: 1 jan, Goede Vrijdag, Early May bank holiday (eerste maandag van mei), Spring bank holiday (laatste maandag van mei), 25 dec en 26 dec. Vink de natiedagen individueel aan via het zoekveld in de instellingen voor de volledige lijst:
 
 - **Engeland (ENG) en Wales (WAL)**: 8 bank holidays — met Paasmaandag en Summer bank holiday (laatste maandag van augustus).
 - **Schotland (SCT)**: 9 bank holidays — 2 jan, St Andrew's Day (30 nov), Summer bank holiday op de **eerste** maandag van augustus; **geen Paasmaandag**.
@@ -57,17 +58,26 @@ Eenmalige bank holidays (jubilea, rouwdagen) worden niet automatisch opgenomen; 
 
 ## Spanje (ES)
 
-10 landelijke feestdagen (bron: [BOE – calendario laboral](https://www.boe.es/)): 1 jan, 6 jan (Driekoningen), Goede Vrijdag (mobiel via het paasalgoritme), 1 mei, 15 aug, 12 okt (Fiesta Nacional), 1 nov, 6 dec (Grondwettendag), 8 dec (Onbevlekte Ontvangenis) en 25 dec. Selecteer een autonome gemeenschap in de instellingen voor de wettelijke **dag van die gemeenschap** (o.a. Andalusië 28 feb, Catalonië 11 sep + Sint-Stefanus 26 dec, Madrid 2 mei, Galicia 25 jul, Navarra 3 dec, Ceuta 2 sep, Melilla 17 sep). Castilla-La Mancha en Baskenland kennen geen vaste gemeenschapdag.
+10 landelijke feestdagen (bron: [BOE – calendario laboral](https://www.boe.es/)): 1 jan, 6 jan (Driekoningen), Goede Vrijdag (mobiel via het paasalgoritme), 1 mei, 15 aug, 12 okt (Fiesta Nacional), 1 nov, 6 dec (Grondwettendag), 8 dec (Onbevlekte Ontvangenis) en 25 dec. Vink de wettelijke **dag van elke autonome gemeenschap** individueel aan via het zoekveld in de instellingen (o.a. Andalusië 28 feb, Catalonië 11 sep + Sint-Stefanus 26 dec, Madrid 2 mei, Galicia 25 jul, Navarra 3 dec, Ceuta 2 sep, Melilla 17 sep). Castilla-La Mancha en Baskenland kennen geen vaste gemeenschapdag.
 
 **Niet hardcoded** omdat deze per jaar via de BOE verschillen: substitutedagen bij een nationale feestdag op een zondag, Witte Donderdag, Corpus Christi, de keuze San José/Santiago, Paasmaandag in enkele regio's, gemeente- en eilandfeesten (o.a. Canarias) en de islamitische feesten van Ceuta en Melilla. Voeg die toe als custom feestdag voor je eigen regio.
 
 ## Oostenrijk (AT)
 
-13 landelijke feestdagen (bron: [RIS – Arbeitsruhegesetz § 7](https://www.ris.bka.gv.at/)): 1 jan, 6 jan (Driekoningen), Paasmaandag, 1 mei (Staatsfeiertag), Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 26 okt (Nationalfeiertag), 1 nov, 8 dec (Onbevlekte Ontvangenis), 25 en 26 dec (Kerst/Stefanusdag). Mobiele dagen via het paasalgoritme. De Oostenrijkse Bundesländer kennen geen aanvullende algemene feestdagen; **bij een weekendval is er geen substitutedag** en Goede Vrijdag is géén feestdag.
+13 landelijke feestdagen (bron: [RIS – Arbeitsruhegesetz § 7](https://www.ris.bka.gv.at/)): 1 jan, 6 jan (Driekoningen), Paasmaandag, 1 mei (Staatsfeiertag), Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 26 okt (Nationalfeiertag), 1 nov, 8 dec (Onbevlekte Ontvangenis), 25 en 26 dec (Kerst/Stefanusdag). Mobiele dagen via het paasalgoritme. **Bij een weekendval is er geen substitutedag** en Goede Vrijdag is géén feestdag.
+
+De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen wettelijke feestdagen voor werknemers**: het zijn schoolvrije dagen en dagen vrij voor overheidsdiensten. Ze staan standaard op “werkdag” en kun je individueel aanvinken (bron: [bmb.gv.at – Feste der Landespatrone](https://www.bmb.gv.at/Themen/schule/schulpraxis/termine/feiertage.html)):
+
+- **Josefitag** (19 mrt) — Karinthië, Stiermark, Tirol, Vorarlberg
+- **Florianitag** (4 mei) — Opper-Oostenrijk
+- **Rupertstag** (24 sep) — Salzburg
+- **Tag der Volksabstimmung** (10 okt) — Karinthië
+- **Martinstag** (11 nov) — Burgenland
+- **Leopoldstag** (15 nov) — Wenen en Neder-Oostenrijk
 
 ## Bulgarije (BG)
 
-12 landelijke feestdagen (bron: [Council of Ministers of Bulgaria](https://www.gov.bg/en/About-Bulgaria/BULGARIAN-PUBLIC-HOLIDAYS)): 1 jan, 3 mrt (Bevrijdingsdag), Goede Vrijdag en Paasmaandag volgens het **orthodoxe paasalgoritme** (Juliaanse kalender, apart geïmplementeerd in de easter-calculator), 1 mei, 6 mei (Sint-Joris), 24 mei (Cyrillus en Methodius), 6 sep (Vereniging), 22 sep (Onafhankelijkheid) en 24, 25, 26 dec (Kerst). Geen regionale feestdagen. Valuta: euro sinds 1 januari 2026.
+12 landelijke feestdagen (bron: [Council of Ministers of Bulgaria](https://www.gov.bg/en/About-Bulgaria/BULGARIAN-PUBLIC-HOLIDAYS)): 1 jan, 3 mrt (Bevrijdingsdag), Goede Vrijdag en Paasmaandag volgens het **orthodoxe paasalgoritme** (Juliaanse kalender, apart geïmplementeerd in de easter-calculator), 1 mei, 6 mei (Sint-Joris), 24 mei (Cyrillus en Methodius), 6 sep (Vereniging), 22 sep (Onafhankelijkheid) en 24, 25, 26 dec (Kerst). Bulgarije kent geen officiële regionale vrije dagen: er bestaan stadsvieringen (o.a. Sofia, Varna, Burgas en Veliko Tarnovo), maar die zijn geen wettelijke vrije dagen en zijn daarom niet opgenomen. Valuta: euro sinds 1 januari 2026.
 
 ## Andere landen
 

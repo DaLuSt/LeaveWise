@@ -358,7 +358,17 @@
     "bg-cyrillus": "Kyrill und Method (24. Mai)",
     "bg-vereniging": "Tag der Vereinigung (6. September)",
     "bg-onafhankelijkheid": "Unabhängigkeitstag (22. September)",
-    "bg-kerstavond": "Heiligabend (24. Dezember)"
+    "bg-kerstavond": "Heiligabend (24. Dezember)",
+    "at-josefitag": "Josefitag (St. Joseph)",
+    "at-florianitag": "Florianitag (St. Florian)",
+    "at-rupertstag": "Rupertstag (St. Rupert)",
+    "at-volksabstimmung": "Tag der Volksabstimmung",
+    "at-martinstag": "Martinstag (St. Martin)",
+    "at-leopoldstag": "Leopolditag (St. Leopold)",
+    "be-irisfeest": "Irisfest",
+    "be-vlaamse-gemeenschap": "Tag der Flämischen Gemeinschaft",
+    "be-franse-gemeenschap": "Tag der Französischen Gemeinschaft",
+    "be-duitstalige-gemeenschap": "Tag der Deutschsprachigen Gemeinschaft"
   },
   "countries": {
     "NL": "Niederlande",
@@ -422,7 +432,20 @@
     "RV": "La Rioja",
     "VC": "Valencianische Gemeinschaft",
     "CE": "Ceuta",
-    "ML": "Melilla"
+    "ML": "Melilla",
+    "BG": "Burgenland",
+    "KA": "Kärnten",
+    "NO": "Niederösterreich",
+    "OO": "Oberösterreich",
+    "TI": "Tirol",
+    "VO": "Vorarlberg",
+    "WI": "Wien",
+    "BRU": "Brusseler Hauptstadtregion",
+    "VLG": "Flämische Gemeinschaft",
+    "FRG": "Französische Gemeinschaft",
+    "DIG": "Deutschsprachige Gemeinschaft",
+    "SB": "Salzburg",
+    "STY": "Steiermark"
   },
   "statistics": {
     "title": "Statistiken",

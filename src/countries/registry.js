@@ -12,7 +12,8 @@ import { nlConfig } from './nl/config.js';
 import { getDutchHolidays } from './nl/holidays.js';
 import { nlRegions, getDutchRegionHolidays } from './nl/regions.js';
 import { beConfig } from './be/config.js';
-import { getBelgianHolidays } from './be/holidays.js';
+import { getBelgianHolidays, getBelgianRegionalHolidaysForYear } from './be/holidays.js';
+import { beRegions } from './be/regions.js';
 import { deConfig } from './de/config.js';
 import { deRegions } from './de/regions.js';
 import { getGermanHolidays, getGermanRegionalHolidays } from './de/holidays.js';
@@ -26,7 +27,8 @@ import { esConfig } from './es/config.js';
 import { esRegions } from './es/regions.js';
 import { getSpanishHolidaysForYear, getSpanishRegionalHolidaysForYear } from './es/holidays.js';
 import { atConfig } from './at/config.js';
-import { getAustrianHolidaysForYear } from './at/holidays.js';
+import { getAustrianHolidaysForYear, getAustrianRegionalHolidaysForYear } from './at/holidays.js';
+import { atRegions } from './at/regions.js';
 import { bgConfig } from './bg/config.js';
 import { getBulgarianHolidaysForYear } from './bg/holidays.js';
 
@@ -61,10 +63,11 @@ const registry = {
       validateCountryHolidays(holidays, 'BE');
       return holidays;
     },
-    // Belgium has no regional holidays in this module.
-    getRegions: () => [],
+    // Belgium's community celebration days are resolved individually via
+    // getRegionalHolidays; getRegionHolidays stays empty to avoid duplicates.
+    getRegions: () => beRegions,
     getRegionHolidays: () => [],
-    getRegionalHolidays: () => [],
+    getRegionalHolidays: (year) => getBelgianRegionalHolidaysForYear(year),
   },
   DE: {
     config: deConfig,
@@ -125,10 +128,11 @@ const registry = {
       validateCountryHolidays(holidays, 'AT');
       return holidays;
     },
-    // Austria has no regional public holidays in this module.
-    getRegions: () => [],
+    // Austria's regional state holidays are not statutory public holidays;
+    // they are resolved individually via getRegionalHolidays.
+    getRegions: () => atRegions,
     getRegionHolidays: () => [],
-    getRegionalHolidays: () => [],
+    getRegionalHolidays: (year) => getAustrianRegionalHolidaysForYear(year),
   },
   BG: {
     config: bgConfig,

@@ -2,7 +2,7 @@
 
 ## Bekende beperkingen
 
-- Geïmplementeerde landen: **NL, BE, DE, FR, GB, ES, AT en BG** (DE incl. Bundesländer, FR incl. Elzas-Lotharingen, GB per natie incl. substitute-dagen, ES met wettelijke gemeenschappen-dagen, AT met 13 landelijke feestdagen, BG met 12 feestdagen volgens het orthodoxe paasalgoritme; jaarafhankelijke ES-regio- en gemeentefeesten zijn custom). Niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen.
+- Geïmplementeerde landen: **NL, BE, DE, FR, GB, ES, AT en BG** (DE incl. Bundesländer, FR incl. Elzas-Lotharingen, GB per natie incl. substitute-dagen, ES met wettelijke gemeenschappen-dagen, AT met 13 landelijke feestdagen plus 6 optionele Landesfeiertage (schoolvrij/overheid, geen wettelijk verlof), BE met 4 gemeinschapsdagen (alleen overheid/scholen), BG met 12 feestdagen volgens het orthodoxe paasalgoritme; jaarafhankelijke ES-regio- en gemeentefeesten zijn custom). Niet-ondersteunde landen geven een error in plaats van verzonnen feestdagen.
 - Beschikbare interfacetalen: **nl, en, fr, de en es** (volledig vertaald; key-completeness en placeholders worden voor alle vijf talen getest).
 - De jaarplannings-DP ondersteunt budgetten tot 100 verlofdagen met een begrensde kandidatenset (bounded search); de kwartierenbonus bij BALANCED geldt alleen voor planning binnen één kalenderjaar.
 - Halve-dag- en uurbasis-verlof zijn geïmplementeerd (#4): snelle ochtend/middag-knoppen in de kalender, optionele uren in het boekingsformulier en werkuren per werkdag in de instellingen (default 8). Uurbasis-verlof geldt per dag (één datum); multi-daagse ranges gebruiken het full/half-day model. Employer-vrije dagen zijn configureerbaar in de instellingen (categorie EMPLOYER).

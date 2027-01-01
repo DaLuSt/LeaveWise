@@ -88,12 +88,16 @@ describe('Austria in the country registry', () => {
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 
-  it('returns the AT configuration and no regions', () => {
+  it('returns the AT configuration and its regions', () => {
     const config = getCountryConfig('AT');
     expect(config.currency).toBe('EUR');
     expect(config.defaultLocale).toBe('de-AT');
     expect(config.holidaysSource).toBe('https://www.ris.bka.gv.at/');
-    expect(getRegionsForCountry('AT')).toEqual([]);
+    const regions = getRegionsForCountry('AT');
+    expect(regions).toHaveLength(9);
+    expect(regions.map((region) => region.code)).toEqual(
+      expect.arrayContaining(['BG', 'KA', 'NO', 'OO', 'SB', 'STY', 'TI', 'VO', 'WI']),
+    );
   });
 
   it('applies overrides through the holiday engine', () => {

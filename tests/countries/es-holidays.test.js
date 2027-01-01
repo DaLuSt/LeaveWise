@@ -97,7 +97,7 @@ describe('autonomous community days', () => {
 describe('Spain in the country registry', () => {
   it('is supported next to NL, BE, DE, FR and GB', () => {
     expect(isCountrySupported('ES')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK']);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HU', 'IE', 'IS', 'IT', 'LV', 'LT', 'LU', 'MT', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI']);
     expect(() => getHolidaysForYear('XX', 2025)).toThrow(/Unsupported country/);
   });
 

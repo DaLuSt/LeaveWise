@@ -797,7 +797,22 @@
     "sk-olv-zeven-smarten": "Unser Lieben Frau von den Sieben Schmerzen (15. September)",
     "sk-tsjecho-slowakije": "Tag des unabhängigen Tschechoslowakischen Staates (28. Oktober)",
     "sk-vrijheid-democratie": "Tag des Kampfes für Freiheit und Demokratie (17. November)",
-    "sk-kerstavond": "Heiligabend (24. Dezember)"
+    "sk-kerstavond": "Heiligabend (24. Dezember)",
+    "si-tweede-januari": "2. Januar",
+    "si-preseren": "Prešeren-Tag (8. Februar)",
+    "si-opstand": "Tag des Aufstands gegen den Besatzer (27. April)",
+    "si-tweede-mei": "Zweiter Tag der Arbeit (2. Mai)",
+    "si-trubar": "Primož-Trubar-Tag (8. Juni)",
+    "si-staatsheid": "Tag der Staatlichkeit (25. Juni)",
+    "si-triglav": "Triglav-Tag (7. August)",
+    "si-prekmurje": "Vereinigung der Prekmurje-Slowenen mit der Mutternation (17. August)",
+    "si-primorska": "Rückkehr der Primorska zur Mutternation (15. September)",
+    "si-sport": "Tag des slowenischen Sports (23. September)",
+    "si-soevereiniteit": "Tag der Souveränität (25. Oktober)",
+    "si-reformatiedag": "Reformationstag (31. Oktober)",
+    "si-wetenschap": "Tag der Wissenschaft (10. November)",
+    "si-maister": "Rudolf-Maister-Tag (23. November)",
+    "si-onafhankelijkheid": "Tag der Unabhängigkeit und Einheit (26. Dezember)"
   },
   "countries": {
     "NL": "Niederlande",
@@ -827,7 +842,8 @@
     "PL": "Polen",
     "PT": "Portugal",
     "RO": "Rumänien",
-    "SK": "Slowakei"
+    "SK": "Slowakei",
+    "SI": "Slowenien"
   },
   "regions": {
     "DR": "Drenthe",

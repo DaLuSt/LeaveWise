@@ -12,7 +12,7 @@ Geïmplementeerd: Nieuwjaarsdag, Goede Vrijdag, Eerste/Tweede Paasdag, Koningsda
 
 - **Koningsdag**: 27 april; valt dat op een zondag, dan wordt het op zaterdag 26 april gevierd.
 - **Goede Vrijdag** staat niet op de officiële lijst van de Rijksoverheid en is standaard een **werkdag**.
-- **Bevrijdingsdag (5 mei)**: configureerbaar jaarbeleid — elk jaar, elke 5 jaar (lustrum, anker 2020 als standaard), només opgegeven jaren, of nooit.
+- **Bevrijdingsdag (5 mei)**: configureerbaar jaarbeleid — elk jaar, elke 5 jaar (lustrum, anker 2020 als standaard), alleen opgegeven jaren, of nooit.
 - **Carnavalsdinsdag**: regionale viering (NB/LIM), geen landelijke feestdag, standaard uit.
 - **Standaard tegoed**: 20 dagen (wettelijk minimum fulltime 5-daagse week); vul je eigen tegoed in.
 
@@ -125,7 +125,7 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 ## Letland (LV)
 
-15 terugkerende officiële data: 1 jan, Goede Vrijdag, Paaszondag en Paasmaandag (westers Pasen), 1 mei (ook de Constitiente-dag), 4 mei, de tweede zondag in mei (Moedersdag), Pinksteren, 23 en 24 jun, 18 nov, 24, 25, 26 en 31 dec. **4 mei en 18 nov krijgen een vervangingsdag op de eerstvolgende werkdag als ze in het weekend vallen.** De afsluitdag van het nationale Lied- en Dansfestival is ook een officiële feestdag, maar de datum verschilt per editie en wordt niet hardcoded; voeg die toe als custom feestdag. Eenmalige feestdagen uit 2018 en 2023 zijn niet opgenomen. Geen regionale feestdagen. Valuta: euro. Bron: [Likumi.lv – Par svētku, atceres un atzīmējamām dienām](https://likumi.lv/ta/id/72608-par-svetku-atceres-un-atzimejamam-dienam).
+15 terugkerende officiële data: 1 jan, Goede Vrijdag, Paaszondag en Paasmaandag (westers Pasen), 1 mei (ook de Dag van de Grondwetgevende Vergadering), 4 mei, de tweede zondag in mei (Moedersdag), Pinksteren, 23 en 24 jun, 18 nov, 24, 25, 26 en 31 dec. **4 mei en 18 nov krijgen een vervangingsdag op de eerstvolgende werkdag als ze in het weekend vallen.** De afsluitdag van het nationale Lied- en Dansfestival is ook een officiële feestdag, maar de datum verschilt per editie en wordt niet hardcoded; voeg die toe als custom feestdag. Eenmalige feestdagen uit 2018 en 2023 zijn niet opgenomen. Geen regionale feestdagen. Valuta: euro. Bron: [Likumi.lv – Par svētku, atceres un atzīmējamām dienām](https://likumi.lv/ta/id/72608-par-svetku-atceres-un-atzimejamam-dienam).
 
 ## Litouwen (LT)
 
@@ -145,7 +145,7 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 ## Polen (PL)
 
-14 officiële vrije dagen vanaf 2025: 1 jan, 6 jan, Paaszondag en -maandag (westers Pasen), 1 mei, 3 mei (Constitutiedag), Pinksteren, Frontleichnam (Paaszondag + 60), 15 aug, 1 nov, 11 nov (Onafhankelijkheid), **24 dec (Kerstavond, sinds 2025)**, 25 en 26 dec. Vóór 2025 zijn het er 13 zonder Kerstavond. **Goede Vrijdag is geen feestdag.** Weekendcompensatie wordt niet automatisch als substitutedag berekend. Valuta: Poolse zloty (PLN). Bron: [Zielona Linia – święta wolne od pracy](https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/).
+14 officiële vrije dagen vanaf 2025: 1 jan, 6 jan, Paaszondag en -maandag (westers Pasen), 1 mei, 3 mei (Constitutiedag), Pinksteren, Fronleichnam (Paaszondag + 60), 15 aug, 1 nov, 11 nov (Onafhankelijkheid), **24 dec (Kerstavond, sinds 2025)**, 25 en 26 dec. Vóór 2025 zijn het er 13 zonder Kerstavond. **Goede Vrijdag is geen feestdag.** Weekendcompensatie wordt niet automatisch als substitutedag berekend. Valuta: Poolse zloty (PLN). Bron: [Zielona Linia – święta wolne od pracy](https://zielonalinia.gov.pl/swieta-wolne-od-pracy-w-2026-roku/).
 
 ## Portugal (PT)
 
@@ -166,7 +166,7 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 ## Slovenië (SI)
 
-23 officiële data volgens GOV.SI: 1 en 2 jan, 8 feb (Prešeren), Paaszondag en -maandag (westers Pasen), 27 apr, 1 en 2 mei, 8 jun (Trubar), 25 jun (Staatsheid), 7 aug (Triglav), 15 aug, 17 aug (Prekmurje), 15 sep (Primorska), 23 sep (Sport), 25 okt (Soevereiniteit), 31 okt (Reformatiedag), 1 nov, 10 nov (Wetenschap), 23 nov (Maister), Pinksteren en 25 en 26 dec. **15 zijn vrije dagen**; de acht staat-feestdagen Trubar, Triglav, Prekmurje, Primorska, Sport, Soevereiniteit, Wetenschap en Maister zijn gewone werkdagen. In 2025 vallen Pinksteren en TrubarDag allebei op 8 juni; beide data blijven apart in de bron, zonder dubbeltelling. Geen automatische substitutedagen of regionale feestdagen; lokale en eenmalige dagen zijn custom. Valuta: euro. Bron: [GOV.SI – nationale feestdagen en vrije dagen](https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/).
+23 officiële data volgens GOV.SI: 1 en 2 jan, 8 feb (Prešeren), Paaszondag en -maandag (westers Pasen), 27 apr, 1 en 2 mei, 8 jun (Trubar), 25 jun (Staatsheid), 7 aug (Triglav), 15 aug, 17 aug (Prekmurje), 15 sep (Primorska), 23 sep (Sport), 25 okt (Soevereiniteit), 31 okt (Reformatiedag), 1 nov, 10 nov (Wetenschap), 23 nov (Maister), Pinksteren en 25 en 26 dec. **15 zijn vrije dagen**; de acht staat-feestdagen Trubar, Triglav, Prekmurje, Primorska, Sport, Soevereiniteit, Wetenschap en Maister zijn gewone werkdagen. In 2025 vallen Pinksteren en Trubardag allebei op 8 juni; beide data blijven apart in de bron, zonder dubbeltelling. Geen automatische substitutedagen of regionale feestdagen; lokale en eenmalige dagen zijn custom. Valuta: euro. Bron: [GOV.SI – nationale feestdagen en vrije dagen](https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/).
 
 ## Zweden (SE)
 
@@ -187,7 +187,7 @@ Bronnen: [BJ – gesetzliche Feiertage](https://www.bj.admin.ch/dam/de/sd-web/MW
 
 13 wettelijke feestdagen volgens de [LLV](https://www.llv.li/de/landesverwaltung/amt-fuer-volkswirtschaft/arbeitssicherheit/arbeits-und-ruhezeiten): 1 jan, 6 jan, Paasmaandag, 1 mei, Hemelvaart, Pinkstermaandag, Fronleichnam, 15 aug, 8 sep, 1 nov, 8 dec, 25 en 26 dec. Mobiele dagen volgen het westerse paasalgoritme; Pasen en Pinksteren vallen op een zondag en worden niet apart toegevoegd.
 
-- **Vijf bankfeiertage** zijn opgenomen maar staan standaard op “werkdag”: 2 jan (Berchtoldstag), Fasnachtsdienstag (Paaszondag − 47 dagen), Goede Vrijdag, 24 dec en 31 dec. Schakel ze alleen in als ze voor jouw organisatie gelden.
+- **Vijf bankholidays** zijn opgenomen maar staan standaard op “werkdag”: 2 jan (Berchtoldstag), Fasnachtsdienstag (Paaszondag − 47 dagen), Goede Vrijdag, 24 dec en 31 dec. Schakel ze alleen in als ze voor jouw organisatie gelden.
 - **Twee cao-afhankelijke dagen** zijn ook opgenomen als officiële maar niet-standaard vrije dagen: 2 feb (Maria Lichtmess) en 19 mrt (Josefstag). Ze worden alleen als vrije dag geteld nadat je ze in de instellingen hebt aangevinkt.
 - Geen regionale feestdagen of automatische substitutedagen. Valuta: Zwitserse frank (CHF). Bankdata: [LLB – Holidays and bank holidays](https://llb.li/en/contact/bank-holidays).
 

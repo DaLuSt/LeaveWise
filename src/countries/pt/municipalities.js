@@ -29,7 +29,7 @@ export const ptMunicipalities = [
   {"id":"angra-do-heroismo","name":"Angra do Heroísmo","district":"Açores","code":"AGH","holidayName":"São João Baptista","rule":{"tipo":"fixo","data":"06-24"}},
   {"id":"ansiao","name":"Ansião","district":"Leiria","code":"ANS","holidayName":"Quinta-feira da Ascensão (Dia da Espiga)","rule":{"tipo":"pascoa","dias":39}},
   {"id":"arcos-de-valdevez","name":"Arcos de Valdevez","district":"Viana do Castelo","code":"AVV","holidayName":"São Bento","rule":{"tipo":"fixo","data":"07-11"}},
-  {"id":"arganil","name":"Arganil","district":"Coimbra","code":"AGN","holidayName":"Nossa Senhora do Mont`Alto","rule":{"tipo":"fixo","data":"09-07"}},
+  {"id":"arganil","name":"Arganil","district":"Coimbra","code":"AGN","holidayName":"Nossa Senhora do Mont’Alto","rule":{"tipo":"fixo","data":"09-07"}},
   {"id":"armamar","name":"Armamar","district":"Viseu","code":"AMM","holidayName":"São João Baptista","rule":{"tipo":"fixo","data":"06-24"}},
   {"id":"arouca","name":"Arouca","district":"Aveiro","code":"ARC","holidayName":"Rainha Santa Mafalda","rule":{"tipo":"fixo","data":"05-02"}},
   {"id":"arraiolos","name":"Arraiolos","district":"Évora","code":"ARL","holidayName":"Quinta-feira da Ascensão (Dia da Espiga)","rule":{"tipo":"pascoa","dias":39}},

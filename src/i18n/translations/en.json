@@ -4,7 +4,10 @@
     "tagline": "Plan smarter. Take more time off.",
     "skipToContent": "Skip to content",
     "sponsor": "Sponsor",
-    "buyMeACoffee": "Buy me a coffee"
+    "buyMeACoffee": "Buy me a coffee",
+    "shareSite": "Share this site",
+    "shareCopied": "Link copied, including your language and country.",
+    "shareError": "Copy failed. Link: {url}"
   },
   "navigation": {
     "dashboard": "Dashboard",

@@ -4,7 +4,10 @@
     "tagline": "Haal meer uit je vakantiedagen.",
     "skipToContent": "Ga naar de inhoud",
     "sponsor": "Sponsor",
-    "buyMeACoffee": "Koffie geven"
+    "buyMeACoffee": "Koffie geven",
+    "shareSite": "Deel deze site",
+    "shareCopied": "Link gekopieerd, inclusief je taal en land.",
+    "shareError": "Kopiëren mislukt. Link: {url}"
   },
   "navigation": {
     "dashboard": "Dashboard",

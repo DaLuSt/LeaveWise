@@ -4,7 +4,10 @@
     "tagline": "Planifiez malin. Prenez plus de temps libre.",
     "skipToContent": "Aller au contenu",
     "sponsor": "Soutenir",
-    "buyMeACoffee": "Offrir un café"
+    "buyMeACoffee": "Offrir un café",
+    "shareSite": "Partager ce site",
+    "shareCopied": "Lien copié, avec votre langue et votre pays.",
+    "shareError": "Échec de la copie. Lien : {url}"
   },
   "navigation": {
     "dashboard": "Tableau de bord",

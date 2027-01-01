@@ -34,6 +34,7 @@ import { exportSharePlan, parseSharePlan, mergeSharePlan } from '../services/pla
 import { bookingsToCSV, buildICS, collectCalendarEvents } from '../services/export-service.js';
 import { downloadFile, esc, renderMessage, setMessage } from './dom.js';
 import { PlanningPriority } from '../engine/portfolio-optimizer.js';
+import { syncUrlWithState } from '../app/link-preferences.js';
 
 function ensureUi(ctx) {
   if (!ctx.ui.settings) {
@@ -508,6 +509,7 @@ export const changes = {
   },
   'settings-country'(ctx, dataset, event, element) {
     ctx.updateState((state) => updateSettings(state, { country: element.value, region: '' }));
+    syncUrlWithState(ctx.state);
   },
   'settings-year'(ctx, dataset, event, element) {
     const ui = ensureUi(ctx);

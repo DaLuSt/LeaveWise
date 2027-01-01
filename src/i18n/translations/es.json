@@ -4,7 +4,10 @@
     "tagline": "Planifica mejor. Disfruta más tiempo libre.",
     "skipToContent": "Ir al contenido",
     "sponsor": "Patrocinar",
-    "buyMeACoffee": "Invitar un café"
+    "buyMeACoffee": "Invitar un café",
+    "shareSite": "Compartir este sitio",
+    "shareCopied": "Enlace copiado, con tu idioma y país.",
+    "shareError": "Error al copiar. Enlace: {url}"
   },
   "navigation": {
     "dashboard": "Panel",

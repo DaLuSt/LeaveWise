@@ -16,6 +16,7 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 - Aanbevelingen: langste periodes, efficiëntier en jaarplanning — altijd met uitleg
 - Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, employer-vrije dagen en databeheer (JSON/CSV/iCalendar)
 - Halve-dag- en uurbasis-verlofboekingen direct vanuit de kalender
+- Werkt **offline** na het eerste bezoek en is **installeerbaar als PWA**
 
 ## Toegankelijkheid
 

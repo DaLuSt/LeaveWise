@@ -135,3 +135,12 @@ main().catch((error) => {
   const app = document.getElementById('app');
   app.innerHTML = `<main class="container page"><div class="alert alert-error" role="alert">${error.message}</div></main>`;
 });
+
+// Offline support and installable PWA (issue #5). The worker is served from
+// the repository root so its scope covers the app, including GitHub Pages
+// subpaths. Registration is best effort: the app works without it too.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(new URL('../sw.js', import.meta.url).href).catch(() => {});
+  });
+}

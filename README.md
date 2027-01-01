@@ -82,6 +82,11 @@ Bron: [Rijksoverheid – officiële feestdagen](https://www.rijksoverheid.nl/the
 - **Strategie C — beste jaarplanning**: gewogen intervalplanning met dynamische programmering, uitgebreid met een verlofbudget (halve-dag-eenheden) en een kwartaal-bitmask voor gebalanceerde spreiding. Geselecteerde periodes zijn disjunct, zodat geen verlofdag dubbel wordt geteld. Prioriteiten: totaal vrije dagen, aantal periodes, efficiëntie of gebalanceerd.
 - **Rangschikking**: langste vakantie, minste verlof, hoogste efficiëntie of vroegste periode — altijd met een duidelijke uitleg.
 
+## Documentatie
+
+- [Architectuur en technische ontwerpkeuzes](docs/architecture.md)
+- [Implementatiephases 1–9 en verificatie](docs/implementation-phases.md)
+
 ## Lokale ontwikkeling
 
 Vereisten: Node.js 20+ en npm.

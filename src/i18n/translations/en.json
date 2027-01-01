@@ -217,7 +217,9 @@
     "rejectedItems": "Rejected recommendations",
     "undoReject": "Undo",
     "explanationLabel": "How this is calculated",
-    "includedExistingBooking": "Includes existing booking"
+    "includedExistingBooking": "Includes existing booking",
+    "planStartYear": "Start year",
+    "planEndYear": "End year"
   },
   "settings": {
     "title": "Settings",
@@ -276,7 +278,13 @@
     "workHours": "Work hours",
     "employerDays": "Employer days",
     "addEmployerDay": "Add employer day",
-    "employerDayHelp": "Days off set by your employer (EMPLOYER category)."
+    "employerDayHelp": "Days off set by your employer (EMPLOYER category).",
+    "sharePlan": "Share plan",
+    "sharePlanDescription": "Share your vacation planning via a portable JSON plan. Importing never overwrites existing bookings; overlapping bookings are skipped.",
+    "sharePlanExport": "Export share plan (JSON)",
+    "sharePlanImport": "Import share plan (JSON)",
+    "sharePlanConfirm": "Import {count} bookings from this shared plan? Existing bookings are not overwritten.",
+    "sharePlanSuccess": "{added} bookings imported, {skipped} skipped due to overlap."
   },
   "holidays": {
     "nieuwjaarsdag": "New Year's Day",

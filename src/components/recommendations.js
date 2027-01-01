@@ -20,6 +20,8 @@ function ensureUi(ctx) {
       tab: 'MAX_CONSECUTIVE',
       sortBy: RecommendationSort.LONGEST,
       priority: ctx.state.settings.optimization.priority,
+      startYear: ctx.state.settings.year,
+      endYear: ctx.state.settings.year,
       compare: [],
       itemsByKey: {},
     };
@@ -140,12 +142,23 @@ export function render(ctx) {
   let content = '';
 
   if (ui.tab === 'ANNUAL_PLAN') {
-    const result = getRecommendations(state, { strategy: 'ANNUAL_PLAN', priority: ui.priority });
+    const result = getRecommendations(state, {
+      strategy: 'ANNUAL_PLAN',
+      priority: ui.priority,
+      startYear: ui.startYear,
+      endYear: ui.endYear,
+    });
     for (const item of result.items) ui.itemsByKey[item.key] = item;
     content = `
       <div class="card form-card">
         <label>${esc(ctx.t('recommendations.priority'))}
           <select data-change="rec-priority">${priorityOptions(ctx, ui.priority)}</select>
+        </label>
+        <label>${esc(ctx.t('recommendations.planStartYear'))}
+          <input type="number" min="2000" max="2100" step="1" data-change="rec-start-year" value="${esc(ui.startYear)}" />
+        </label>
+        <label>${esc(ctx.t('recommendations.planEndYear'))}
+          <input type="number" min="2000" max="2100" step="1" data-change="rec-end-year" value="${esc(ui.endYear)}" />
         </label>
       </div>
       ${result.plan.periods.length === 0 ? `<p class="muted">${esc(ctx.t('recommendations.noRecommendations'))}</p>` : `
@@ -251,6 +264,24 @@ export const changes = {
   'rec-priority'(ctx, dataset, event, element) {
     ensureUi(ctx).priority = element.value;
     ctx.rerender();
+  },
+  'rec-start-year'(ctx, dataset, event, element) {
+    const ui = ensureUi(ctx);
+    const year = Number(element.value);
+    if (Number.isInteger(year) && year >= 2000 && year <= 2100) {
+      ui.startYear = year;
+      ui.endYear = Math.max(ui.endYear, year);
+      ctx.rerender();
+    }
+  },
+  'rec-end-year'(ctx, dataset, event, element) {
+    const ui = ensureUi(ctx);
+    const year = Number(element.value);
+    if (Number.isInteger(year) && year >= 2000 && year <= 2100) {
+      ui.endYear = year;
+      ui.startYear = Math.min(ui.startYear, year);
+      ctx.rerender();
+    }
   },
   'rec-compare'(ctx, dataset, event, element) {
     const ui = ensureUi(ctx);

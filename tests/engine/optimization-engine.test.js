@@ -137,3 +137,12 @@ describe('optimization engine - internals', () => {
     expect(isCompatiblePlan([friWeekend1, friWeekend2])).toBe(true);
   });
 });
+
+describe('optimization engine - annual-plan candidate pool', () => {
+  it('scans leave budgets above the former 10-day cap', () => {
+    const context = nlContext();
+    const { candidates } = generatePortfolioCandidates(context, { ...YEAR_2025, budget: 20 });
+    expect(candidates.some((candidate) => candidate.leaveDays > 10)).toBe(true);
+    expect(candidates.every((candidate) => candidate.leaveDays <= 20)).toBe(true);
+  });
+});

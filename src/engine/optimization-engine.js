@@ -23,6 +23,15 @@ import { eachDayInRange, getDayOfMonth, getMonth } from './date-utils.js';
 /** Upper bound of leave budget scanned for efficiency candidates (days). */
 export const MAX_EFFICIENCY_SCAN_BUDGET = 14;
 
+/**
+ * Upper bound of leave budget scanned for annual-plan candidates (days).
+ * Usual annual leave allowances stay well below this cap.
+ */
+export const MAX_PORTFOLIO_SCAN_BUDGET = 100;
+
+/** Upper bound of the stratified candidate pool for the portfolio DP. */
+const MAX_PORTFOLIO_CANDIDATES = 1000;
+
 const PREFIX_KEYS = [
   'leave',
   'weekend',
@@ -268,7 +277,7 @@ export function findMaximumEfficiency(context, { startDate, endDate, budget, lim
  */
 export function generatePortfolioCandidates(context, { startDate, endDate, budget }) {
   const metrics = buildMetrics(startDate, endDate, context);
-  const cap = Math.max(0.5, Math.min(budget, 10));
+  const cap = Math.max(0.5, Math.min(budget, MAX_PORTFOLIO_SCAN_BUDGET));
   const all = [];
   for (let b = 0.5; b <= cap; b += 0.5) {
     all.push(...scanMaximalPeriods(metrics, b));
@@ -301,9 +310,12 @@ export function generatePortfolioCandidates(context, { startDate, endDate, budge
     perCost.get(candidate.leaveDays).push(candidate);
   }
   const selected = [];
+  // With more leave-cost levels (larger budgets) the per-level cap is lowered
+  // so the total candidate pool stays bounded for the DP table.
+  const perCostLimit = Math.max(3, Math.min(30, Math.ceil(MAX_PORTFOLIO_CANDIDATES / Math.max(1, perCost.size))));
   for (const list of perCost.values()) {
     list.sort((a, b) => b.totalDays - a.totalDays || a.startDate.localeCompare(b.startDate));
-    selected.push(...list.slice(0, 30));
+    selected.push(...list.slice(0, perCostLimit));
   }
   deduped = selected.sort((a, b) => a.endIndex - b.endIndex || a.startIndex - b.startIndex);
   return { metrics, candidates: deduped };

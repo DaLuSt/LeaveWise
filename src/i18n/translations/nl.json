@@ -217,7 +217,9 @@
     "rejectedItems": "Afgewezen aanbevelingen",
     "undoReject": "Ongedaan maken",
     "explanationLabel": "Zo is dit berekend",
-    "includedExistingBooking": "Bevat bestaande boeking"
+    "includedExistingBooking": "Bevat bestaande boeking",
+    "planStartYear": "Startjaar",
+    "planEndYear": "Eindjaar"
   },
   "settings": {
     "title": "Instellingen",
@@ -276,7 +278,13 @@
     "workHours": "Werkuren",
     "employerDays": "Employer-dagen",
     "addEmployerDay": "Employer-dag toevoegen",
-    "employerDayHelp": "Vrije dagen die je werkgever heeft ingesteld (categorie employer)."
+    "employerDayHelp": "Vrije dagen die je werkgever heeft ingesteld (categorie employer).",
+    "sharePlan": "Planning delen",
+    "sharePlanDescription": "Deel je vakantieplanning via een draagbaar JSON-plan. Bij importeren worden bestaande boekingen nooit overschreven; overlappende boekingen worden overgeslagen.",
+    "sharePlanExport": "Deelplan exporteren (JSON)",
+    "sharePlanImport": "Deelplan importeren (JSON)",
+    "sharePlanConfirm": "Wil je {count} boekingen uit het deelplan importeren? Bestaande boekingen worden niet overschreven.",
+    "sharePlanSuccess": "{added} boekingen geïmporteerd, {skipped} overgeslagen vanwege overlap."
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",

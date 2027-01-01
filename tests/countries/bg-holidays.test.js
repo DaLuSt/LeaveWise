@@ -61,7 +61,7 @@ describe('orthodox movable dates in other years', () => {
 describe('Bulgaria in the country registry', () => {
   it('is supported next to NL, BE, DE, FR, GB, ES and AT', () => {
     expect(isCountrySupported('BG')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG']);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ']);
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 

@@ -172,7 +172,7 @@ describe('substitute weekday rule', () => {
 describe('United Kingdom in the country registry', () => {
   it('is supported next to NL, BE, DE and FR', () => {
     expect(isCountrySupported('GB')).toBe(true);
-    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG']);
+    expect(listSupportedCountries().map((country) => country.countryCode)).toEqual(['NL', 'BE', 'DE', 'FR', 'GB', 'ES', 'AT', 'BG', 'HR', 'CY', 'CZ']);
     expect(() => getHolidaysForYear('PT', 2025)).toThrow(/Unsupported country/);
   });
 

@@ -368,7 +368,24 @@
     "be-irisfeest": "Festival de la Iris",
     "be-vlaamse-gemeenschap": "Día de la Comunidad Flamenca",
     "be-franse-gemeenschap": "Día de la Comunidad Francesa",
-    "be-duitstalige-gemeenschap": "Día de la Comunidad Germanófona"
+    "be-duitstalige-gemeenschap": "Día de la Comunidad Germanófona",
+    "hr-staatlikheid": "Día de la Estatalidad",
+    "hr-antifascisme": "Día de la Lucha Antifascista",
+    "hr-overwinning": "Día de la Victoria y la Acción de Gracias Patria",
+    "hr-herdenking": "Día del Recuerdo de las Víctimas de la Guerra Patria",
+    "cy-schoon-maandag": "Lunes limpio",
+    "cy-griekse-onafhankelijkheid": "Día de la Independencia Griega",
+    "cy-nationale-feestdag": "Día Nacional de Chipre",
+    "cy-stille-zaterdag": "Sábado santo",
+    "cy-onafhankelijkheid": "Día de la Independencia de Chipre",
+    "cy-ochi-dag": "Día del No (Ochi)",
+    "cz-overwinning": "Día de la Victoria",
+    "cz-cyrillus": "Cyrilo y Metodio",
+    "cz-jan-hus": "Día de Jan Hus",
+    "cz-staatlikheid": "Día de la Estatalidad Checa",
+    "cz-onafhankelijkheid": "Día de la Independencia",
+    "cz-vrijheid-democratie": "Día de la Lucha por la Libertad y la Democracia",
+    "cz-kerstavond": "Nochebuena"
   },
   "countries": {
     "NL": "Países Bajos",
@@ -378,7 +395,10 @@
     "GB": "Reino Unido",
     "ES": "España",
     "AT": "Austria",
-    "BG": "Bulgaria"
+    "BG": "Bulgaria",
+    "HR": "Croacia",
+    "CY": "Chipre",
+    "CZ": "Chequia"
   },
   "regions": {
     "DR": "Drente",

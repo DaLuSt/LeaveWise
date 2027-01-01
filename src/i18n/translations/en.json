@@ -368,7 +368,24 @@
     "be-irisfeest": "Iris Festival",
     "be-vlaamse-gemeenschap": "Flemish Community Day",
     "be-franse-gemeenschap": "French Community Day",
-    "be-duitstalige-gemeenschap": "German-speaking Community Day"
+    "be-duitstalige-gemeenschap": "German-speaking Community Day",
+    "hr-staatlikheid": "Statehood Day",
+    "hr-antifascisme": "Anti-Fascist Struggle Day",
+    "hr-overwinning": "Victory and Homeland Thanksgiving Day",
+    "hr-herdenking": "Day of Remembrance for the Victims of the Homeland War",
+    "cy-schoon-maandag": "Clean Monday",
+    "cy-griekse-onafhankelijkheid": "Greek Independence Day",
+    "cy-nationale-feestdag": "Cyprus National Day",
+    "cy-stille-zaterdag": "Holy Saturday",
+    "cy-onafhankelijkheid": "Cyprus Independence Day",
+    "cy-ochi-dag": "Ochi Day",
+    "cz-overwinning": "Victory Day",
+    "cz-cyrillus": "Cyril and Methodius",
+    "cz-jan-hus": "Jan Hus Day",
+    "cz-staatlikheid": "Czech Statehood Day",
+    "cz-onafhankelijkheid": "Independence Day",
+    "cz-vrijheid-democratie": "Struggle for Freedom and Democracy Day",
+    "cz-kerstavond": "Christmas Eve"
   },
   "countries": {
     "NL": "Netherlands",
@@ -378,7 +395,10 @@
     "GB": "United Kingdom",
     "ES": "Spain",
     "AT": "Austria",
-    "BG": "Bulgaria"
+    "BG": "Bulgaria",
+    "HR": "Croatia",
+    "CY": "Cyprus",
+    "CZ": "Czechia"
   },
   "regions": {
     "DR": "Drenthe",

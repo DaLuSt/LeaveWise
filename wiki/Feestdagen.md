@@ -79,6 +79,18 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 12 landelijke feestdagen (bron: [Council of Ministers of Bulgaria](https://www.gov.bg/en/About-Bulgaria/BULGARIAN-PUBLIC-HOLIDAYS)): 1 jan, 3 mrt (Bevrijdingsdag), Goede Vrijdag en Paasmaandag volgens het **orthodoxe paasalgoritme** (Juliaanse kalender, apart geïmplementeerd in de easter-calculator), 1 mei, 6 mei (Sint-Joris), 24 mei (Cyrillus en Methodius), 6 sep (Vereniging), 22 sep (Onafhankelijkheid) en 24, 25, 26 dec (Kerst). Bulgarije kent geen officiële regionale vrije dagen: er bestaan stadsvieringen (o.a. Sofia, Varna, Burgas en Veliko Tarnovo), maar die zijn geen wettelijke vrije dagen en zijn daarom niet opgenomen. Valuta: euro sinds 1 januari 2026.
 
+## Kroatië (HR)
+
+14 landelijke feest-/vrije dagen (bron: [Narodne novine – Zakon o blagdanima](https://narodne-novine.nn.hr/clanci/sluzbeni/2019_11_110_2212.html), NN 110/2019 Gew. NN 72/2025): 1 jan, 6 jan (Driekoningen), Pasen en Paasmaandag (westers Pasen), Tijelovo (Paaszondag + 60), 1 mei, **30 mei (Dag van de Staatsheid — sinds 2020; 25 juni gold tot 2001)**, 22 jun (Dag van de Antifascistische Strijd), 5 aug (Overwinningsdag), 15 aug (Maria-Tenhemelopneming), 1 nov (Allerheiligen), **18 nov (Herdenkingsdag — sinds 2020 een vrije dag)**, 25 en 26 dec. Gedenkdagen (spomendani) zoals 8 okt en 9 mei zijn **geen** vrije dagen. Valuta: euro sinds 2023. Geen regionale feestdagen of substitutedagen.
+
+## Cyprus (CY)
+
+16 landelijke feestdagen; mobiele dagen volgen het **orthodoxe** Pasen (Juliaanse kalender): 1 jan, 6 jan (Driekoningen), Schoonochtend (Paaszondag − 48), 25 mrt (Griekse Onafhankelijkheidsdag), 1 apr (Nationale Feestdag), Goede Vrijdag, Stille Zaterdag, Pasen, Paasmaandag, 1 mei, Pinkstermaandag (Paaszondag + 50), 15 aug, 1 okt (Onafhankelijkheid), 28 okt (Ochi-dag), 25 en 26 dec. Optionele religieuze feestdagen per gemeenschap en de bank-specifieke Paasdinsdag zijn niet opgenomen. Geen substitutedagen. Valuta: euro.
+
+## Tsjechië (CZ)
+
+13 landelijke vrije dagen volgens wet 245/2000 Sb. (státní svátky en ostatní svátky): 1 jan, Goede Vrijdag en Paasmaandag (westers Pasen), 1 mei, 8 mei (Overwinningsdag), 5 jul (Cyrillus en Methodius), 6 jul (Jan Hus), 28 sep (Tsjechische Staatelijkheid), 28 okt (Onafhankelijkheid), 17 nov (Vrijheid en Democratie), 24, 25 en 26 dec. **Významné dny** (gedenkdagen) zijn géén vrije dagen. Valuta: Tsjechische kroon (CZK).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#13 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#16 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

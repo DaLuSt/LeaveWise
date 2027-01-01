@@ -432,7 +432,26 @@
     "lv-jani": "Jāņi-dag (24 juni)",
     "lv-proclamatie": "Proclamatie van de Republiek Letland (18 november)",
     "lv-kerstavond": "Kerstavond (24 december)",
-    "lv-oudjaarsdag": "Oudjaarsdag (31 december)"
+    "lv-oudjaarsdag": "Oudjaarsdag (31 december)",
+    "lt-staatelijkheid": "Herstel van de Staat (16 februari)",
+    "lt-onafhankelijkheid": "Herstel van de Onafhankelijkheid (11 maart)",
+    "lt-moedersdag": "Moedersdag (eerste zondag in mei)",
+    "lt-vadersdag": "Vadersdag (eerste zondag in juni)",
+    "lt-jonines": "Rasos en Joninės (24 juni)",
+    "lt-mindaugas": "Dag van de Staat en Mindaugas (6 juli)",
+    "lt-allerzielen": "Alle zielen (2 november)",
+    "lt-kerstavond": "Kerstavond (24 december)",
+    "lu-europadag": "Europadag (9 mei)",
+    "lu-nationale-dag": "Nationalfeiertag (23 juni)",
+    "mt-sint-paulus": "Scheepsbreuk van Sint-Paulus (10 februari)",
+    "mt-sint-jozef": "Sint-Jozef (19 maart)",
+    "mt-vrijheidsdag": "Vrijheidsdag (31 maart)",
+    "mt-sette-giugno": "Sette Giugno (7 juni)",
+    "mt-sint-petrus-paulus": "Sint-Petrus en Paulus (29 juni)",
+    "mt-overwinning": "Our Lady of Victories (8 september)",
+    "mt-onafhankelijkheid": "Onafhankelijkheidsdag (21 september)",
+    "mt-onbevlekte-ontvangenis": "Onbevlekte Ontvangenis (8 december)",
+    "mt-republiekdag": "Republiekdag (13 december)"
   },
   "countries": {
     "NL": "Nederland",
@@ -454,7 +473,10 @@
     "IE": "Ierland",
     "IS": "IJsland",
     "IT": "Italië",
-    "LV": "Letland"
+    "LV": "Letland",
+    "LT": "Litouwen",
+    "LU": "Luxemburg",
+    "MT": "Malta"
   },
   "regions": {
     "DR": "Drenthe",

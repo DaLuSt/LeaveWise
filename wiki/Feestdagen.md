@@ -127,6 +127,18 @@ De Bundesländer kennen ook regionale **Landesfeiertage**, maar die zijn **geen 
 
 15 terugkerende officiële data: 1 jan, Goede Vrijdag, Paaszondag en Paasmaandag (westers Pasen), 1 mei (ook de Constitiente-dag), 4 mei, de tweede zondag in mei (Moedersdag), Pinksteren, 23 en 24 jun, 18 nov, 24, 25, 26 en 31 dec. **4 mei en 18 nov krijgen een vervangingsdag op de eerstvolgende werkdag als ze in het weekend vallen.** De afsluitdag van het nationale Lied- en Dansfestival is ook een officiële feestdag, maar de datum verschilt per editie en wordt niet hardcoded; voeg die toe als custom feestdag. Eenmalige feestdagen uit 2018 en 2023 zijn niet opgenomen. Geen regionale feestdagen. Valuta: euro. Bron: [Likumi.lv – Par svētku, atceres un atzīmējamām dienām](https://likumi.lv/ta/id/72608-par-svetku-atceres-un-atzimejamam-dienam).
 
+## Litouwen (LT)
+
+16 officiële vrije dagen volgens artikel 123 van de Litouwse arbeidscode: 1 jan, 16 feb, 11 mrt, Paaszondag en -maandag (westers Pasen), 1 mei, de eerste zondag in mei (Moedersdag), de eerste zondag in juni (Vadersdag), 24 jun, 6 jul, 15 aug, 1 nov, **2 nov (sinds 2020)**, 24, 25 en 26 dec. **Geen Goede Vrijdag of Pinksteren** en geen automatische weekendverplaatsing; verkorte werkdagen voor feestdagen worden niet gemodelleerd. Valuta: euro. Bron: [LR Valstybė – arbeidscode art. 123](https://www.lrvalstybe.lt/istatymai/straipsnis/123-straipsnis-svenciu-dienos).
+
+## Luxemburg (LU)
+
+11 wettelijke feestdagen: 1 jan, Paasmaandag, 1 mei, **9 mei (Europadag, sinds 2019)**, Hemelvaart, Pinkstermaandag, 23 jun, 15 aug, 1 nov, 25 en 26 dec. **Geen automatische substitutedag**: compensatie-uren bij een feestdag op een weekend- of rustdag worden niet berekend. Goede Vrijdag is een bank holiday, geen wettelijk feestdag; Pinksterdinsdag en lokale feesten zoals Echternach zijn niet opgenomen. Valuta: euro. Bron: [ITM – statutory public holidays](https://itm.public.lu/en/conditions-travail/conges/jours-feries.html).
+
+## Malta (MT)
+
+14 officiële dagen volgens de Maltese overheid: 1 jan, 10 feb, 19 mrt, 31 mrt (Vrijheidsdag), Goede Vrijdag, 1 mei, 7 jun (Sette Giugno), 29 jun, 15 aug, 8 sep (Our Lady of Victories), 21 sep (Onafhankelijkheid), 8 dec, 13 dec (Republiekdag) en 25 dec. **Christ the King is een traditionele viering, geen publieke feestdag; 26 dec staat niet op de officiële lijst.** Weekendcompensatie voor verlof wordt niet gemodelleerd. Valuta: euro. Bron: [gov.mt – Public Holidays](https://www.gov.mt/en/About%20Malta/Pages/Public%20Holidays.aspx).
+
 ## Andere landen
 
-Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#25 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.
+Issues met onderzocht startpunt voor de resterende EER-landen plus Zwitserland staan in de [issues](https://github.com/DaLuSt/LeaveWise/issues) (#28 t/m #33 en #35 t/m #37). Definitieve data verifiëren aan de officiële bron bij implementatie.

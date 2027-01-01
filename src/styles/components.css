@@ -99,3 +99,21 @@
 .holiday-row .badge {
   margin-left: 6px;
 }
+
+.preference-panel {
+  margin-top: 16px;
+}
+
+.preference-panel summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.preference-panel fieldset {
+  margin-top: 12px;
+}
+
+.preference-panel .button {
+  margin-top: 12px;
+}

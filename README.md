@@ -14,7 +14,7 @@ Geïmplementeerde landen: **Nederland (NL), België (BE), Duitsland (DE), Frankr
 - Interactieve jaarkalender met boekingen en filters
 - Regionale feestdagen (provincie, Bundesland, gemeenschap of Portugese gemeente) selecteer je individueel via een zoekveld in de instellingen — geen regio-keuze nodig
 - Vakantiecalculator (gewenste dagen of beschikbaar tegoed)
-- Aanbevelingen: langste periodes, efficiëntie en jaarplanning (ook over meerdere kalenderjaren) — altijd met uitleg
+- Aanbevelingen: langste periodes, efficiëntie en jaarplanning over meerdere vakanties en kalenderjaren, met optionele maand- en periodefilters — altijd met uitleg
 - Instellingen voor werkweek (incl. werkuren per dag), feestdagbeleid, werkgeversvrije dagen en databeheer (JSON-back-up, CSV/iCalendar en deelbare JSON-plannen)
 - Boekingen voor een halve dag en voor uurgebonden verlof zijn direct vanuit de kalender beschikbaar
 - Werkt **offline** na het eerste bezoek en is **installeerbaar als PWA**

@@ -223,7 +223,12 @@
     "explanationLabel": "Comment ce calcul est effectué",
     "includedExistingBooking": "Inclut une réservation existante",
     "planStartYear": "Année de début",
-    "planEndYear": "Année de fin"
+    "planEndYear": "Année de fin",
+    "preferences": "Préférences de périodes",
+    "preferenceHelp": "Facultatif : limitez le plan annuel aux périodes qui chevauchent un mois sélectionné ou une période personnalisée sélectionnée. Sans sélection, toute l’année est utilisée.",
+    "preferredPeriods": "Périodes personnalisées",
+    "addPreferredPeriod": "Ajouter une période",
+    "clearPreferences": "Effacer les filtres"
   },
   "settings": {
     "title": "Paramètres",

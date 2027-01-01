@@ -1,0 +1,105 @@
+/* Design tokens: light theme (default) and dark theme. */
+
+:root {
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-text: #17202e;
+  --color-muted: #5b6779;
+  --color-primary: #0e7490;
+  --color-primary-hover: #155e75;
+  --color-primary-contrast: #ffffff;
+  --color-primary-soft: #cffafe;
+  --color-border: #e2e8f0;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-warning-soft: #fef3c7;
+  --color-info-soft: #e0f2fe;
+  --color-success-soft: #dcfce7;
+  --color-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --color-shadow-lg: 0 10px 25px rgba(16, 24, 40, 0.12);
+  --color-day-weekend: #eef2f7;
+  --color-day-holiday-official: #fff7ed;
+  --color-day-holiday-free: #fef3c7;
+  --color-day-booked: #dbeafe;
+  --color-day-recommended: #ede9fe;
+  --color-day-custom: #dcfce7;
+  --color-marker-weekend: #64748b;
+  --color-marker-holiday-official: #c2410c;
+  --color-marker-holiday-free: #b45309;
+  --color-marker-booked: #1d4ed8;
+  --color-marker-recommended: #6d28d9;
+  --color-marker-custom: #15803d;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --space: 8px;
+  --container: 1280px;
+}
+
+[data-theme='dark'] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-alt: #243349;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-primary: #22d3ee;
+  --color-primary-hover: #67e8f9;
+  --color-primary-contrast: #082f49;
+  --color-primary-soft: #164e63;
+  --color-border: #334155;
+  --color-danger: #f87171;
+  --color-danger-soft: #451a1a;
+  --color-warning-soft: #452a03;
+  --color-info-soft: #0c4a6e;
+  --color-success-soft: #14532d;
+  --color-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --color-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --color-day-weekend: #273449;
+  --color-day-holiday-official: #3a2a14;
+  --color-day-holiday-free: #4a3510;
+  --color-day-booked: #1e3a8a;
+  --color-day-recommended: #4c1d95;
+  --color-day-custom: #14532d;
+  --color-marker-weekend: #94a3b8;
+  --color-marker-holiday-official: #fdba74;
+  --color-marker-holiday-free: #fcd34d;
+  --color-marker-booked: #93c5fd;
+  --color-marker-recommended: #c4b5fd;
+  --color-marker-custom: #86efac;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-surface-alt: #243349;
+    --color-text: #e2e8f0;
+    --color-muted: #94a3b8;
+    --color-primary: #22d3ee;
+    --color-primary-hover: #67e8f9;
+    --color-primary-contrast: #082f49;
+    --color-primary-soft: #164e63;
+    --color-border: #334155;
+    --color-danger: #f87171;
+    --color-danger-soft: #451a1a;
+    --color-warning-soft: #452a03;
+    --color-info-soft: #0c4a6e;
+    --color-success-soft: #14532d;
+    --color-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --color-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+    --color-day-weekend: #273449;
+    --color-day-holiday-official: #3a2a14;
+    --color-day-holiday-free: #4a3510;
+    --color-day-booked: #1e3a8a;
+    --color-day-recommended: #4c1d95;
+    --color-day-custom: #14532d;
+    --color-marker-weekend: #94a3b8;
+    --color-marker-holiday-official: #fdba74;
+    --color-marker-holiday-free: #fcd34d;
+    --color-marker-booked: #93c5fd;
+    --color-marker-recommended: #c4b5fd;
+    --color-marker-custom: #86efac;
+  }
+}

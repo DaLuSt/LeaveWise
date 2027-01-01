@@ -1,0 +1,130 @@
+/**
+ * Application entry point: initialization, routing, event delegation.
+ */
+
+import { initializeApplication, applyTheme } from './app/initialization.js';
+import { createStore } from './app/state.js';
+import { saveState } from './services/storage-service.js';
+import { getRouteFromHash, onRouteChange, navigate } from './app/router.js';
+import { toISODate } from './engine/date-utils.js';
+import { createFormatters, renderMessage } from './components/dom.js';
+import { renderNavigation } from './components/navigation.js';
+import * as dashboard from './components/dashboard.js';
+import * as calendar from './components/calendar.js';
+import * as calculator from './components/vacation-calculator.js';
+import * as recommendations from './components/recommendations.js';
+import * as settings from './components/settings.js';
+
+const PAGES = { dashboard, calendar, calculator, recommendations, settings };
+
+const actionHandlers = {};
+const formHandlers = {};
+const changeHandlers = {};
+for (const component of Object.values(PAGES)) {
+  Object.assign(actionHandlers, component.actions || {});
+  Object.assign(formHandlers, component.forms || {});
+  Object.assign(changeHandlers, component.changes || {});
+}
+
+async function main() {
+  const app = document.getElementById('app');
+  const initialized = await initializeApplication();
+  let { translator } = initialized;
+  const store = createStore({
+    initialState: initialized.state,
+    onChange: (state) => saveState(state),
+  });
+
+  const ctx = {
+    store,
+    ui: {},
+    todayISO: toISODate(new Date()),
+    get state() {
+      return store.getState();
+    },
+    get lang() {
+      return translator.getLanguage();
+    },
+    t(key, params) {
+      return translator.t(key, params);
+    },
+    updateState(updater) {
+      store.setState(updater);
+      renderRoute();
+    },
+    setLanguage(language) {
+      translator.setLanguage(language);
+      store.setState((state) => ({
+        ...state,
+        settings: { ...state.settings, language },
+      }));
+      renderRoute();
+    },
+    rerender() {
+      renderRoute();
+    },
+    navigate,
+  };
+  Object.assign(ctx, createFormatters(ctx));
+
+  function renderRoute() {
+    const route = getRouteFromHash(window.location.hash);
+    const page = PAGES[route] || PAGES.dashboard;
+    document.documentElement.lang = ctx.lang;
+    document.title = `${ctx.t('app.name')} · ${ctx.t(`navigation.${route}`)}`;
+    applyTheme(ctx.state.settings.theme);
+    app.innerHTML = `
+      ${renderNavigation(ctx, route)}
+      <main id="page" class="container page" tabindex="-1">
+        ${renderMessage(ctx, 'globalMessage')}
+        ${page.render(ctx)}
+      </main>
+      <footer class="app-footer container">
+        <small>${ctx.t('settings.disclaimer')}</small>
+      </footer>`;
+    if (page.mount) page.mount(ctx);
+  }
+
+  app.addEventListener('click', (event) => {
+    const element = event.target.closest('[data-action]');
+    if (!element) return;
+    const handler = actionHandlers[element.dataset.action];
+    if (handler) {
+      event.preventDefault();
+      handler(ctx, element.dataset, event, element);
+    }
+  });
+
+  app.addEventListener('submit', (event) => {
+    const form = event.target.closest('form[data-form]');
+    if (!form) return;
+    event.preventDefault();
+    const handler = formHandlers[form.dataset.form];
+    if (handler) handler(ctx, form, event);
+  });
+
+  app.addEventListener('change', (event) => {
+    const element = event.target.closest('[data-change]');
+    if (!element) return;
+    const handler = changeHandlers[element.dataset.change];
+    if (handler) handler(ctx, element.dataset, event, element);
+  });
+
+  onRouteChange(() => renderRoute());
+
+  if (initialized.recovered) {
+    ctx.ui.globalMessage = {
+      textKey: 'errors.storageCorrupted',
+      type: 'error',
+    };
+  }
+  if (!window.location.hash) {
+    window.location.hash = '#/dashboard';
+  }
+  renderRoute();
+}
+
+main().catch((error) => {
+  const app = document.getElementById('app');
+  app.innerHTML = `<main class="container page"><div class="alert alert-error" role="alert">${error.message}</div></main>`;
+});

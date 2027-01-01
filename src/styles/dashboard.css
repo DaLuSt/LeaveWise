@@ -1,0 +1,103 @@
+/* Dashboard: summary cards, opportunities, annual overview, statistics. */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-card.highlight {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.summary-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.summary-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.dashboard-section {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.opportunity-grid,
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.opportunity-card h3 {
+  margin-bottom: 6px;
+}
+
+.onboarding {
+  margin-bottom: 24px;
+}
+
+.monthly-table .bar-cell {
+  width: 30%;
+}
+
+.bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  min-width: 2px;
+}
+
+.efficiency-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.statistics h2 {
+  font-size: 1rem;
+  margin-top: 20px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.stat-item dt {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.stat-item dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}

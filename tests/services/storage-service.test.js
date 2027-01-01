@@ -1,0 +1,130 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import {
+  STORAGE_VERSION,
+  createDefaultState,
+  loadState,
+  saveState,
+  resetState,
+  exportJSON,
+  parseImport,
+  migrateState,
+  validateState,
+  validateBooking,
+} from '../../src/services/storage-service.js';
+import { importJSON, validateBookingInput } from '../../src/services/import-service.js';
+import { APPLICATION_CONFIG } from '../../src/app/application-config.js';
+
+function mockStorage() {
+  const map = new Map();
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+    removeItem: (key) => map.delete(key),
+    dump: () => Object.fromEntries(map),
+  };
+}
+
+let storage;
+beforeEach(() => {
+  storage = mockStorage();
+});
+
+describe('storage service', () => {
+  it('creates defaults: Dutch, Netherlands, current year, Mon-Fri', () => {
+    const state = createDefaultState(new Date('2025-06-15T12:00:00Z'));
+    expect(state.version).toBe(STORAGE_VERSION);
+    expect(state.settings.language).toBe('nl');
+    expect(state.settings.country).toBe('NL');
+    expect(state.settings.year).toBe(2025);
+    expect(state.settings.workingDays).toEqual([1, 2, 3, 4, 5]);
+    expect(state.bookings).toEqual([]);
+  });
+
+  it('loads defaults when storage is empty', () => {
+    const result = loadState(storage);
+    expect(result.recovered).toBe(false);
+    expect(result.state.settings.language).toBe('nl');
+  });
+
+  it('saves and loads a state roundtrip', () => {
+    const state = createDefaultState();
+    state.bookings.push({ id: 'b1', startDate: '2025-05-30', endDate: '2025-05-30', type: 'FULL' });
+    saveState(state, storage);
+    const result = loadState(storage);
+    expect(result.recovered).toBe(false);
+    expect(result.state.bookings).toHaveLength(1);
+    expect(result.state.bookings[0].startDate).toBe('2025-05-30');
+  });
+
+  it('recovers gracefully from corrupted JSON and preserves a backup', () => {
+    storage.setItem(APPLICATION_CONFIG.storageKey, '{invalid json');
+    const result = loadState(storage);
+    expect(result.recovered).toBe(true);
+    expect(result.error).toBeTruthy();
+    expect(result.state.settings.language).toBe('nl');
+    // The raw data is preserved, never silently deleted.
+    expect(storage.getItem(APPLICATION_CONFIG.corruptedBackupKey)).toBe('{invalid json');
+  });
+
+  it('recovers from semantically invalid state', () => {
+    const state = createDefaultState();
+    state.bookings.push({ id: 'b1', startDate: '2025-06-10', endDate: '2025-06-01', type: 'FULL' });
+    storage.setItem(APPLICATION_CONFIG.storageKey, JSON.stringify(state));
+    const result = loadState(storage);
+    expect(result.recovered).toBe(true);
+    expect(storage.getItem(APPLICATION_CONFIG.corruptedBackupKey)).toBeTruthy();
+  });
+
+  it('migrates unversioned states to the current version', () => {
+    const migrated = migrateState({ settings: { language: 'en' } });
+    expect(migrated.version).toBe(STORAGE_VERSION);
+    expect(migrated.settings.language).toBe('en');
+    expect(migrated.settings.country).toBe('NL');
+    expect(migrated.bookings).toEqual([]);
+  });
+
+  it('rejects states from a newer version', () => {
+    expect(() => migrateState({ version: STORAGE_VERSION + 1 })).toThrow(/newer/);
+  });
+
+  it('resets storage', () => {
+    saveState(createDefaultState(), storage);
+    resetState(storage);
+    expect(loadState(storage).recovered).toBe(false);
+    expect(storage.getItem(APPLICATION_CONFIG.storageKey)).toBeNull();
+  });
+
+  it('exports and imports a valid JSON backup', () => {
+    const state = createDefaultState();
+    state.customNonWorkingDays.push('2025-12-24');
+    const text = exportJSON(state);
+    const imported = parseImport(text);
+    expect(imported).toEqual(state);
+    expect(importJSON(text)).toEqual(state);
+  });
+
+  it('rejects invalid imports without throwing away application state', () => {
+    expect(() => parseImport('not json')).toThrow(/importInvalid/);
+    const state = createDefaultState();
+    state.settings.language = 'klingon';
+    expect(() => parseImport(JSON.stringify(state))).toThrow(/importInvalid/);
+    const badBooking = createDefaultState();
+    badBooking.bookings.push({ startDate: '2025-01-05', endDate: '2025-01-01', type: 'FULL' });
+    expect(() => parseImport(JSON.stringify(badBooking))).toThrow(/importInvalid/);
+  });
+
+  it('validates bookings and booking form input', () => {
+    expect(validateBooking({ startDate: '2025-01-01', endDate: '2025-01-02', type: 'FULL' })).toEqual([]);
+    expect(validateBooking({ startDate: '2025-01-05', endDate: '2025-01-01', type: 'FULL' })).toContain(
+      'endDate before startDate',
+    );
+    expect(validateBooking({ startDate: '2025-01-01', endDate: '2025-01-02', type: 'NOPE' })).toContain(
+      'invalid type: NOPE',
+    );
+    expect(validateBookingInput({ startDate: '2025-01-05', endDate: '2025-01-01' })).toEqual([
+      'validation.endBeforeStart',
+    ]);
+    expect(validateBookingInput({ startDate: 'foo', endDate: '2025-01-01' })).toEqual(['errors.invalidDate']);
+    expect(validateState(createDefaultState())).toEqual([]);
+  });
+});

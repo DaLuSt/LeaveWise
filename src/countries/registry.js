@@ -1,0 +1,104 @@
+/**
+ * Country registry.
+ *
+ * Only countries with a complete, tested module are registered. Unsupported
+ * countries are never silently enabled: requesting one throws an error.
+ * New countries (BE, DE, GB, FR, ...) can be added by implementing the
+ * country interface and registering the module here.
+ */
+
+import { validateCountryConfig, validateCountryHolidays } from './country-interface.js';
+import { nlConfig } from './nl/config.js';
+import { getDutchHolidays } from './nl/holidays.js';
+import { nlRegions, getDutchRegionHolidays } from './nl/regions.js';
+
+const registry = {
+  NL: {
+    config: nlConfig,
+    getHolidays: (year, settings) => {
+      const holidays = getDutchHolidays(year, settings);
+      validateCountryHolidays(holidays, 'NL');
+      return holidays;
+    },
+    getRegions: () => nlRegions,
+    getRegionHolidays: (year, regionCode) => getDutchRegionHolidays(year, regionCode),
+  },
+};
+
+validateCountryConfig(nlConfig);
+
+/**
+ * @param {string} countryCode
+ * @returns {boolean} whether the country module is implemented and supported
+ */
+export function isCountrySupported(countryCode) {
+  return Object.prototype.hasOwnProperty.call(registry, countryCode);
+}
+
+/**
+ * @returns {{countryCode: string, nameKey: string}[]} supported countries
+ */
+export function listSupportedCountries() {
+  return Object.values(registry).map((entry) => ({
+    countryCode: entry.config.countryCode,
+    nameKey: entry.config.nameKey,
+  }));
+}
+
+/**
+ * @param {string} countryCode
+ * @returns {import('./country-interface.js').CountryConfig}
+ * @throws {Error} when the country is not supported
+ */
+export function getCountryConfig(countryCode) {
+  const entry = registry[countryCode];
+  if (!entry) {
+    throw new Error(`Unsupported country: ${countryCode}. Supported: ${Object.keys(registry).join(', ')}`);
+  }
+  return entry.config;
+}
+
+/**
+ * Normalized holidays for a country and year.
+ * @param {string} countryCode
+ * @param {number} year
+ * @param {Object} [settings] country-specific settings (e.g. liberationDayPolicy)
+ * @returns {import('./shared/holiday-schema.js').Holiday[]}
+ */
+export function getHolidaysForYear(countryCode, year, settings = {}) {
+  const entry = registry[countryCode];
+  if (!entry) {
+    throw new Error(`Unsupported country: ${countryCode}`);
+  }
+  return entry.getHolidays(year, settings);
+}
+
+/**
+ * @param {string} countryCode
+ * @returns {Array<{code: string, nameKey: string}>}
+ */
+export function getRegionsForCountry(countryCode) {
+  const entry = registry[countryCode];
+  if (!entry) {
+    throw new Error(`Unsupported country: ${countryCode}`);
+  }
+  return entry.getRegions();
+}
+
+/**
+ * Regional holidays for a country, region and year.
+ * @param {string} countryCode
+ * @param {string} regionCode
+ * @param {number} year
+ * @returns {import('./shared/holiday-schema.js').Holiday[]}
+ */
+export function getRegionHolidaysForYear(countryCode, regionCode, year) {
+  const entry = registry[countryCode];
+  if (!entry) {
+    throw new Error(`Unsupported country: ${countryCode}`);
+  }
+  if (!regionCode) {
+    return [];
+  }
+  return entry.getRegionHolidays(year, regionCode);
+}

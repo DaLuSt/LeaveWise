@@ -297,7 +297,9 @@
     "themeSnow": "Schnee",
     "themeBeach": "Strand",
     "themeMountain": "Berge",
-    "themeRandom": "Überraschung (zufällig)"
+    "themeRandom": "Überraschung (zufällig)",
+    "searchCountries": "Land oder Landescode suchen",
+    "noCountryResults": "Keine Länder gefunden."
   },
   "holidays": {
     "nieuwjaarsdag": "Neujahr",

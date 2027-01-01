@@ -139,6 +139,7 @@ describe('dashboard quick settings', () => {
     expect(html).toContain('quick-settings');
     expect(html).toContain('data-change="settings-language"');
     expect(html).toContain('data-change="settings-country"');
+    expect(html).toContain('data-country-search="dashboard-country"');
   });
 
   it('switches country from the dashboard selector', () => {
@@ -151,6 +152,11 @@ describe('dashboard quick settings', () => {
 });
 
 describe('settings interactions', () => {
+  it('offers country search in the settings selector', () => {
+    const html = settings.render(ctx);
+    expect(html).toContain('data-country-search="settings-country"');
+  });
+
   it('switches the interface language without changing holidays', () => {
     settings.changes['settings-language'](ctx, {}, null, { value: 'en' });
     expect(ctx.lang).toBe('en');

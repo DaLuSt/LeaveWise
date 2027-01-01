@@ -9,7 +9,6 @@ import {
   getLocale,
 } from '../i18n/locale-config.js';
 import {
-  listSupportedCountries,
   getRegionsForCountry,
   getCountryConfig,
   getRegionalHolidaysForYear,
@@ -36,6 +35,7 @@ import { downloadFile, esc, renderMessage, setMessage } from './dom.js';
 import { PlanningPriority } from '../engine/portfolio-optimizer.js';
 import { syncUrlWithState } from '../app/link-preferences.js';
 import { THEME_OPTIONS } from '../app/theme-palettes.js';
+import { renderCountrySelect } from './country-select.js';
 
 function ensureUi(ctx) {
   if (!ctx.ui.settings) {
@@ -95,15 +95,7 @@ export function render(ctx) {
           ).join('')}
         </select>
       </label>
-      <label>${esc(ctx.t('settings.country'))}
-        <select data-change="settings-country">
-          ${listSupportedCountries()
-            .map(
-              (country) => `<option value="${country.countryCode}" ${settings.country === country.countryCode ? 'selected' : ''}>${esc(ctx.t(country.nameKey))}</option>`,
-            )
-            .join('')}
-        </select>
-      </label>
+      ${renderCountrySelect(ctx, 'settings-country', settings.country)}
       <label>${esc(ctx.t('settings.calendarYear'))}
         <input type="number" min="1900" max="2200" step="1" value="${settings.year}" data-change="settings-year"${errorAttrs(ui, 'settings-year')} />
       </label>

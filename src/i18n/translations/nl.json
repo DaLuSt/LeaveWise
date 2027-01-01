@@ -297,7 +297,9 @@
     "themeSnow": "Sneeuw",
     "themeBeach": "Strand",
     "themeMountain": "Berg",
-    "themeRandom": "Verrassing (willekeurig)"
+    "themeRandom": "Verrassing (willekeurig)",
+    "searchCountries": "Zoek land of landcode",
+    "noCountryResults": "Geen landen gevonden."
   },
   "holidays": {
     "nieuwjaarsdag": "Nieuwjaarsdag",
